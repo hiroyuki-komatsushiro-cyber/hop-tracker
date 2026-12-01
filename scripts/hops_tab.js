@@ -530,6 +530,17 @@ var chart = new Chart(ctx, {
   }
 });
 
+// PC(幅960px以上=左右2カラム)ではチャートが大きいので、軸ラベルも少し大きくして読みやすくする
+// (ラベルが枠の縁に張り付かないよう、周囲に少し余白も取る)
+var wideMQ = window.matchMedia('(min-width:960px)');
+function fitChartFont(){
+  chart.options.scales.r.pointLabels.font.size = wideMQ.matches ? 13 : 11;
+  chart.options.layout.padding = wideMQ.matches ? 10 : 0;
+  chart.update('none');   // 文字サイズの切り替えでアニメーションし直さない
+}
+if(wideMQ.addEventListener) wideMQ.addEventListener('change', fitChartFont);
+fitChartFont();
+
 function updateChart(){
   chart.data.datasets = buildDS();
   chart.update();

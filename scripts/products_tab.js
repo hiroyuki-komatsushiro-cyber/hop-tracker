@@ -298,9 +298,9 @@ function showBackToProducts(){
     var prodBtn = document.querySelectorAll('.tab-nav button')[1];
     switchTab('t2', prodBtn);
   });
-  var t1 = document.getElementById('t1');
-  var chartWrap = t1.querySelector('.chart-wrap');
-  t1.insertBefore(btn, chartWrap);
+  // チャートの直前に入れる。チャートは#t1の直下ではなく(PCの左右2カラム用に)右側の枠の中にあるので、親はchartWrap自身から取る
+  var chartWrap = document.getElementById('t1').querySelector('.chart-wrap');
+  chartWrap.parentNode.insertBefore(btn, chartWrap);
 }
 
 // モーダルのホップ名をタップ → そのホップを使う商品だけを表示(検索語=ホップ名。ほかの条件は解除)

@@ -15,6 +15,10 @@ SCRIPTS_DIR     = Path(__file__).parent
 HOPS_TAB_JS     = (SCRIPTS_DIR / "hops_tab.js").read_text(encoding="utf-8")
 PRODUCTS_TAB_JS = (SCRIPTS_DIR / "products_tab.js").read_text(encoding="utf-8")
 
+# 収集先の絞り込み欄の名前。小売店(Antenna等)だけでなくブルワリー公式サイト(京都醸造等)も入るので「ショップ／ブランド」。
+# 欄の見出しと先頭の選択肢(全ショップ／ブランド)の両方がここから作られる(文言の二重管理をしない)
+SHOP_LABEL = "ショップ／ブランド"
+
 CSS = """
 *{box-sizing:border-box;margin:0;padding:0;}
 html,body{height:100%;overflow:hidden;}
@@ -74,6 +78,7 @@ h2{font-size:16px;font-weight:700;margin-bottom:8px;}
 .t2-filters{display:flex;flex-direction:column;gap:8px;margin-bottom:8px;}
 .t2-filters input[type=search]{width:100%;padding:9px 10px;font-size:14px;border:1px solid #ccc;border-radius:8px;}
 .fgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.fgrid.ss{grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);}  /* 並び順(短い)とショップ／ブランド(長い)を、長さに合わせて分ける */
 .fsel{display:flex;flex-direction:column;gap:2px;min-width:0;}
 .fsel.wide{grid-column:1/-1;}
 .fsel>span,.flabel{font-size:10px;font-weight:700;color:#888780;letter-spacing:.04em;}
@@ -138,6 +143,20 @@ h2{font-size:16px;font-weight:700;margin-bottom:8px;}
 .m-btn-close{padding:13px;font-size:14px;background:#fff;color:#555;border:1px solid #ddd;border-radius:10px;cursor:pointer;margin-top:4px;width:100%;display:flex;align-items:center;justify-content:center;gap:6px;}
 .shop-badge{display:inline-block;font-size:10px;padding:1px 6px;border-radius:6px;background:#f3e8ff;color:#6b21a8;white-space:nowrap;margin-left:4px;}
 /*SHOP_CSS*/
+
+/* PC(幅960px以上): 左右2カラム。左=選ぶ側(ホップ名・検索と絞り込み)、右=見る側(チャート・製品一覧)。
+   左右は別々にスクロールする。これより狭い画面(スマホ・タブレット縦)では、ここの指定が一切効かず従来どおり縦に積む */
+@media(min-width:960px){
+  .tab-panel{left:0;right:0;margin:0 auto;transform:none;width:100%;max-width:1240px;}
+  #t1.active,#t2.active{display:flex;flex-direction:column;overflow:hidden;}
+  #t1 h2,#t2 h2,.updated-line{flex:none;}
+  .t1-body,.t2-body{flex:1;min-height:0;display:grid;grid-template-columns:380px minmax(0,1fr);grid-template-rows:minmax(0,1fr);gap:16px;}
+  .t1-side,.t1-main,.t2-side,.t2-main{min-width:0;min-height:0;overflow-y:auto;}
+  .t1-side{display:flex;flex-direction:column;}
+  #hop-buttons{flex:0 1 auto;min-height:150px;max-height:none;grid-template-columns:repeat(3,1fr);align-content:start;margin-bottom:0;}
+  .chart-wrap{height:clamp(420px,64vh,680px);}
+}
+@media(hover:hover){.prod-row:hover{background:#f7f5ee;}.prod-row:active{background:#f0ede6;}}
 """
 
 HTML_TEMPLATE = """\
@@ -160,58 +179,70 @@ HTML_TEMPLATE = """\
 
 <div id="t1" class="tab-panel active">
   <h2>ホップ アロマ特性 比較チャート（全<span id="hop-total-count">-</span>品種）</h2>
-  <div class="progress">収録品種: <span id="hop-progress-count">-</span>/<span id="hop-total-count2">-</span> <div class="pbar"><div class="pbar-fill" style="width:100%"></div></div></div>
-  <div class="srch-row">
-    <input type="text" id="srch" placeholder="品種名で検索...">
-    <button id="clrBtn" type="button">クリア</button>
+  <div class="t1-body">
+    <div class="t1-side">
+      <div class="progress">収録品種: <span id="hop-progress-count">-</span>/<span id="hop-total-count2">-</span> <div class="pbar"><div class="pbar-fill" style="width:100%"></div></div></div>
+      <div class="srch-row">
+        <input type="text" id="srch" placeholder="品種名で検索...">
+        <button id="clrBtn" type="button">クリア</button>
+      </div>
+      <div id="alpha-tabs"></div>
+      <div id="hop-buttons"></div>
+    </div>
+    <div class="t1-main">
+      <div class="chart-wrap"><canvas id="hopChart"></canvas></div>
+      <div id="legend"></div>
+      <div class="hop-desc-box" id="hop-desc-box" style="display:none;"></div>
+      <p class="note">※ 頭文字タブで絞り込み、★は選択中の品種一覧。複数選択でレーダーチャートに重ねて比較できます。各アロマ軸は0〜5の強度の目安(BeerMaverick等のテイスティングノートに基づく)。<br>※ 「成分」欄のα酸・β酸・総オイル・精油組成は、Yakima Chief Hops社が公開している典型値（複数年の収穫データに基づく範囲）です。実際のロット・収穫年によって変動します。リンク先に同社の官能評価（13分類のレーダーチャート）があります。成分データのない品種は、同社が扱っていない品種や他社製の加工品です。</p>
+    </div>
   </div>
-  <div id="alpha-tabs"></div>
-  <div id="hop-buttons"></div>
-  <div class="chart-wrap"><canvas id="hopChart"></canvas></div>
-  <div id="legend"></div>
-  <div class="hop-desc-box" id="hop-desc-box" style="display:none;"></div>
-  <p class="note">※ 頭文字タブで絞り込み、★は選択中の品種一覧。複数選択でレーダーチャートに重ねて比較できます。各アロマ軸は0〜5の強度の目安(BeerMaverick等のテイスティングノートに基づく)。<br>※ 「成分」欄のα酸・β酸・総オイル・精油組成は、Yakima Chief Hops社が公開している典型値（複数年の収穫データに基づく範囲）です。実際のロット・収穫年によって変動します。リンク先に同社の官能評価（13分類のレーダーチャート）があります。成分データのない品種は、同社が扱っていない品種や他社製の加工品です。</p>
 </div>
 
 <div id="t2" class="tab-panel">
   <h2>製品別ホップ成分表 — {shop_names}</h2>
   <div class="updated-line">最終更新: {last_updated}</div>
-  <div class="t2-filters">
-    <input type="search" id="psrch" placeholder="製品名・ブリュワリー・ホップ・スタイルで検索...">
-    <div class="fgrid">
-      <label class="fsel wide"><span>スタイル</span>
-        <select id="sfil"><option value="">全スタイル</option></select>
-      </label>
-    </div>
-    <div class="abv-row">
-      <div class="flabel">アルコール度数（タップで絞り込み、もう一度タップで解除）</div>
-      <div class="chips" id="abv-chips"></div>
-    </div>
-    <div class="fgrid">
-      <label class="fsel"><span>並び順</span>
-        <select id="sortsel">
-          <option value="std">標準（登録順）</option>
-          <option value="new">新着順</option>
-          <option value="abv_desc">度数が高い順</option>
-          <option value="abv_asc">度数が低い順</option>
-          <option value="name">名前順（A→Z）</option>
-        </select>
-      </label>
-      <label class="fsel"><span>ショップ</span>
-        <select id="shopfil">
-          <option value="">全ショップ</option>
+  <div class="t2-body">
+    <div class="t2-side">
+      <div class="t2-filters">
+        <input type="search" id="psrch" placeholder="製品名・ブリュワリー・ホップ・スタイルで検索...">
+        <div class="fgrid">
+          <label class="fsel wide"><span>スタイル</span>
+            <select id="sfil"><option value="">全スタイル</option></select>
+          </label>
+        </div>
+        <div class="abv-row">
+          <div class="flabel">アルコール度数（タップで絞り込み、もう一度タップで解除）</div>
+          <div class="chips" id="abv-chips"></div>
+        </div>
+        <div class="fgrid ss">
+          <label class="fsel"><span>並び順</span>
+            <select id="sortsel">
+              <option value="std">標準（登録順）</option>
+              <option value="new">新着順</option>
+              <option value="abv_desc">度数が高い順</option>
+              <option value="abv_asc">度数が低い順</option>
+              <option value="name">名前順（A→Z）</option>
+            </select>
+          </label>
+          <label class="fsel"><span>{shop_label}</span>
+            <select id="shopfil">
+              <option value="">全{shop_label}</option>
 {shop_options}
-        </select>
-      </label>
+            </select>
+          </label>
+        </div>
+        <details class="fmore" id="fmore">
+          <summary id="fmore-sum">ブルワリーで絞り込む</summary>
+          <select id="bfil"><option value="">全ブルワリー</option></select>
+        </details>
+        <div class="count-row"><div id="prod-count"></div><button type="button" id="fclear">条件をクリア</button></div>
+      </div>
     </div>
-    <details class="fmore" id="fmore">
-      <summary id="fmore-sum">ブルワリーで絞り込む</summary>
-      <select id="bfil"><option value="">全ブルワリー</option></select>
-    </details>
-    <div class="count-row"><div id="prod-count"></div><button type="button" id="fclear">条件をクリア</button></div>
+    <div class="t2-main">
+      <div id="prod-list"></div>
+      <p class="note">※ 商品をタップすると成分表が表示されます。スタイルは各社の表記ゆれを36種類に分類し直したもので、選択肢の数字は「ほかの条件を満たす商品数」です。一度登録した商品はサイトから消えても削除しません。直近7日以内の新商品にはNEWバッジが付きます。{shop_note}</p>
+    </div>
   </div>
-  <div id="prod-list"></div>
-  <p class="note">※ 商品をタップすると成分表が表示されます。スタイルは各社の表記ゆれを36種類に分類し直したもので、選択肢の数字は「ほかの条件を満たす商品数」です。一度登録した商品はサイトから消えても削除しません。直近7日以内の新商品にはNEWバッジが付きます。{shop_note}</p>
 </div>
 
 </div>
@@ -289,6 +320,7 @@ def main():
         css             = CSS.replace("/*SHOP_CSS*/", shop_css),
         shop_names      = " / ".join(s["name"] for s in sources),
         shop_options    = shop_options,
+        shop_label      = SHOP_LABEL,
         shop_note       = shop_note,
         shops_json      = json.dumps(shops, ensure_ascii=False, separators=(",", ":")),
         tree_json       = json.dumps(style_class.tree_for_js(), ensure_ascii=False, separators=(",", ":")),
