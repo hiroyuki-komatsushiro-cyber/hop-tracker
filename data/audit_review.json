@@ -1,9 +1,17 @@
 {
-  "date": "2026-11-02",
+  "date": "2026-12-01",
   "auto_fixed": {
     "renormalized_hops": [],
     "backfilled_from_live_source": [],
-    "hops_from_description": []
+    "hops_from_description": [
+      {
+        "id": "westcoast-bohemian-pils",
+        "name": "Bohemian Pils",
+        "hops": [
+          "McKenzie"
+        ]
+      }
+    ]
   },
   "needs_review": {
     "duplicate_candidates": [
@@ -283,9 +291,29 @@
         "relocation_candidates": []
       },
       {
+        "id": "hw-westcreekdrycider-pkg",
+        "name": "West Creek Dry Cider",
+        "brewery": "Hardywood Park",
+        "source": "southbound",
+        "gaps": [
+          "hops"
+        ],
+        "relocation_candidates": []
+      },
+      {
         "id": "hi-leisuretimelager-pkg",
         "name": "Leisure Time Lager",
         "brewery": "Hi-Wire Brewing",
+        "source": "southbound",
+        "gaps": [
+          "hops"
+        ],
+        "relocation_candidates": []
+      },
+      {
+        "id": "fy-eclipselawsfourgrainstraightbourbonwhiskey-pkg",
+        "name": "Eclipse 2023 - Laws® Four Grain Straight Bourbon Whiskey",
+        "brewery": "FiftyFifty",
         "source": "southbound",
         "gaps": [
           "hops"
@@ -305,6 +333,16 @@
       {
         "id": "hi-hiwirelager-pkg",
         "name": "Hi-Wire Lager",
+        "brewery": "Hi-Wire Brewing",
+        "source": "southbound",
+        "gaps": [
+          "hops"
+        ],
+        "relocation_candidates": []
+      },
+      {
+        "id": "hi-bedofnailsbrownale-pkg",
+        "name": "Bed of Nails Brown Ale",
         "brewery": "Hi-Wire Brewing",
         "source": "southbound",
         "gaps": [
@@ -333,16 +371,6 @@
         "relocation_candidates": []
       },
       {
-        "id": "su-peanutbutterjellycrime-pkg",
-        "name": "Peanut Butter Jelly Crime",
-        "brewery": "Superstition",
-        "source": "southbound",
-        "gaps": [
-          "hops"
-        ],
-        "relocation_candidates": []
-      },
-      {
         "id": "su-superstation-pkg",
         "name": "Super Station",
         "brewery": "Superstition",
@@ -363,9 +391,9 @@
         "relocation_candidates": []
       },
       {
-        "id": "su-bapeanutbutterjellycrime-pkg",
-        "name": "Bourbon Barrel Aged Peanut Butter Jelly Crime",
-        "brewery": "Superstition",
+        "id": "fy-eclipseoldtrestlesierrabourbon-pkg",
+        "name": "Eclipse 2023 - Old Trestle® Sierra Bourbon",
+        "brewery": "FiftyFifty",
         "source": "southbound",
         "gaps": [
           "hops"
@@ -403,6 +431,16 @@
         "relocation_candidates": []
       },
       {
+        "id": "ur-demonsruncoconutvanilla-pkg",
+        "name": "Demons Run Coconut Vanilla",
+        "brewery": "Urban Roots",
+        "source": "southbound",
+        "gaps": [
+          "hops"
+        ],
+        "relocation_candidates": []
+      },
+      {
         "id": "ax-herefordgold-pkg",
         "name": "Hereford Gold",
         "brewery": "ANXO",
@@ -423,6 +461,66 @@
         "relocation_candidates": []
       },
       {
+        "id": "ur-drownthesun-pkg",
+        "name": "Drown The Sun",
+        "brewery": "Urban Roots",
+        "source": "southbound",
+        "gaps": [
+          "hops"
+        ],
+        "relocation_candidates": []
+      },
+      {
+        "id": "ur-nightwillfall-pkg",
+        "name": "Night Will Fall",
+        "brewery": "Urban Roots",
+        "source": "southbound",
+        "gaps": [
+          "hops"
+        ],
+        "relocation_candidates": []
+      },
+      {
+        "id": "ur-demonsrun-pkg",
+        "name": "Demons Run",
+        "brewery": "Urban Roots",
+        "source": "southbound",
+        "gaps": [
+          "hops"
+        ],
+        "relocation_candidates": []
+      },
+      {
+        "id": "fy-eclipse2024oldfashioned-pkg",
+        "name": "Eclipse 2024 - Old Fashioned",
+        "brewery": "FiftyFifty",
+        "source": "southbound",
+        "gaps": [
+          "hops"
+        ],
+        "relocation_candidates": []
+      },
+      {
+        "id": "fy-eclipse2024blackmanhattan-pkg",
+        "name": "Eclipse 2024 - Black Manhattan",
+        "brewery": "FiftyFifty",
+        "source": "southbound",
+        "gaps": [
+          "hops"
+        ],
+        "relocation_candidates": []
+      },
+      {
+        "id": "fy-eclipse2024garrisonbrothers-pkg",
+        "name": "Eclipse 2024 - Garrison Brothers® Bourbon",
+        "brewery": "FiftyFifty",
+        "source": "southbound",
+        "gaps": [
+          "hops"
+        ],
+        "relocation_candidates": []
+      },
+      {
         "id": "nb-frenchcidre-pkg",
         "name": "French Cidre",
         "brewery": "Noble Cider",
@@ -433,8 +531,28 @@
         "relocation_candidates": []
       },
       {
+        "id": "fy-eclipsefreyranchbourbon-pkg",
+        "name": "Eclipse 2023 - Frey Ranch® Bourbon",
+        "brewery": "FiftyFifty",
+        "source": "southbound",
+        "gaps": [
+          "hops"
+        ],
+        "relocation_candidates": []
+      },
+      {
         "id": "jk-grimharvest-pkg",
         "name": "Grim Harvest",
+        "brewery": "Jester King",
+        "source": "southbound",
+        "gaps": [
+          "hops"
+        ],
+        "relocation_candidates": []
+      },
+      {
+        "id": "jk-colour5-pkg",
+        "name": "Colour 5",
         "brewery": "Jester King",
         "source": "southbound",
         "gaps": [
@@ -473,12 +591,32 @@
         "relocation_candidates": []
       },
       {
+        "id": "hw-bourbonbarrelgbs-pkg",
+        "name": "Bourbon Barrel Gingerbread Stout",
+        "brewery": "Hardywood Park",
+        "source": "southbound",
+        "gaps": [
+          "hops"
+        ],
+        "relocation_candidates": []
+      },
+      {
         "id": "oktoberfest6packs",
         "name": "《オクトーバーフェスト！》 Pils （3本）・Oktoberfest 2026 （3本）",
         "brewery": "MIX",
         "source": "antenna",
         "gaps": [
           "hops",
+          "abv"
+        ],
+        "relocation_candidates": []
+      },
+      {
+        "id": "belching-beaver-selecta",
+        "name": "<A>Belching Beaver おすすめ飲み比べ6本セット【10/8出荷】",
+        "brewery": "Mix",
+        "source": "antenna",
+        "gaps": [
           "abv"
         ],
         "relocation_candidates": []
@@ -500,6 +638,48 @@
         "source": "antenna",
         "gaps": [
           "hops",
+          "abv"
+        ],
+        "relocation_candidates": []
+      },
+      {
+        "id": "set-34-oct-08",
+        "name": "<C>Belching Beaver おすすめ飲み比べ6本セット【10/8出荷】",
+        "brewery": "Mix",
+        "source": "antenna",
+        "gaps": [
+          "abv"
+        ],
+        "relocation_candidates": []
+      },
+      {
+        "id": "sierra-nevada-mixpack",
+        "name": "[4種x6本]24本パック",
+        "brewery": "Sierra Nevada",
+        "source": "antenna",
+        "gaps": [
+          "hops",
+          "abv"
+        ],
+        "relocation_candidates": []
+      },
+      {
+        "id": "b999-stone01",
+        "name": "定番商品 568ml缶×3本セット",
+        "brewery": "Stone Brewing",
+        "source": "antenna",
+        "gaps": [
+          "hops",
+          "abv"
+        ],
+        "relocation_candidates": []
+      },
+      {
+        "id": "b999-p923",
+        "name": "Mix Pack",
+        "brewery": "49th State Brewing",
+        "source": "antenna",
+        "gaps": [
           "abv"
         ],
         "relocation_candidates": []
@@ -597,7 +777,6 @@
         "name": "定番商品 568ml缶×3本セット",
         "added": "2026-10-27",
         "snippets": [
-          "苦味を抑えた味わいで、トロピカルなホップの個性を楽しめます",
           "苦味を抑えた味わいで、トロピカルなホップの個性を楽しめます"
         ]
       },
@@ -608,15 +787,132 @@
         "snippets": [
           "＜多面的でトロピカル・ダンクな最新ホップ表現が光る一品＞"
         ]
+      },
+      {
+        "id": "b137-c16005",
+        "name": "Stage Dive WC IPA",
+        "added": "2026-11-10",
+        "snippets": [
+          "すっきりとしたモルトの土台に、シャープで心地よい苦味とホップ由来の華やかでキレのあるアロマが際立ちます"
+        ]
+      },
+      {
+        "id": "b055-c16159",
+        "name": "Balance is Reflective WC IPA",
+        "added": "2026-11-10",
+        "snippets": [
+          "軽快なモルトの土台がクリスプでドライなボディを生み、グレープフルーツゼスト、ライムの皮、常緑樹、ほのかなダンクホップのニュアンスが鮮明に広がります",
+          "しっかりとした苦味がありながらも角がなく、力強さとコントロールの取れたホップキャラクターを両立",
+          "軽快なモルトの土台がクリスプでドライなボディを生み、グレープフルーツゼスト、ライムの皮、常緑樹、ほのかなダンクホップのニュアンスが鮮明に広がります"
+        ]
+      },
+      {
+        "id": "b055-c16157",
+        "name": "Dust & Buckle Hazy IPA",
+        "added": "2026-11-10",
+        "snippets": [
+          "マンゴー、オレンジ、ピーチ、トロピカルシトラスを思わせる濃厚なホップキャラクター"
+        ]
+      },
+      {
+        "id": "set-34-oct-12",
+        "name": "【数量限定MサイズTシャツ付き！】Electric Eye Company　新作他3種のビール＋Tシャツ",
+        "added": "2026-11-10",
+        "snippets": [
+          "スタイル：West Coast Pale AleABV：5%IBU：--入数：1商品名：Electric Eye Beer Company Golden Riff Society West Coast IPA (473ml) / ゴールデン リフ ソサエティ商品説明：「人の心を動かし、常識に挑戦するビール造り」を掲げるElectric Eye Beer Co.らしく、力強く鮮やかなホップキャラクタ",
+          "商品説明：「人の心を動かし、常識に挑戦するビール造り」を掲げるElectric Eye Beer Co.らしく、力強く鮮やかなホップキャラクターを前面に押し出した仕上がり"
+        ]
+      },
+      {
+        "id": "b108-c16001",
+        "name": "18 Watt IPA",
+        "added": "2026-11-24",
+        "snippets": [
+          "オレンジの皮、松脂、トロピカルフルーツを思わせるホップフレーバー",
+          "オレンジの皮、松脂、トロピカルフルーツを思わせるホップ感",
+          "オレンジの皮、松脂、トロピカルフルーツを思わせるホップフレーバー"
+        ]
+      },
+      {
+        "id": "b138-c12003",
+        "name": "Hop Broth DDH IPA",
+        "added": "2026-12-01",
+        "snippets": [
+          "アメリカ産の大麦とオーツ麦に、アメリカ産、オーストラリア産のホップを組み合わせ、バランスの取れた苦味に仕上がるよう丁寧に醸造・熟成しています",
+          "アメリカ産の大麦とオーツ麦に、アメリカ産、オーストラリア産のホップを組み合わせ、バランスの取れた苦味に仕上がるよう丁寧に醸造・熟成しています"
+        ]
+      },
+      {
+        "id": "b138-c12002",
+        "name": "Locust Point Lager",
+        "added": "2026-12-01",
+        "snippets": [
+          "ベースとなるピルスナーモルトにフレークコーンをたっぷりと加え、アメリカ産のノーブル系ホップを使用した正統派アメリカンラガー",
+          "ベースとなるピルスナーモルトにフレークコーンをたっぷりと加え、アメリカ産のノーブル系ホップを使用した正統派アメリカンラガー"
+        ]
       }
     ],
-    "unknown_hop_names": {},
+    "recent_products_unclassified_style": [
+      {
+        "id": "westcoast-fruitstories2",
+        "name": "#fruitstories 2 - The Citrus Games -",
+        "style": "Fruited Ale",
+        "added": "2026-11-02"
+      },
+      {
+        "id": "b039-c16010a",
+        "name": "Alaskan Blueberry",
+        "style": "Blueberry Ale",
+        "added": "2026-11-03"
+      },
+      {
+        "id": "kyoto-be-merry",
+        "name": "今夜を楽しもう (Be Merry)",
+        "style": "Christmas Ale",
+        "added": "2026-11-16"
+      },
+      {
+        "id": "r132-c12004",
+        "name": "Boston Tea Party: Lemon Vodka Tea",
+        "style": "Hard Tea",
+        "added": "2026-12-01"
+      },
+      {
+        "id": "r132-c12003",
+        "name": "Boston Tea Party: Mango Vodka Tea",
+        "style": "Hard Tea",
+        "added": "2026-12-01"
+      },
+      {
+        "id": "r132-c12002",
+        "name": "Boston Tea Party: Peach Vodka Tea",
+        "style": "Hard Tea",
+        "added": "2026-12-01"
+      },
+      {
+        "id": "r132-c12001",
+        "name": "Boston Tea Party: Raspberry Vodka Tea",
+        "style": "Hard Tea",
+        "added": "2026-12-01"
+      }
+    ],
+    "unknown_hop_names": {
+      "Blanc Hops": [
+        "b130-c16011"
+      ],
+      "Nelson Sauvin Cryo": [
+        "kyoto-irotoridori-nz-thiol-ipa"
+      ],
+      "Noble": [
+        "b085-c12004"
+      ]
+    },
     "unregistered_items": [],
     "sources_without_completeness_check": []
   },
   "info": {
     "unregistered_notes": {
-      "westcoast": "checked the newest 72 beers on the site; older archive beers are outside the weekly crawl's scope (not imported)"
+      "westcoast": "checked all 544 beers (WP REST API, or the archive pages when the API is blocked)"
     }
   }
 }
