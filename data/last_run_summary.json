@@ -1,247 +1,341 @@
 {
-  "date": "2026-11-26",
-  "new_products": [],
-  "recycled_handles": [],
-  "hops_needing_aroma_review": [],
-  "hops_from_description": [],
-  "new_products_without_hops": [],
-  "new_products_sold_out": [],
-  "refreshed": [
+  "date": "2026-12-01",
+  "new_products": [
     {
-      "id": "kyoto-kobo_luke_nakama",
-      "name": "【能登半島復興支援ビール】黙々人 (Mokumoku Jin)",
-      "source": "kyoto",
-      "changes": {
-        "hops": [
-          [
-            "Saaz"
-          ],
-          [
-            "Saaz",
-            "Tettnanger",
-            "Lubelski"
-          ]
-        ]
-      }
+      "id": "r132-c12004",
+      "name": "Boston Tea Party: Lemon Vodka Tea",
+      "brewery": "Night Shift",
+      "style": "Hard Tea",
+      "abv": "4.5%",
+      "hops": [],
+      "url": "https://www.antenna-america.com/products/r132-c12004",
+      "image": "https://cdn.shopify.com/s/files/1/0464/5673/3857/files/BostonTeaPartyLemonVodkaTea.png?width=400",
+      "description": "茶葉から抽出した紅茶とウォッカをベースに、レモンで風味付けをしたグルテンフリー・砂糖不使用のハードティー。「Boston Tea Party」は、既成概念にとらわれず、自分らしいスタイルを貫く人々に向けて造られた一杯です。紅茶本来の風味をしっかりと感じられ、すっきりとした後味と甘さを抑えた飲み心地が特徴です。キンキンに冷やして、気の合う仲間と楽しむのがおすすめです。",
+      "source": "antenna",
+      "added": "2026-12-01"
     },
     {
-      "id": "kyoto-tama-no2",
-      "name": "玉　巨峰ブレンド (Tama - Kyoho Blend)",
-      "source": "kyoto",
-      "changes": {
-        "hops": [
-          [],
-          [
-            "Polaris"
-          ]
-        ]
-      }
+      "id": "r132-c12003",
+      "name": "Boston Tea Party: Mango Vodka Tea",
+      "brewery": "Night Shift",
+      "style": "Hard Tea",
+      "abv": "4.5%",
+      "hops": [],
+      "url": "https://www.antenna-america.com/products/r132-c12003",
+      "image": "https://cdn.shopify.com/s/files/1/0464/5673/3857/files/BostonTeaPartyMangoVodkaTea.png?width=400",
+      "description": "茶葉から抽出した紅茶とウォッカをベースに、マンゴーで風味付けをしたグルテンフリー・砂糖不使用のハードティー。「Boston Tea Party」は、既成概念にとらわれず、自分らしいスタイルを貫く人々に向けて造られた一杯です。紅茶本来の風味をしっかりと感じられ、すっきりとした後味と甘さを抑えた飲み心地が特徴です。キンキンに冷やして、気の合う仲間と楽しむのがおすすめです。",
+      "source": "antenna",
+      "added": "2026-12-01"
     },
     {
-      "id": "kyoto-hojo-white-grape-ipa",
-      "name": "豊醸 白ぶどうIPA編 (HOJO - White Grape IPA edition)",
-      "source": "kyoto",
-      "changes": {
-        "hops": [
-          [
-            "Nelson Sauvin"
-          ],
-          [
-            "Nelson Sauvin",
-            "Southern Cross (NZ Hops)"
-          ]
-        ]
-      }
+      "id": "r132-c12002",
+      "name": "Boston Tea Party: Peach Vodka Tea",
+      "brewery": "Night Shift",
+      "style": "Hard Tea",
+      "abv": "4.5%",
+      "hops": [],
+      "url": "https://www.antenna-america.com/products/r132-c12002",
+      "image": "https://cdn.shopify.com/s/files/1/0464/5673/3857/files/BostonTeaPartyPeachVodkaTea.png?width=400",
+      "description": "茶葉から抽出した紅茶とウォッカをベースに、ピーチで風味付けをしたグルテンフリー・砂糖不使用のハードティー。「Boston Tea Party」は、既成概念にとらわれず、自分らしいスタイルを貫く人々に向けて造られた一杯です。紅茶本来の風味をしっかりと感じられ、すっきりとした後味と甘さを抑えた飲み心地が特徴です。キンキンに冷やして、気の合う仲間と楽しむのがおすすめです。",
+      "source": "antenna",
+      "added": "2026-12-01"
     },
     {
-      "id": "kyoto-kodo-wo-yuku-hofu",
-      "name": "古道をゆく 豊富 (Pilgrims Respite - Hofu)",
-      "source": "kyoto",
-      "changes": {
-        "hops": [
-          [],
-          [
-            "Spalter"
-          ]
-        ]
-      }
+      "id": "r132-c12001",
+      "name": "Boston Tea Party: Raspberry Vodka Tea",
+      "brewery": "Night Shift",
+      "style": "Hard Tea",
+      "abv": "4.5%",
+      "hops": [],
+      "url": "https://www.antenna-america.com/products/r132-c12001",
+      "image": "https://cdn.shopify.com/s/files/1/0464/5673/3857/files/BostonTeaPartyRaspberryVodkaTea.png?width=400",
+      "description": "茶葉から抽出した紅茶とウォッカをベースに、ラズベリーで風味付けをしたグルテンフリー・砂糖不使用のハードティー。「Boston Tea Party」は、既成概念にとらわれず、自分らしいスタイルを貫く人々に向けて造られた一杯です。紅茶本来の風味をしっかりと感じられ、すっきりとした後味と甘さを抑えた飲み心地が特徴です。キンキンに冷やして、気の合う仲間と楽しむのがおすすめです。",
+      "source": "antenna",
+      "added": "2026-12-01"
     },
     {
-      "id": "kyoto-minoh-kolsch",
-      "name": "狐猿兄弟 (Koen Kyodai - Kyoto edition)",
-      "source": "kyoto",
-      "changes": {
-        "hops": [
-          [],
-          [
-            "Tettnanger",
-            "Hallertauer Mittelfruher"
-          ]
-        ]
-      }
+      "id": "b138-c12005",
+      "name": "Green Machine Krush IPA",
+      "brewery": "Diamondback",
+      "style": "IPA",
+      "abv": "6.2%",
+      "hops": [
+        "Krush"
+      ],
+      "url": "https://www.antenna-america.com/products/b138-c12005",
+      "image": "https://cdn.shopify.com/s/files/1/0464/5673/3857/files/GreenMachineKrush.png?width=400",
+      "description": "Diamondbackを代表する定番IPA。アメリカ産の大麦をベースに、小麦を少量加えて醸造。今作はアメリカ産のクラッシュホップにフォーカスし、マンゴーを中心としたトロピカルフルーツの風味をたっぷりと引き出しています。",
+      "source": "antenna",
+      "added": "2026-12-01"
     },
     {
-      "id": "kyoto-mexican-stout",
-      "name": "一昼夜 メキシカンコーヒースタウト編 (Itchuya - Mexican Coffee Stout edition)",
-      "source": "kyoto",
-      "changes": {
-        "hops": [
-          [],
-          [
-            "Fuggle"
-          ]
-        ]
-      }
+      "id": "b138-c12003",
+      "name": "Hop Broth DDH IPA",
+      "brewery": "Diamondback",
+      "style": "DDH IPA",
+      "abv": "8%",
+      "hops": [],
+      "url": "https://www.antenna-america.com/products/b138-c12003",
+      "image": "https://cdn.shopify.com/s/files/1/0464/5673/3857/files/DDHHopBrothIPA.png?width=400",
+      "description": "フレッシュな柑橘や松を思わせる風味が弾ける、香り豊かでフルーティーな味わいが特徴。ダブルドライホッピングを施し、さらに豊かな風味を引き出しました。アメリカ産の大麦とオーツ麦に、アメリカ産、オーストラリア産のホップを組み合わせ、バランスの取れた苦味に仕上がるよう丁寧に醸造・熟成しています。ビール名にある「Broth」とは、煮だし汁のこと。",
+      "source": "antenna",
+      "added": "2026-12-01"
     },
     {
-      "id": "kyoto-shintenchi-rice",
-      "name": "新天地 ライスラガー編 (New Frontier - Rice Lager)",
-      "source": "kyoto",
-      "changes": {
-        "hops": [
-          [
-            "Rakau"
-          ],
-          [
-            "Rakau",
-            "Hallertauer Mittelfruher",
-            "Lubelski"
-          ]
-        ]
-      }
+      "id": "b138-c12002",
+      "name": "Locust Point Lager",
+      "brewery": "Diamondback",
+      "style": "American Lager",
+      "abv": "5%",
+      "hops": [],
+      "url": "https://www.antenna-america.com/products/b138-c12002",
+      "image": "https://cdn.shopify.com/s/files/1/0464/5673/3857/files/LocustPointLager.png?width=400",
+      "description": "ベースとなるピルスナーモルトにフレークコーンをたっぷりと加え、アメリカ産のノーブル系ホップを使用した正統派アメリカンラガー。お気に入りのラガー酵母で低温発酵させた後、30日間の水平熟成を行うことで、理想的な軽やかさに仕上げています。",
+      "source": "antenna",
+      "added": "2026-12-01"
     },
     {
-      "id": "kyoto-yomigaeru-washi-bottle",
-      "name": "よみがえる鷲 (Return to Köln)",
-      "source": "kyoto",
-      "changes": {
-        "hops": [
-          [
-            "Mandarina Bavaria",
-            "Hallertau Blanc"
-          ],
-          [
-            "Mandarina Bavaria",
-            "Hallertau Blanc",
-            "Polaris"
-          ]
-        ]
-      }
+      "id": "b138-c12001",
+      "name": "Green Machine IPA",
+      "brewery": "Diamondback",
+      "style": "IPA",
+      "abv": "6.2%",
+      "hops": [
+        "Citra",
+        "Mosaic",
+        "Amarillo",
+        "Ella"
+      ],
+      "url": "https://www.antenna-america.com/products/b138-c12001",
+      "image": "https://cdn.shopify.com/s/files/1/0464/5673/3857/files/GreenMachineIPA.png?width=400",
+      "description": "Diamondbackを代表する定番IPA。アメリカ産の大麦をベースに、小麦を少量加えて醸造。柑橘やグレープフルーツを思わせる風味に、やわらかくふんわりとした口当たりが特徴です。煮沸段階でシトラ、モザイク、アマリロホップを使用し、ドライホッピングにシトラ、エラを使用しています。",
+      "source": "antenna",
+      "added": "2026-12-01"
     },
     {
-      "id": "kyoto-ichi-bottle",
-      "name": "壱 (Ichi)",
-      "source": "kyoto",
-      "changes": {
-        "hops": [
-          [
-            "Cascade",
-            "Simcoe",
-            "Citra",
-            "Sabro"
-          ],
-          [
-            "Cascade",
-            "Simcoe",
-            "Citra",
-            "Sabro",
-            "Columbus"
-          ]
-        ]
-      }
+      "id": "b132-c16008",
+      "name": "Nite Lite American Lager",
+      "brewery": "Night Shift",
+      "style": "American Lager",
+      "abv": "4.3%",
+      "hops": [],
+      "url": "https://www.antenna-america.com/products/b132-c16008",
+      "image": "https://cdn.shopify.com/s/files/1/0464/5673/3857/files/NiteLiteAmericanLager.png?width=400",
+      "description": "クラシックなアメリカンラガーに求められる魅力を備えた一本です。キレのある爽やかな飲み心地と、軽快さからは想像できない豊かな風味が楽しめます。厳選した原料を使用し、余計なものを加えずに醸造。気軽に飲めるからといって、味わいに妥協はありません。バーベキューやスポーツ観戦はもちろん、何気ない平日の夜にもぴったりなラガーです。",
+      "source": "antenna",
+      "added": "2026-12-01"
     },
     {
-      "id": "kyoto-aki-no-kimagure-2020-bottle",
-      "name": "秋の気まぐれ 2020 (Aki no Kimagure 2020)",
-      "source": "kyoto",
-      "changes": {
-        "hops": [
-          [
-            "Columbus",
-            "Idaho 7",
-            "Centennial"
-          ],
-          [
-            "Columbus",
-            "Idaho 7",
-            "Centennial",
-            "Merkur"
-          ]
-        ]
-      }
+      "id": "b130-c16011",
+      "name": "Fest of Both Worlds Dry Hopped Pilsner",
+      "brewery": "Jack's Abby",
+      "style": "Festbier",
+      "abv": "5.5%",
+      "hops": [
+        "Vera",
+        "Citra",
+        "Motueka",
+        "Blanc Hops"
+      ],
+      "url": "https://www.antenna-america.com/products/b130-c16011",
+      "image": "https://cdn.shopify.com/s/files/1/0464/5673/3857/files/Festofbothworlds.png?width=400",
+      "description": "クラシックなピルスナーをベースに、現代的なドライホッピングの手法と新世代のホップ品種を取り入れ、アメリカンスタイルのアレンジを加えました。力強いホップアロマとキレのある苦味、すっきりと爽やかな後味が楽しめます。ドイツのヴァールシュタインを訪れ、現地で出会った素晴らしいピルスナーに着想を得たシリーズ。",
+      "source": "antenna",
+      "added": "2026-12-01"
     },
     {
-      "id": "kyoto-saidokaa-no-aibou",
-      "name": "側車の相棒 (Sidecar Companions)",
-      "source": "kyoto",
-      "changes": {
-        "hops": [
-          [],
-          [
-            "Merkur"
-          ]
-        ]
-      }
+      "id": "b085-c16052",
+      "name": "Hopsmack! Double IPA",
+      "brewery": "Toppling Goliath",
+      "style": "Double IPA",
+      "abv": "7.8%",
+      "hops": [],
+      "url": "https://www.antenna-america.com/products/b085-c16052",
+      "image": "https://cdn.shopify.com/s/files/1/0464/5673/3857/files/Hopsmack_DoubleIPA.png?width=400",
+      "description": "パイナップルやトロピカルフルーツの鮮烈なアロマが弾ける、複雑な味わいのダブルIPA。ドライホッピングによる力強いホップの風味と、フィニッシュにはしっかりとした苦味が二段階で押し寄せ、飲み応えのある余韻が楽しめます。",
+      "source": "antenna",
+      "added": "2026-12-01"
     },
     {
-      "id": "kyoto-yuwakuno-kajitsu",
-      "name": "誘惑の果実 (Fruits of Temptation)",
-      "source": "kyoto",
-      "changes": {
-        "hops": [
-          [],
-          [
-            "East Kent Golding"
-          ]
-        ]
-      }
+      "id": "b085-c16051",
+      "name": "Tiki Torture Pina Colada Sour (Xulコラボ)",
+      "brewery": "Toppling Goliath",
+      "style": "Pina Colada Sour",
+      "abv": "5.3%",
+      "hops": [],
+      "url": "https://www.antenna-america.com/products/b085-c16051",
+      "image": "https://cdn.shopify.com/s/files/1/0464/5673/3857/files/TikiTorturePinaColadaSour_Xul__2.png?width=400",
+      "description": "夜の闇に包まれた中、Xul Beer Co.とToppling Goliath Brewing Co.がタッグを組み、生み出したのが「Tiki Torture」です。パイナップルの濃厚なトロピカルフレーバーが全身を包み込み、ほのかなココナッツのニュアンスが南国らしい味わいを演出します。ダークロードが支配するサワーエールの世界へようこそ。その強烈な個性を、どうぞ存分にお楽しみください。Xul Beer Companyは、アメリカ・テネシー州ノックスビルを拠点に、ヘイジーIPAやスムージーサワー、スタウトなど、独創的で高品質なクラフトビールを造る人気ブリュワリーです。",
+      "source": "antenna",
+      "added": "2026-12-01"
     },
     {
-      "id": "kyoto-shunkashuto-spring-2020",
-      "name": "春夏秋冬 - 春 2020 (Shunkashuto - Spring 2020)",
-      "source": "kyoto",
-      "changes": {
-        "hops": [
-          [],
-          [
-            "Hallertauer Mittelfruher"
-          ]
-        ]
-      }
+      "id": "b085-c12036",
+      "name": "Cyber Sue",
+      "brewery": "Toppling Goliath",
+      "style": "IPA",
+      "abv": "7.2%",
+      "hops": [
+        "Citra",
+        "Mosaic",
+        "Simcoe"
+      ],
+      "url": "https://www.antenna-america.com/products/b085-c12036",
+      "image": "https://cdn.shopify.com/s/files/1/0464/5673/3857/files/CyberSue_b651fdf7-dcca-4e6c-91e3-983a0e5de066.png?width=400",
+      "description": "Toppling Goliathお馴染みの恐竜Sueがバーチャル世界で大暴れ！？2025年に新しく定番商品に加わるこのIPAはシトラ、モザイク、シムコーホップを使用。フレーバーはまるでマンゴー、パイナップル、もぎたてのタンジェリンミカン！",
+      "source": "antenna",
+      "added": "2026-12-01"
     },
     {
-      "id": "kyoto-bonds-of-friendship",
-      "name": "親友との絆 (Bonds of Friendship)",
-      "source": "kyoto",
-      "changes": {
-        "hops": [
-          [
-            "Saaz"
-          ],
-          [
-            "Saaz",
-            "Merkur"
-          ]
-        ]
-      }
+      "id": "b085-c12004",
+      "name": "Dorothy's",
+      "brewery": "Toppling Goliath",
+      "style": "Lager",
+      "abv": "5%",
+      "hops": [
+        "Noble"
+      ],
+      "url": "https://www.antenna-america.com/products/b085-c12004",
+      "image": "https://cdn.shopify.com/s/files/1/0464/5673/3857/files/DorothyLager12oz_027031a3-6824-41d5-86de-c8968881b5f0.png?width=400",
+      "description": "Dorothy'sはToppling Goliathの旗艦商品の一つ。創業者クラーク・ルーイーの祖母ドロシーにちなんで名付けられています。\rマイルドなボディとクリーンで爽快な引き締まった飲み口。非常にバランスの取れたドリンカブルなラガー。",
+      "source": "antenna",
+      "added": "2026-12-01"
     },
     {
-      "id": "kyoto-shinyu-tono-kizuna-bottle",
-      "name": "親友との絆 (Bonds of Friendship)",
+      "id": "b131-c12001",
+      "name": "Be Hoppy IPA",
+      "brewery": "Wormtown",
+      "style": "IPA",
+      "abv": "6.5%",
+      "hops": [
+        "Citra",
+        "Cascade"
+      ],
+      "url": "https://www.antenna-america.com/products/b131-c12001",
+      "image": "https://cdn.shopify.com/s/files/1/0464/5673/3857/files/BeHoppyIPA_2.png?width=400",
+      "description": "「BE HOPPY」は、私たちが解釈する、ザ・ウェストコーストIPAです。ダブルドライホップとホップバックの工程で大量のシトラとカスケードホップを使用することで、強烈な香りとシトラスを前面に出したフレーバーを実現しています。このIPAを飲めば、まさにラベルに描かれているような素敵な笑顔が生まれるでしょう。外観：淡いオレンジ色に白い泡、きれいなレース模様香り：シトラス、フローラル、松味わい：シトラス、グレープフルーツ、松、樹脂の風味。適度な苦味とモルトの甘みがバランス良く調和しています。",
+      "source": "antenna",
+      "added": "2026-12-01"
+    },
+    {
+      "id": "b130-c16003",
+      "name": "Shipping out of Boston Amber Lager",
+      "brewery": "Jack's Abby",
+      "style": "Amber Lager",
+      "abv": "5.3%",
+      "hops": [],
+      "url": "https://www.antenna-america.com/products/b130-c16003",
+      "image": "https://cdn.shopify.com/s/files/1/0464/5673/3857/files/ShippingoutofBostonAmberLager_3.png?width=400",
+      "description": "マサチューセッツ州を拠点とする私たちは、この地の歴史ある勤勉なものづくりの伝統を誇りに思っています。麦芽の風味が豊かに際立つアンバーラガーは、過去を讃えつつ、新たな未来を築くために醸造されました。",
+      "source": "antenna",
+      "added": "2026-12-01"
+    },
+    {
+      "id": "kyoto-irotoridori-nz-thiol-ipa",
+      "name": "いろとりどり NZ チオールIPA編 (Irotoridori - NZ Thiol IPA)",
+      "brewery": "Kyoto Brewing",
+      "style": "IPA",
+      "abv": "6.5%",
+      "hops": [
+        "Waimea",
+        "Peacharine",
+        "Nelson Sauvin Cryo"
+      ],
+      "url": "https://kyotobrewing.com/products/irotoridori-nz-thiol-ipa",
+      "image": "https://cdn.shopify.com/s/files/1/0259/1080/4560/files/1400_1700_63687ab0-0807-4daa-be6a-fde74ecc4f6c.png?width=400",
+      "description": "ピンクグレープフルーツやパッションフルーツ、みかん、ライム、白ブドウ、野花を思わせる華やかな香りが広がるヘイジーIPA。ほのかな甘みを持つモルトの風味がホップの苦みを和らげ、ハチミツやビスケット、トフィーを思わせる味わいが全体のバランスを整えています。",
       "source": "kyoto",
-      "changes": {
-        "hops": [
-          [
-            "Saaz"
-          ],
-          [
-            "Saaz",
-            "Merkur"
-          ]
-        ]
-      }
+      "added": "2026-11-29"
     }
   ],
+  "recycled_handles": [],
+  "hops_needing_aroma_review": [
+    "Blanc Hops",
+    "Nelson Sauvin Cryo",
+    "Noble"
+  ],
+  "hops_from_description": [
+    {
+      "id": "b138-c12005",
+      "name": "Green Machine Krush IPA",
+      "hops": [
+        "Krush"
+      ]
+    },
+    {
+      "id": "b138-c12001",
+      "name": "Green Machine IPA",
+      "hops": [
+        "Citra",
+        "Mosaic",
+        "Amarillo",
+        "Ella"
+      ]
+    },
+    {
+      "id": "b085-c12036",
+      "name": "Cyber Sue",
+      "hops": [
+        "Citra",
+        "Mosaic",
+        "Simcoe"
+      ]
+    }
+  ],
+  "new_products_without_hops": [
+    {
+      "id": "r132-c12004",
+      "name": "Boston Tea Party: Lemon Vodka Tea",
+      "source": "antenna"
+    },
+    {
+      "id": "r132-c12003",
+      "name": "Boston Tea Party: Mango Vodka Tea",
+      "source": "antenna"
+    },
+    {
+      "id": "r132-c12002",
+      "name": "Boston Tea Party: Peach Vodka Tea",
+      "source": "antenna"
+    },
+    {
+      "id": "r132-c12001",
+      "name": "Boston Tea Party: Raspberry Vodka Tea",
+      "source": "antenna"
+    },
+    {
+      "id": "b138-c12003",
+      "name": "Hop Broth DDH IPA",
+      "source": "antenna"
+    },
+    {
+      "id": "b138-c12002",
+      "name": "Locust Point Lager",
+      "source": "antenna"
+    },
+    {
+      "id": "b132-c16008",
+      "name": "Nite Lite American Lager",
+      "source": "antenna"
+    },
+    {
+      "id": "b085-c16052",
+      "name": "Hopsmack! Double IPA",
+      "source": "antenna"
+    },
+    {
+      "id": "b085-c16051",
+      "name": "Tiki Torture Pina Colada Sour (Xulコラボ)",
+      "source": "antenna"
+    },
+    {
+      "id": "b130-c16003",
+      "name": "Shipping out of Boston Amber Lager",
+      "source": "antenna"
+    }
+  ],
+  "new_products_sold_out": [],
+  "refreshed": [],
   "refresh_review": [],
   "refresh_errors": {},
   "parse_errors": [],
@@ -249,7 +343,7 @@
   "sources": {
     "antenna": {
       "status": "ok",
-      "added": 0,
+      "added": 16,
       "refreshed": 0
     },
     "southbound": {
@@ -269,8 +363,8 @@
     },
     "kyoto": {
       "status": "ok",
-      "added": 0,
-      "refreshed": 15
+      "added": 1,
+      "refreshed": 0
     }
   },
   "source_errors": {}
