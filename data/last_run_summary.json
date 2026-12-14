@@ -1,933 +1,567 @@
 {
-  "date": "2026-12-08",
+  "date": "2026-12-14",
   "new_products": [
     {
-      "id": "set-50-nov-12",
-      "name": "新商品1本含むおすすめビール4本セット",
-      "brewery": "Long Beach Beer Lab",
-      "style": "DDH Hazy IPA",
-      "abv": "7.6%",
+      "id": "b137-c16006",
+      "name": "Limiter Panic Hazy DIPA",
+      "brewery": "Electric Eye Beer Company",
+      "style": "Hazy DIPA",
+      "abv": "8.3%",
       "hops": [
-        "Rakau",
-        "Nelson Sauvin",
-        "Mosaic Cryo",
-        "Mosaic",
-        "Simcoe",
         "Citra",
-        "Nectaron"
-      ],
-      "url": "https://www.antenna-america.com/products/set-50-nov-12",
-      "image": "",
-      "description": "暗い海の底から現れた鮫のように狂暴で鮮烈なホップの苦みが襲い掛かってきます。ワールプールに投入したラカウ、ネルソン、モザイククライオ、モザイク、シムコーホップによる柑橘や松感が波のように押し寄せ、気付いたらもうヤツの縄張りの中に・・・",
-      "source": "antenna",
-      "added": "2026-12-08"
-    },
-    {
-      "id": "r136-c12004",
-      "name": "Dirty Shirley",
-      "brewery": "Kure's Craft Beverage",
-      "style": "RTD cocktail",
-      "abv": "7%",
-      "hops": [],
-      "url": "https://www.antenna-america.com/products/r136-c12004",
-      "image": "https://cdn.shopify.com/s/files/1/0464/5673/3857/files/DairtyShirley.png?width=400",
-      "description": "Dirty Shirleyは、懐かしさを感じるクラシックなシャーリー・テンプルに、ウォッカのアクセントを加えたカクテルです。本物のチェリーピューレを使用することで、自然で豊かなチェリーの風味を実現。甘く爽やかな味わいの中にほどよいアルコール感が加わり、遊び心と上品さを兼ね備えた一杯に仕上がっています。気軽に楽しみたいときにも、少し特別な気分を味わいたいときにもぴったりのリフレッシングなカクテルです。",
-      "source": "antenna",
-      "added": "2026-12-08"
-    },
-    {
-      "id": "r136-c12003",
-      "name": "Strawberry Vodka Lemonade",
-      "brewery": "Kure's Craft Beverage",
-      "style": "RTD cocktail",
-      "abv": "7%",
-      "hops": [],
-      "url": "https://www.antenna-america.com/products/r136-c12003",
-      "image": "https://cdn.shopify.com/s/files/1/0464/5673/3857/files/StrawberryVodkaLemonade.png?width=400",
-      "description": "この爽やかな缶入りカクテルは、ストロベリーピューレの自然な甘みと、レモンジュースの爽やかな酸味を絶妙に組み合わせています。完熟イチゴのジューシーな風味に、レモンの心地よい酸味、そしてウォッカのアクセントが加わり、フルーティーでバランスの取れた味わいを楽しめます。いつでも気軽に味わえる、爽快で印象的な一杯です。",
-      "source": "antenna",
-      "added": "2026-12-08"
-    },
-    {
-      "id": "r136-c12002",
-      "name": "Orange Cream Vodka Pop",
-      "brewery": "Kure's Craft Beverage",
-      "style": "RTD cocktail",
-      "abv": "7%",
-      "hops": [],
-      "url": "https://www.antenna-america.com/products/r136-c12002",
-      "image": "https://cdn.shopify.com/s/files/1/0464/5673/3857/files/OrangeCreamVodkaPop.png?width=400",
-      "description": "オレンジジュース、ウォッカ、自家製バニラエキスを使用したスモールバッチの缶入りカクテルです。なめらかでクリーミーな口当たりが特徴で、まるでオレンジクリームアイスを思わせる懐かしい味わい。オレンジの爽やかな風味とバニラのやさしい甘みが調和し、大人向けのアレンジを加えたクラシックなオレンジクリームポップのような一杯に仕上がっています。そのまま手軽に楽しめる、どこかノスタルジックな缶入りカクテルです。",
-      "source": "antenna",
-      "added": "2026-12-08"
-    },
-    {
-      "id": "r136-c12001",
-      "name": "Colorado Mule",
-      "brewery": "Kure's Craft Beverage",
-      "style": "RTD cocktail",
-      "abv": "7%",
-      "hops": [],
-      "url": "https://www.antenna-america.com/products/r136-c12001",
-      "image": "https://cdn.shopify.com/s/files/1/0464/5673/3857/files/ColoradoMule.png?width=400",
-      "description": "ジンジャーの刺激と爽快感が際立つ、力強い味わいの缶入りカクテルです。Kure's Ginger Beer、プレミアムウォッカ、そしてライムジュースを使用し、アルコール度数7％に仕上げました。スパイシーなジンジャーの風味、なめらかなウォッカの飲み口、そしてライムの爽やかな酸味が絶妙に調和し、一口ごとに豊かな味わいを楽しめます。手軽さと本格的な味わいを兼ね備えたこのColorado Muleは、まるでロッキー山脈の爽やかな空気を缶に閉じ込めたような一杯です。",
-      "source": "antenna",
-      "added": "2026-12-08"
-    },
-    {
-      "id": "n136-c12001",
-      "name": "Kure's Ginger Beer",
-      "brewery": "Kure's Craft Beverage",
-      "style": "NA Ginger Beer",
-      "abv": "0%",
-      "hops": [],
-      "url": "https://www.antenna-america.com/products/n136-c12001",
-      "image": "https://cdn.shopify.com/s/files/1/0464/5673/3857/files/GingerBeer.png?width=400",
-      "description": "ジンジャービアは名前に「Beer」と付いていますが、ビールではなく、アルコールも含まれていない炭酸飲料です。ジンジャーエールの一種で、より濃厚な生姜の風味が特徴です。Kure's Ginger Beerは、少量ずつ丁寧に造られるクラフトジンジャービア。すべてのバッチで生の生姜を手作業で搾ることから始まり、本格的で力強いジンジャーフレーバーを引き出しています。原材料は、炭酸水、ピュアケーンシュガー（サトウキビ糖）、搾りたての生姜ジュース、そして少量のクエン酸という4つのシンプルで高品質な素材のみ。余計なものを加えず、生姜本来の魅力を最大限に活かしています。一口飲むごとに、生姜の鮮烈な香りと心地よい刺激、爽快な炭酸感が広がる、リフレッシュにぴったりのクラフトドリンクです。",
-      "source": "antenna",
-      "added": "2026-12-08"
-    },
-    {
-      "id": "b127-c16002",
-      "name": "Dad Beer",
-      "brewery": "Long Beach Beer Lab",
-      "style": "DH German Pilsner",
-      "abv": "5.2%",
-      "hops": [
-        "Simcoe"
-      ],
-      "url": "https://www.antenna-america.com/products/b127-c16002",
-      "image": "https://cdn.shopify.com/s/files/1/0464/5673/3857/files/DADBEER_56b3b24b-d913-4ec8-8e9c-17ebaf33f60f.png?width=400",
-      "description": "一家の主である父親達が皆飲んでいたビールを現代風にしたというドライホップドピルスナー。しっかり目のカーボネーションがモルトの軽快な風味を立たせ、さらにドライホッピングで使われているシムコーホップのフローラルやハーブのようなアロマも感じられます。",
-      "source": "antenna",
-      "added": "2026-12-08"
-    },
-    {
-      "id": "b060-c16108",
-      "name": "Kampai from Torrance DDH IPA",
-      "brewery": "Smog City",
-      "style": "West Coast IPA",
-      "abv": "6.8%",
-      "hops": [
         "Nelson Sauvin",
-        "Simcoe",
-        "Cascade",
-        "Columbus",
-        "Strata HyperBoost"
+        "Mosaic Cryo"
       ],
-      "url": "https://www.antenna-america.com/products/b060-c16108",
-      "image": "https://cdn.shopify.com/s/files/1/0464/5673/3857/files/KampaifromTorranceDDHIPA_3.jpg?width=400",
-      "description": "Smog Cityが日本のファンと乾杯するために特別に醸造したダブルドライホップWest Coast IPA。日本以外では、現地のブリュワリーでしか飲めない限定商品です。Smog Cityのビールを温かく迎え、心を込めて分かち合ってくださった日本のファンの方々への感謝を込めた友情の証です。その絆と、遠く離れた場所でも生まれ続ける素晴らしい時間に敬意を表して乾杯を捧げます。甘美なトロピカルフルーツの豊かな波を中心に、やわらかく上品なフローラルノートが温かさと明るさを添えて広がります。続いてフレッシュな柑橘系のニュアンスとほのかな松の香りがトロピカルなアロマを支え、クリーンでキレのある後味へと導きます。ホップにはネルソンソーヴィン、シムコー、エレブス、カスケード、コロンブス、そしてストラータ・ハイパーブーストを贅沢に使用。カリフォルニア州トーランスは、ロサンゼルス郡の中にあり、日系企業（トヨタ、ホンダなど）の拠点が多く、日本人や日系人が多く住む地域として特に有名です。",
+      "url": "https://www.antenna-america.com/products/b137-c16006",
+      "image": "https://cdn.shopify.com/s/files/1/0464/5673/3857/files/LimiterPanicHazyDIPA_1.png?width=400",
+      "description": "シトラ、ネルソン・ソーヴィン、モザイク・クライオを使用し、爆発的なホップの個性を詰め込んだ、フルボリュームのHazy Double IPA。やわらかく濃密なボディに、ジューシーなトロピカルフルーツ、熟した柑橘、ダンクなホップの力強い風味が波のように押し寄せます。なめらかなモルトの土台が飲みやすさを支えつつ、圧倒的な味わいを実現。大胆で型破り、五感を揺さぶる刺激を最大限に楽しむための一本です。音量を上げろ。スピーカーを吹き飛ばせ。パニックはほどほどに。",
       "source": "antenna",
-      "added": "2026-12-08"
+      "added": "2026-12-14"
     },
     {
-      "id": "b037-c12202",
-      "name": "Spruce Tips Hazy IPA",
-      "brewery": "Modern Times",
-      "style": "Hazy IPA",
-      "abv": "6.8%",
-      "hops": [
-        "Simcoe Cryo",
-        "Cascade",
-        "Centennial",
-        "Citra"
-      ],
-      "url": "https://www.antenna-america.com/products/b037-c12202",
-      "image": "https://cdn.shopify.com/s/files/1/0464/5673/3857/files/SpruceTipsIPA.png?width=400",
-      "description": "カスケードとシムコーホップを使用し、柑橘、松、ほんのりとした樹脂感が広がるジューシーな香りが特徴のヘイジーIPAです。手摘みの針葉樹（トウヒ）の新芽を加えることで、森のような爽やかで奥行きのある風味が生まれ、なめらかな口当たりと絶妙に調和。しっかりとしたホップの個性を感じながらも、やわらかでクリアな飲み心地が楽しめる1本です。",
-      "source": "antenna",
-      "added": "2026-12-08"
-    },
-    {
-      "id": "b060-c16104",
-      "name": "Winter Ale",
-      "brewery": "Smog City",
-      "style": "Winter Ale",
-      "abv": "8%",
-      "hops": [],
-      "url": "https://www.antenna-america.com/products/b060-c16104",
-      "image": "https://cdn.shopify.com/s/files/1/0464/5673/3857/files/WinterAle_2.png?width=400",
-      "description": "秋を感じさせる風味をブレンドしたウィンターエール。ジュニパーベリーや松のようなトップノートが、キャラメルやタフィーの甘い香りと重なり合い、口に含むと柑橘や針葉樹の葉のニュアンスが広がります。そのままでも素晴らしい一杯ですが、美味しい料理と合わせればさらに魅力が引き立ちます。",
-      "source": "antenna",
-      "added": "2026-12-08"
-    },
-    {
-      "id": "b127-c16011",
-      "name": "Brose Berry Gose",
-      "brewery": "Long Beach Beer Lab",
-      "style": "Fruited Gose",
-      "abv": "5%",
-      "hops": [],
-      "url": "https://www.antenna-america.com/products/b127-c16011",
-      "image": "https://cdn.shopify.com/s/files/1/0464/5673/3857/files/BroseBerryGose.png?width=400",
-      "description": "あなたのためのご機嫌な一杯がここに登場！その名も「Berry Gose」。ラズベリーとブラックベリーのジューシーな果実感に、ほんのり効かせたシーソルトが絶妙に調和します。まるでビーチの雰囲気そのままに、味覚に心地よい波が押し寄せるフルーティーなビールです。アルコール度数5％で、飲みごたえも十分。さあ、カウアバンガ！",
-      "source": "antenna",
-      "added": "2026-12-08"
-    },
-    {
-      "id": "b127-c16008",
-      "name": "Red Head Retention Red Ale",
-      "brewery": "Long Beach Beer Lab",
-      "style": "Red Ale",
+      "id": "b104-c16033",
+      "name": "Alpine Afterglow Vienna-Style Lager",
+      "brewery": "Pure Project",
+      "style": "Vienna-style Lager",
       "abv": "5.5%",
       "hops": [
-        "Cascade"
+        "Hallertauer Mittelfruher"
       ],
-      "url": "https://www.antenna-america.com/products/b127-c16008",
-      "image": "https://cdn.shopify.com/s/files/1/0464/5673/3857/files/RedHeadRetentionRedAle_2.png?width=400",
-      "description": "こちらはマリスオッター麦芽を使用して醸造されたレッドエールです。美しい琥珀がかった赤色の液体を口に含むと、バランスの取れたトースティーなモルト、キャラメルやトフィーの風味、そして複雑なモルトのコクが楽しめます。ホップにはカスケードを使用し、3週間じっくりラガーリングしています。まろやかで風味豊かな、伝統に根ざした一杯。",
+      "url": "https://www.antenna-america.com/products/b104-c16033",
+      "image": "https://cdn.shopify.com/s/files/1/0464/5673/3857/files/AlpineAfterglow.png?width=400",
+      "description": "秋のキャンプのお供にぴったりなアルコール度数5.5％のウィンナーラガー。ドイツ産の伝統的なノーブルホップ、ハラタウ・ミッテルフリューを使用し、パン生地やキャラメル、フローラルなハチミツの魅力的な香りが広がります。口に含むと、ライ麦パンや松葉、プラリネを思わせる心地よい風味が楽しめます。クリスプで軽やかなボディに、ほのかな甘みを残した後味が特徴。アウトドアで思いきり楽しんだ一日の終わりに、ゆっくりと味わいたい一杯です。",
       "source": "antenna",
-      "added": "2026-12-08"
+      "added": "2026-12-14"
     },
     {
-      "id": "b098-c16039",
-      "name": "Hemi 5.4 Pale",
-      "brewery": "Faction Brewing",
-      "style": "Pale Ale",
-      "abv": "5.4%",
-      "hops": [],
-      "url": "https://www.antenna-america.com/products/b098-c16039",
-      "image": "https://cdn.shopify.com/s/files/1/0464/5673/3857/files/Hemi5.4_4e0c517d-945e-4490-a803-a5f094ee1f8c.png?width=400",
-      "description": "コロンブス、コメット、エウレカップを使ったWest CoastスタイルのPale Ale",
-      "source": "antenna",
-      "added": "2026-12-08"
-    },
-    {
-      "id": "b098-c16005",
-      "name": "Circa '02 IPA",
-      "brewery": "Faction Brewing",
-      "style": "West Coast IPA",
-      "abv": "7%",
+      "id": "b104-c16032",
+      "name": "Between Memories Murky DIPA",
+      "brewery": "Pure Project",
+      "style": "Murky DIPA",
+      "abv": "8.7%",
       "hops": [
-        "Cascade",
-        "Columbus",
-        "Centennial"
+        "Nelson Sauvin",
+        "Mosaic",
+        "Mosaic Cryo"
       ],
-      "url": "https://www.antenna-america.com/products/b098-c16005",
-      "image": "https://cdn.shopify.com/s/files/1/0464/5673/3857/files/Circa_02IPA_3.png?width=400",
-      "description": "モルトには2 RowとCrystal 45、ホップにはCascade、Centennial、Columbusと伝統的な原材料を使ったアメリカンIPA。\rほんのりと茶色がかかった色合いで、柑橘やグレープフルーツの皮、松のような香りが感じられます。ブリュワリーの実力が発揮される王道なWest Coast IPAです。",
+      "url": "https://www.antenna-america.com/products/b104-c16032",
+      "image": "https://cdn.shopify.com/s/files/1/0464/5673/3857/files/BetweenMemoriesMurkyDIPA.png?width=400",
+      "description": "甘いオレンジやパイナップル、カンタロープメロンを思わせるフルーティーな香りが広がります。ネルソン、モザイク、モザイク・クライオホップが、オレンジ・クリームシクルやホワイトピーチ、キーライムの風味を引き出しています。淡い色合いに、ミディアムボディの口当たり。ほのかな甘みと、軽快な飲みやすさをバランスよく両立した印象的な味わいの一杯です。",
       "source": "antenna",
-      "added": "2026-12-08"
+      "added": "2026-12-14"
     },
     {
-      "id": "b041-c12018",
-      "name": "Celebration",
-      "brewery": "Sierra Nevada",
-      "style": "Fresh Hop IPA",
+      "id": "b104-c16031",
+      "name": "Hidden Oasis Murky IPA (Everywhereコラボ)",
+      "brewery": "Pure Project",
+      "style": "Murky IPA",
       "abv": "6.8%",
       "hops": [
-        "Centennial",
-        "Cascade",
-        "Chinook"
+        "Motueka",
+        "Citra Cryo",
+        "Galaxy Abstrax"
       ],
-      "url": "https://www.antenna-america.com/products/b041-c12018",
-      "image": "https://cdn.shopify.com/s/files/1/0464/5673/3857/products/Celeb2.png?width=400",
-      "description": "お使いのブラウザは動画再生に対応していません。  　フレッシュホップに捧げる惜しみない祝福。　1981年より毎年醸造される、Sierra Nevada初のIPAにして、クラフトビール史における最初期のIPAの一つ。彼らの季節商品群の中で最も販売量の多いビールである。ブリュワーが自ら選んだホップをふんだんに使用したこのビールは、アメリカンクラフトビールの歴史の中でも最初期のアメリカンスタイルIPAの1つと言えるだろう。　Celebrationは1981年10月に創業者Ken Grossman（ケン・グロスマン）が冬の季節限定ビールとして醸造を開始し、1983年から現在に至るまではレシピを全く変更していない。すなわち、30年以上経った今でも昔と変わらない味わいを生み出しているのである。そのようなビールが今でも愛され続けているのはひとえにGrosmannの先見性、そして彼のホップに対する飽くなきこだわりの結果だろう。ホップには厳選されたCascade、Centennial、Chinookが使われる。それも単なるホップではなくフレッシュホップ（乾燥させた、採れてから7日以内のホップ）だ。　乾燥しているかどうかやホール・ホップかペレット・ホップかどうか等によって差はあれ、ホップというものは時間経過によって鮮度が落ちて本来のキャラクターが失われていくものである。そこでGrossmanは可能な限り新鮮なホップを手に入れてビールに使う事で生々しいフレイバーを特徴とするビールを造り出したのである。今でこそホップフレイバーが前面に出たビールは当然のように受け入れられているが、1980年代前半にこのような強烈な味わいを演出したのは衝撃的な事である。　現在でも毎年ホップの収穫期前になると、Celebrationに投入するホップを選定することに多くの労力を費やしている。9月の第1週ごろに、今年の醸造に使用するホップの農場を選び、収穫するとすぐに低温で乾燥させて、梱包後にいち早くブリュワリーに届けるのだ。ブリュワリーにホップが届いてからはお祭り騒ぎのようになる。フレッシュホップがブリュワリーに届くと同時に一斉に醸造作業に取り掛かり、パワフルなシトラスのアロマを持つビールを生み出していくのは、Sierra Nevadaにとって冬の始まりを告げる恒例行事なのである。　グラスに注ぐと深いアンバー色にクリーミーなベージュ色のヘッド。香りは強烈な松とシトラス、フローラル、フルーティーでモルト、かすかにスパイシー。味わいはビターなグレープフルーツ、モルト、ほのかにタンジェリンの甘み。フィニッシュはドライでビター。特筆すべきはホップとモルトの例外的なまでのバランスの良さで、ホップフレイバーが存分に楽しめながらも飲み疲れしないまろやかさを持つ。　このビールが冬のホリデーシーズンにおける楽しみの1つに加わることは間違いない。グラスを傾け、Celebrationという名の祝福を享受しよう。",
+      "url": "https://www.antenna-america.com/products/b104-c16031",
+      "image": "https://cdn.shopify.com/s/files/1/0464/5673/3857/files/HiddenOasisMurkyIPA_Everywhere.png?width=400",
+      "description": "カリフォルニア州オレンジカウンティーにある著名なマイクロブリュワリーEverywhereとのコラボHazy IPA。ニュージーランド産モツエカ、ワシントン州産シトラ・クライオ、ギャラクシー・アブストラックスを使用しています。グアバやホワイトピーチ、ハニーデューメロンを思わせる豊かなアロマに、口に含むとオレンジ・クリームシクルや熟したマンゴー、パパイヤの風味が広がります。やわらかな口当たりと淡いイエローの色合いが特徴の、グラスに注いだ太陽のような一杯です。",
       "source": "antenna",
-      "added": "2026-12-08"
+      "added": "2026-12-14"
     },
     {
-      "id": "b037-c16002",
-      "name": "Black House",
-      "brewery": "Modern Times",
-      "style": "Coffee Stout",
-      "abv": "5.8%",
-      "hops": [
-        "CO2 EXTRACT"
-      ],
-      "url": "https://www.antenna-america.com/products/b037-c16002",
-      "image": "https://cdn.shopify.com/s/files/1/0464/5673/3857/files/BlackHouse_fe6e9623-16a5-4f70-8993-1ce7d2c217e8.png?width=400",
-      "description": "フルボディ、しっかりとしたチョコレートのようなフレイバー、強烈なコーヒーのアロマといったインペリアルスタウトのような特徴を持ちながらもアルコール度数は5.8% に抑えたオートミールコーヒースタウト。Modern Timesは自分たちでコーヒーをローストする世界でも数少ないブリュワリーのうちの1つ。そのおかげで、彼らはコーヒー豆の種類やロースト加減などに極限までこだわることができるのである。当然Black Houseにもコーヒー豆を使用しておりエチオピア・ハンベラ75%、スマトラ・マンデリン25%のブレンドをミディアムロースト（コーヒーとして飲んだら美味しくないロースト加減、とのこと。ちなみにこのエチオピア／スマトラブレンドはBlack House Blendとしてコーヒー豆のみでも販売されている）してファーメンターに投入する。これによりこのスタウトの中心となるコーヒーアロマ・フレイバーが生み出されるのだ。Oats、Kiln Coffee Maltなど8種類のモルトを使用しており、ホッピングはビタリングのみでホップエクストラクトを投入している。グラスに注ぐと漆黒の液体にベージュ色のヘッドが乗る。香りはコーヒー、ダークチョコレート、ローストしたモルト、かすかにバニラとシュガー。口に含むとローストコーヒーが支配的でモルトの程よい甘みとのバランスが心地よい。他にもトフィ、チョコレート、ラクトース、ビスケットの複雑な味わい。チョコレート入りエスプレッソのようなビタースイートなフィニッシュ。アルコール度数5.8%とは思えないほどしっかりしたボディとフレイバーが楽しめる。名称のBlack Houseとはイギリスの作家Mervyn Peake（マーヴィン・ピーク）が1946年～1959年の間に発表したThe Gormenghast（ゴーメンガースト）シリーズに由来している。その小説では、登場人物の心の奥底にある空間がBlack Houseと呼ばれている。",
-      "source": "antenna",
-      "added": "2026-12-08"
-    },
-    {
-      "id": "b134-c16015",
-      "name": "Blazed Orange Milkshake Hazy DIPA",
-      "brewery": "Hop Butcher For The World",
-      "style": "Milkshake Hazy DIPA",
-      "abv": "7.5%",
-      "hops": [
-        "Citra",
-        "Strata"
-      ],
-      "url": "https://www.antenna-america.com/products/b134-c16015",
-      "image": "https://cdn.shopify.com/s/files/1/0464/5673/3857/files/BlazedOrangeMilkshake_2.png?width=400",
-      "description": "オレンジ・クリームシクルを思わせる味わいを体現したMilkshake Hazy DIPA。オーツ麦を使用したふんわりとした口当たりに、シトラとストラータホップの風味を重ね、バニラとオレンジのニュアンスを加えています。まるでユニコーンが浮かぶ夢の雲のような、甘く幻想的な味わいです。",
-      "source": "antenna",
-      "added": "2026-12-08"
-    },
-    {
-      "id": "b134-c16014",
-      "name": "Consomme Hazy DIPA",
-      "brewery": "Hop Butcher For The World",
-      "style": "Hazy DIPA",
-      "abv": "8%",
-      "hops": [
-        "Citra",
-        "Mosaic",
-        "Riwaka",
-        "Galaxy",
-        "Riwaka Amplifire Fresh Hop Oil",
-        "Tropical Fusion SubZero Kief"
-      ],
-      "url": "https://www.antenna-america.com/products/b134-c16014",
-      "image": "https://cdn.shopify.com/s/files/1/0464/5673/3857/files/ConsommeHazyDIPA.png?width=400",
-      "description": "シトラ、モザイク、リワカ、ギャラクシー、リワカ・アンプリファイア・フレッシュホップオイル、トロピカルフュージョン・サブゼロ・ホップキーフを使用したFull Suspension Ale。砂糖漬けのレモン、ジューシーなベリー、トロピカルなグミリングを思わせる味わい。",
-      "source": "antenna",
-      "added": "2026-12-08"
-    },
-    {
-      "id": "b134-c16013",
-      "name": "Destination Moon WC DIPA",
-      "brewery": "Hop Butcher For The World",
-      "style": "WC DIPA",
-      "abv": "7.5%",
-      "hops": [
-        "Mosaic",
-        "Chinook",
-        "Simcoe"
-      ],
-      "url": "https://www.antenna-america.com/products/b134-c16013",
-      "image": "https://cdn.shopify.com/s/files/1/0464/5673/3857/files/DestinationMoonWCDIPA_2.png?width=400",
-      "description": "モザイク、シムコー、チヌークを使用したDouble IPA。ホップ由来のダンク感やブルーベリー、爽快な松、甘いグレープフルーツの味わい。",
-      "source": "antenna",
-      "added": "2026-12-08"
-    },
-    {
-      "id": "b134-c16012",
-      "name": "Galaxy Bowl Hazy DIPA",
-      "brewery": "Hop Butcher For The World",
-      "style": "Hazy DIPA",
-      "abv": "7.5%",
-      "hops": [
-        "Galaxy"
-      ],
-      "url": "https://www.antenna-america.com/products/b134-c16012",
-      "image": "https://cdn.shopify.com/s/files/1/0464/5673/3857/files/GalaxyBowlHazyDIPA_2.png?width=400",
-      "description": "ギャラクシーホップのみを使用し、熟したピーチやパイナップル、ジューシーなパッションフルーツを思わせる味わいが重なる濃厚なHazy Double IPA。ブリュワリーの方向性を大きく変える転機となったビール。",
-      "source": "antenna",
-      "added": "2026-12-08"
-    },
-    {
-      "id": "b134-c16011",
-      "name": "Cup Snake Hazy DIPA",
-      "brewery": "Hop Butcher For The World",
-      "style": "Hazy DIPA",
-      "abv": "8%",
-      "hops": [
-        "Simcoe",
-        "Citra",
-        "Peacharine"
-      ],
-      "url": "https://www.antenna-america.com/products/b134-c16011",
-      "image": "https://cdn.shopify.com/s/files/1/0464/5673/3857/files/Cup_Snake_Hazy_DIPA_1.png?width=400",
-      "description": "シムコー、シトラ、ピーチャリンを使用したダブルIPA。タンジェリンやパイナップル、ダンク、ストーンフルーツを思わせる風味が広がります。ビール名のCup Snakeは、球場で隣り合う仲間たちと飲み終えたビールカップを何重にも積み重ねて作り上げる長いヘビ状のオブジェのこと。",
-      "source": "antenna",
-      "added": "2026-12-08"
-    },
-    {
-      "id": "b134-c16010",
-      "name": "Deepen WC IPA",
-      "brewery": "Hop Butcher For The World",
+      "id": "b104-c16030",
+      "name": "Baja Breach WC IPA",
+      "brewery": "Pure Project",
       "style": "WC IPA",
-      "abv": "7.25%",
+      "abv": "7%",
       "hops": [
-        "Motueka",
         "Simcoe",
-        "Nectaron"
+        "Citra Cryo",
+        "Simcoe Abstrax"
       ],
-      "url": "https://www.antenna-america.com/products/b134-c16010",
-      "image": "https://cdn.shopify.com/s/files/1/0464/5673/3857/files/DeepenWCIPA_3.png?width=400",
-      "description": "モツエカを増量し、厳選したシムコーとネクタロンを使用したWest Coast IPA。数年前、ニュージーランド原産のコハツホップを手に、新世代West Coast IPAの可能性に夢中になっていた頃の情熱を形にしました。淡い色合いとホップ由来のしっかりとした飲みごたえを目指し、ルプリンの風味を凝縮した豊かな味わいに仕上げています。最初の1杯は勢いよくグラスに注いで、軽快に飲み干すのがおすすめ。2杯目はじっくりと味わいを楽しんでください。",
+      "url": "https://www.antenna-america.com/products/b104-c16030",
+      "image": "https://cdn.shopify.com/s/files/1/0464/5673/3857/files/BajaBreachWCIPA.png?width=400",
+      "description": "シムコー、シトラ・クライオ、シムコー・アブストラックスをふんだんに使用した新作の限定West Coast IPA。イチゴや樹脂感のある松、ライムを思わせる香りが広がります。口に含むと、レッドカラントやラズベリー、ルビーレッドグレープフルーツの鮮やかな風味が楽しめます。軽やかなボディに、心地よい樹脂感を伴う苦味が余韻を残す仕上がり。コククジラの沿岸生息地保護を目的に、国際的な環境保護NGO「WILDCOAST」とコラボした環境保護への取り組みと、優れた味わいを両立した一本です。",
       "source": "antenna",
-      "added": "2026-12-08"
+      "added": "2026-12-14"
     },
     {
-      "id": "b134-c16009",
-      "name": "Triple Unwind Your Mind TIPA",
-      "brewery": "Hop Butcher For The World",
-      "style": "TIPA",
-      "abv": "10.5%",
+      "id": "b093-c16058",
+      "name": "The Office Mummy TDH WC Hazy Pale Ale",
+      "brewery": "Paperback Brewing",
+      "style": "TDH West Coast Hazy Pale Ale",
+      "abv": "5.7%",
       "hops": [
         "Mosaic",
-        "Motueka",
-        "El Dorado"
-      ],
-      "url": "https://www.antenna-america.com/products/b134-c16009",
-      "image": "https://cdn.shopify.com/s/files/1/0464/5673/3857/files/TripleUnwindYourMindTIPA.png?width=400",
-      "description": "最高品質のモザイク、ヤキマバレーにあるホップ農家、CLS Farmsから直送した香り弾けるエルドラド、そして長年使用してきた中でも最高の出来といえるモツエカを使用しています。Hop Butcherの人気ビール「Unwind Your Mind」をTriple IPAへと進化させた、まさに格別の仕上がり。甘く心地よい至福の世界へと誘う、素晴らしい出来栄えの一本です。",
-      "source": "antenna",
-      "added": "2026-12-08"
-    },
-    {
-      "id": "b134-c16008",
-      "name": "Tavern Cut Hazy DIPA",
-      "brewery": "Hop Butcher For The World",
-      "style": "Hazy DIPA",
-      "abv": "7.5%",
-      "hops": [
-        "Citra",
-        "Vic Secret"
-      ],
-      "url": "https://www.antenna-america.com/products/b134-c16008",
-      "image": "https://cdn.shopify.com/s/files/1/0464/5673/3857/files/Tavern_Cut_Hazy_DIPA.png?width=400",
-      "description": "シトラとヴィック・シークレットホップを使用したHazy Double IPA。目を引く美しい色合いに、オレンジやパイナップル、松を思わせる香りが広がります。思わずピザを注文したくなるようなパッケージデザインを採用。Hop Butcherを代表する一本を選ぶなら、ぜひ候補に加えたい自信作。",
-      "source": "antenna",
-      "added": "2026-12-08"
-    },
-    {
-      "id": "b127-c16028",
-      "name": "Juice in Space DDH Hazy IPA",
-      "brewery": "Long Beach Beer Lab",
-      "style": "DDH Hazy IPA",
-      "abv": "7.6%",
-      "hops": [
-        "Mosaic",
-        "Mosaic Cryo",
-        "Nectaron"
-      ],
-      "url": "https://www.antenna-america.com/products/b127-c16028",
-      "image": "https://cdn.shopify.com/s/files/1/0464/5673/3857/files/JuiceinSpaceDDHHazyIPA_2.png?width=400",
-      "description": "味わいの宇宙へ飛び立つ「Juice In Space」。モザイク、モザイク・クライオ、ネクタロンという圧倒的なホップの組み合わせを駆使し、濃厚でジューシーなホップの世界を作り上げたDDHヘイジーIPAです。パッションフルーツやライチを思わせるトロピカルな果実味が銀河のように広がり、なめらかな口当たりが全体を包み込みます。まるで缶に閉じ込められた宇宙旅行。ホップの魅力を存分に楽しめる、まさに未知なる味わいへのオデッセイです。",
-      "source": "antenna",
-      "added": "2026-12-08"
-    },
-    {
-      "id": "b109-c16044",
-      "name": "Green Knuckle: Citra Wet Hop IPA",
-      "brewery": "Cellarmaker Brewing",
-      "style": "Wet Hop IPA",
-      "abv": "6.4%",
-      "hops": [
+        "Idaho 7",
         "Citra"
       ],
-      "url": "https://www.antenna-america.com/products/b109-c16044",
-      "image": "https://cdn.shopify.com/s/files/1/0464/5673/3857/files/Green_Knuckle_Citra_2.png?width=400",
-      "description": "オレゴン州インディペンデンスにあるColeman Agricultureの畑で収穫された、乾燥工程を経ていないシトラの毬花をそのまま使用したWet Hop IPA。乾燥工程で失われがちな繊細な香気成分、チオールやテルペンがもたらす豊かな香りを存分に引き出し、一般的なシトラホップとはまったく異なる表情を楽しめます。キーライムやタンジェリン、鮮やかなパッションフルーツの香りに、完熟を超えたアルフォンソマンゴーの濃厚なニュアンスが重なります。さらに、ジューシーでフルーティーな香りの奥には、ウェットホップならではの繊細ながらもはっきりとした青々しい個性も。刈りたてのカリフォルニア産スウィートグラスや、ほんのりとした粘り気のあるダンクな香りが感じられます。ホップの収穫シーズンの最盛期をグラスに閉じ込めたような一本。こうしたビールの鮮烈で個性的な風味を生み出す繊細な成分は、時間とともに急速に失われてしまうため、この旬の味わいをできるだけ早めにお楽しみください。Green Knuckleは、毎年展開するシングルホップのウェットホップビールシリーズ。ホップ品種ごとの鮮やかで個性豊かな特徴を引き出すことを目的に、毎回異なる農園のホップを使用し、その土地ならではの表情と、摘みたてならではのフレッシュで自然な風味を最大限に表現しています。朝にホップの蔓から収穫したばかりのホップを、その日の午後には醸造所で使用。各品種が持つ本来の個性を、最もピュアな形で楽しめるシリーズです。",
+      "url": "https://www.antenna-america.com/products/b093-c16058",
+      "image": "https://cdn.shopify.com/s/files/1/0464/5673/3857/files/TheOfficeMummyWCHazyPaleAle.png?width=400",
+      "description": "モザイク、アイダホ7、シトラホップを使用し、3度にわたりドライホップを施したWest Coast Hazy Pale Ale。柑橘やマンゴーに、ほのかなストロベリーの風味が重なります。シルキーな口当たりながら、キレのある後味が特徴です。",
       "source": "antenna",
-      "added": "2026-12-08"
+      "added": "2026-12-14"
     },
     {
-      "id": "b109-c16043",
-      "name": "The Ghost I Used To Be WC IPA (Brujosコラボ)",
-      "brewery": "Cellarmaker Brewing",
+      "id": "b093-c16057",
+      "name": "Sports Golden Pilsner",
+      "brewery": "Paperback Brewing",
+      "style": "Pilsner",
+      "abv": "5%",
+      "hops": [],
+      "url": "https://www.antenna-america.com/products/b093-c16057",
+      "image": "https://cdn.shopify.com/s/files/1/0464/5673/3857/files/Sports_Golden_Pilsner_4.png?width=400",
+      "description": "※絵柄は4種類　ランダムで変わります※鮮やかなゴールドの色合いと、繊細なフローラルやハーブの香りが特徴のリフレッシングなPilsner。軽やかなボディに、ほのかなパンを思わせるモルトの風味が重なります。キレのあるクリーンな苦味と、ドライでバランスの取れた後味は何杯でも飲みたくなる軽快な仕上がり。アメリカで人気のあるスポーツをテーマにしており、ラベルデザインはアメリカンフットボール、サッカー、バスケットボール、アイスホッケーのレトロなスポーツイラストを全面に配した全4種類です。（デザインは選べません）",
+      "source": "antenna",
+      "added": "2026-12-14"
+    },
+    {
+      "id": "b093-c16056",
+      "name": "Misfits of Murder WC IPA",
+      "brewery": "Paperback Brewing",
       "style": "West Coast IPA",
-      "abv": "7%",
+      "abv": "6.8%",
+      "hops": [
+        "Mosaic"
+      ],
+      "url": "https://www.antenna-america.com/products/b093-c16056",
+      "image": "https://cdn.shopify.com/s/files/1/0464/5673/3857/files/MisfitsofMurderWCIPA_2.png?width=400",
+      "description": "ヘリオス、モザイク、ネルソン、カスケード・CGXを使用した新作の限定West Coast IPA。鮮やかな柑橘、ダンクな松、トロピカルフルーツ、白ブドウを思わせる風味が織りなす、インパクトのある味わいが特徴です。クリスプでドライ、ホップの個性を存分に押し出した仕上がり。クリーンでしっかりとした苦味が後味に残る、ホップ好きにはたまらない一本です。",
+      "source": "antenna",
+      "added": "2026-12-14"
+    },
+    {
+      "id": "b041-c12128",
+      "name": "Mosaic Little Thing Hazy IPA",
+      "brewery": "Sierra Nevada",
+      "style": "Hazy IPA",
+      "abv": "7.5%",
+      "hops": [
+        "Mosaic"
+      ],
+      "url": "https://www.antenna-america.com/products/b041-c12128",
+      "image": "https://cdn.shopify.com/s/files/1/0464/5673/3857/files/MosaicLittleThingHazyIPA.png?width=400",
+      "description": "Sierra Nevadaが送る最新の限定Little Thingシリーズ。今作は特に人気の高いホップ品種の一つ、モザイクホップの香りと味わいを引き出し、シルキーで飲みやすいボディに包み込んだ一本です。単調な風味のホップもある一方、モザイクはまるで万華鏡のように多彩な表情を見せてくれます。タンジェリンやライム、ピーチ、パッションフルーツ、ブルーベリーを思わせるジューシーな果実味や、幅広い風味を楽しめるのは、Mosaic Little Thingならではです。",
+      "source": "antenna",
+      "added": "2026-12-14"
+    },
+    {
+      "id": "b041-c12019",
+      "name": "Northern Hemisphere Harvest",
+      "brewery": "Sierra Nevada",
+      "style": "Wet Hop IPA",
+      "abv": "6.7%",
+      "hops": [
+        "Wet Centennial"
+      ],
+      "url": "https://www.antenna-america.com/products/b041-c12019",
+      "image": "https://cdn.shopify.com/s/files/1/0464/5673/3857/files/NorthernHemisphereHarves2026.png?width=400",
+      "description": "Sierra Nevadaのスペシャリティーライン「Harvest」シリーズは彼らのこだわりであるホール・ホップ（生ホップ）の持つ味わいのショーケースとして、様々なホップやホッピング手法を用い醸造されている。彼らはホップ農家と直接取引を行っている為、毎年様々な、まだ市場に出回る前の試作・新種ホップなどをいち早く使用することが可能となっている。このシリーズは、Sierra Nevadaだからこそからこそ生み出せたシリーズであるといっても過言ではないだろう。　北半球を意味するこちらの「Northern Hemisphere」は採れてから24時間以内のワシントン州ヤキマ産ウェットホップ（注）のみを使用したIPA。これによりハーバルで青々しいフレイバー、シトラス、フローラルなアロマがギュッと詰め込まれた仕上がりとなる。1996年に誕生したクラフトビール史における最初のウェットホップIPAの一つであり、その後数多く登場することとなる同種のビールに強い影響を与えた作品である。　アンバー色の見た目にオフホワイトのヘッドが乗る。舌の上では新鮮なホップ由来の柑橘の花、バラ、松といったフレーバーが弾ける。Sierra Nevadaだからこそ実現できるWet Hop IPAをご堪能あれ。注) ウェットホップは「乾燥されていない、採れてから24時間以内のホップ」のこと。ヤキマからサンフランシスコまで車でおよそ9時間程度は掛かるであろうことを考えると、このビールの生産がいかに大変であるかが窺える。ちなみに、ウェットホップと似たような意味合いを持つフレッシュホップの定義は「乾燥させた、採れてから7日以内のホップ」を指す",
+      "source": "antenna",
+      "added": "2026-12-14"
+    },
+    {
+      "id": "b104-c16024",
+      "name": "Rewild WC Pale",
+      "brewery": "Pure Project",
+      "style": "West Coast Pale Ale",
+      "abv": "5%",
       "hops": [
         "Citra",
-        "Simcoe",
-        "Chinook",
-        "Nectaron",
-        "Simcoe Cryo",
-        "Columbus Cryo"
+        "Centennial"
       ],
-      "url": "https://www.antenna-america.com/products/b109-c16043",
-      "image": "https://cdn.shopify.com/s/files/1/0464/5673/3857/files/The_Ghost_I_Used_To_Be_WC_IPA_2.png?width=400",
-      "description": "シトラとシムコーをベースに、複数のホップを組み合わせたWest Coast IPA。チヌークが松や樹脂、グレープフルーツの皮を思わせるクラシックな風味を加え、ネクタロンがパイナップルやパッションフルーツ、熟したストーンフルーツのニュアンスを添えています。さらに、ネクタロン・クライオ、シムコー・クライオ、コロンバス・クライオを重ねることで、ホップのルプリンやオイル、樹脂感を凝縮。青々しさを抑えながら、トロピカルフルーツの鮮やかさと力強いダンクな風味を極限まで引き出しています。ドライですっきりとした後味も特徴です。Brujos Brewingとの前回のコラボレーション「Sixes」での経験をもとに、今回はさらに樹脂感やクライオホップの使用量、味わいの強さを追求。より力強く、ホップの個性を前面に押し出した一杯に仕上げています。",
+      "url": "https://www.antenna-america.com/products/b104-c16024",
+      "image": "https://cdn.shopify.com/s/files/1/0464/5673/3857/files/RewildWCPale.png?width=400",
+      "description": "シトラとセンテニアルホップによる鮮やかで樹脂感のある風味に、ルビーレッドグレープフルーツを思わせるニュアンスが重なり、ドライで松のような余韻へと続きます。軽やかなボディで明るく爽やかな後味、ほのかな苦味が長く続きます。Rewildは年間売上の1%以上を環境保護団体に寄付する「1% for the Planet」への取り組みを通じて、自然環境の再生を目指す植樹活動を支援するビールです。メキシコで行われているマングローブ植樹活動もサポートしており、一杯ごとに自然を守り愛する場所へ還元する想いを感じられる仕上がりです。",
       "source": "antenna",
-      "added": "2026-12-08"
+      "added": "2026-12-14"
     },
     {
-      "id": "b109-c16041",
-      "name": "Pacific Crush WC IPA",
-      "brewery": "Cellarmaker Brewing",
-      "style": "West Coast IPA",
-      "abv": "6.3%",
-      "hops": [
-        "Mosaic",
-        "Citra",
-        "Cascade",
-        "Krush"
-      ],
-      "url": "https://www.antenna-america.com/products/b109-c16041",
-      "image": "https://cdn.shopify.com/s/files/1/0464/5673/3857/files/Pacific_Crush_WC_IPA_2.png?width=400",
-      "description": "明るくクリスプで、ホップの個性を前面に押し出した「Pacific Crush」は、クラシックなウェストコーストIPAに現代的なアレンジを加えた一杯です。モザイク、シトラ、ニュージーランド・カスケード、そして独特の鮮やかな個性を持つクラッシュホップを大胆にブレンド。トロピカルフルーツ、シトラスピール、ダンキーな松のニュアンスが力強く広がります。香りの立ち上がりからマンゴー、グレープフルーツ、パッションフルーツが感じられ、そこにライムリーフやストーンフルーツを思わせるニュアンスが重なります。モルトは軽やかに抑えることでボディをすっきりと仕上げ、ホップの個性を存分に引き立てています。しっかりとした苦味とドライなフィニッシュが、ウェストコーストIPAらしいキレのある爽快な飲み口を生み出しています。",
+      "id": "b058-c16059",
+      "name": "Death by Blueberry",
+      "brewery": "Belching Beaver",
+      "style": "Wheat Ale",
+      "abv": "4.5%",
+      "hops": [],
+      "url": "https://www.antenna-america.com/products/b058-c16059",
+      "image": "https://cdn.shopify.com/s/files/1/0464/5673/3857/files/DeathbyBlueberryWheat_2.png?width=400",
+      "description": "Belching Beaverが手掛けるフルーツを使ったウィートエール。心地良いブルーベリーの風味と小麦特有のフルーティーさが掛け合わさり、軽やかでリフレッシングな味わいに仕上がっています。クリアな黄金色からは予想がつかないほどのしっかりとしたブルーベリー感！",
       "source": "antenna",
-      "added": "2026-12-08"
+      "added": "2026-12-14"
     },
     {
-      "id": "b109-c16040",
-      "name": "Absolutely Fantastic WC IPA (KernRiverコラボ)",
-      "brewery": "Cellarmaker Brewing",
-      "style": "West Coast IPA",
-      "abv": "7%",
+      "id": "b058-c16066",
+      "name": "Imperial Phantom Bride IIPA",
+      "brewery": "Belching Beaver",
+      "style": "Imperial IPA",
+      "abv": "9%",
       "hops": [
         "Citra",
         "Amarillo",
-        "Simcoe"
-      ],
-      "url": "https://www.antenna-america.com/products/b109-c16040",
-      "image": "https://cdn.shopify.com/s/files/1/0464/5673/3857/files/Absolutely_Fantastic_WC_IPA_KernRiver__2.png?width=400",
-      "description": "シトラ、アマリロ、シムコーをたっぷりと使用し、さらにカスケードをアクセントとして加えました。クラシックなホップキャラクターと新世代の華やかな個性を融合させた、まさに「Absolutely Fantastic」（最高に素晴らしい）と呼ぶにふさわしい、力強くジューシーな一杯に仕上げています。Kern River Brewingは2000年代後半、ウェストコーストIPAの可能性を大きく広げたブリュワリーのひとつです。当時の「Just Outstanding」では、シムコーやアマリロといった、今では定番ともいえるホップを大胆にフィーチャーしていました。しかし当時は、それらはまだ非常に新しく、革新的な存在でした。その後登場したのが、シンプルに「Citra Double IPA」と名付けられたDIPA。まだ登場したばかりだったシトラホップを主役に据え、トロピカルフルーツ、ライム、マンゴーを思わせる華やかな個性を存分に引き出した、まさにゲームチェンジャーともいえるビールでした。Cellarmakerが今のようなビールを造っているのも、Kern River Brewingから受けた影響があってこそです。「Absolutely Fantastic」は、ホップがどれほど表現豊かで、力強く主役になれるのかを教えてくれたKRBCへの、全力のリスペクトを込めた一杯です。",
-      "source": "antenna",
-      "added": "2026-12-08"
-    },
-    {
-      "id": "b109-c16039",
-      "name": "Get Pitted WC Pale Ale (Burgeonコラボ)",
-      "brewery": "Cellarmaker Brewing",
-      "style": "West Coast Pale Ale",
-      "abv": "5.7%",
-      "hops": [
         "Simcoe",
-        "Centennial",
-        "Simcoe Cryo"
+        "Mosaic"
       ],
-      "url": "https://www.antenna-america.com/products/b109-c16039",
-      "image": "https://cdn.shopify.com/s/files/1/0464/5673/3857/files/Get_Pitted_2.png?width=400",
-      "description": "シムコー、センテニアル、Freestyle Hops社のトロピカル・フュージョン、シムコー・クライオ、クラッシュ・クライオを使用したWest Coast Pale Ale。クリスプでドライな飲み口に、明るく鮮やかなグレープフルーツの風味と、パッションフルーツグミを思わせる個性的な香りが広がります。クリーンなモルトの味わいをベースに、トロピカルフルーツや柑橘、ほのかなダンク感が重なり、キレのある爽やかな後味に仕上がっています。さあ、波に乗るように、このペールエールを楽しみましょう！サンディエゴを代表するブリュワリーの一つへとなりつつあるBurgeon Beer。両ブリュワリーは以前からPale Aleへの強いこだわりを共有しており、今回のコラボが実現しました。",
+      "url": "https://www.antenna-america.com/products/b058-c16066",
+      "image": "https://cdn.shopify.com/s/files/1/0464/5673/3857/files/ImperialPhantomBrideIIPA.png?width=400",
+      "description": "Belching Beaverの不動の人気ビール、Phantom Brideの強化版が定番商品に仲間入り。チノ・モレノとデフトーンズのビジョンのもと、Belching Beaverのトーマス・ピーターズが巧みに醸造しました。シトラ、アマリロ、シムコー、モザイクホップを通常版の倍量使用し、力強いインペリアルIPAの骨格をしっかりと支えています。お気に入りの音楽を爆音で聞きながら楽しみましょう！",
       "source": "antenna",
-      "added": "2026-12-08"
+      "added": "2026-12-14"
     },
     {
-      "id": "b109-c16036",
-      "name": "Cloudweaver Hazy IPA",
-      "brewery": "Cellarmaker Brewing",
-      "style": "Hazy IPA",
-      "abv": "7%",
-      "hops": [
-        "Citra",
-        "Peacharine",
-        "Nectaron"
-      ],
-      "url": "https://www.antenna-america.com/products/b109-c16036",
-      "image": "https://cdn.shopify.com/s/files/1/0464/5673/3857/files/Cloudweaver_2.png?width=400",
-      "description": "Cellarmakerのブリュワーたちがお気に入りのホップ、シトラ、ピーチャリン、ネクタロンの3品種を主役にした新作のHazy IPA。ホップが絶妙に調和し、ホワイトピーチのグミや熟したハニーデューメロン、トロピカルフルーツを思わせるアロマが立ち上ります。口に運ぶ前からその香りに包まれ、期待感が高まっていく一杯です。",
-      "source": "antenna",
-      "added": "2026-12-08"
-    },
-    {
-      "id": "b109-c16030",
-      "name": "Wild Gooseberry Chase Hazy IPA",
-      "brewery": "Cellarmaker Brewing",
-      "style": "Hazy IPA",
-      "abv": "7.1%",
-      "hops": [
-        "Nelson Sauvin"
-      ],
-      "url": "https://www.antenna-america.com/products/b109-c16030",
-      "image": "https://cdn.shopify.com/s/files/1/0464/5673/3857/files/Wild_Gooseberry_Chase_Hazy_IPA_2.png?width=400",
-      "description": "Cellarmakerが最も気に入っているニュージーランド産ホップ、ネルソンソーヴィンホップのみを使用したHazy IPA。Freestyle Farmというホップ農家の収穫期に現地へ赴き、特に状態が良いロットをブリュワー自らが選定。ネルソンソーヴィンが本来持つ香りと風味を余すことなく表現しました。これほどまでに幅広い香りと味わいを持つホップは他にありません。ネルソンソーヴィンホップの魅力を堪能するのにこれ以上のビールはないと言える自信作。",
-      "source": "antenna",
-      "added": "2026-12-08"
-    },
-    {
-      "id": "b109-c16021",
-      "name": "Timeland WC IPA",
-      "brewery": "Cellarmaker Brewing",
-      "style": "West Coast IPA",
-      "abv": "6.3%",
-      "hops": [
-        "Mosaic",
-        "Citra",
-        "Idaho 7"
-      ],
-      "url": "https://www.antenna-america.com/products/b109-c16021",
-      "image": "https://cdn.shopify.com/s/files/1/0464/5673/3857/files/Timeland_WC_IPA_4.png?width=400",
-      "description": "毎年、Cellarmakerのブリュワー達はアメリカ・パシフィックノースウエスト（北西部）へと足を運び、最高品質のホップを厳選しています。ホップ選定の部屋では、集中力がすべて。まるで時間が止まったかのような静寂の中、香りを一つ一つ確かめながら選び抜いていきます。「Timeland」 は、そのようにして選び抜かれたモザイク、シトラ、アイダホ7の三種を使用して醸しています。この完璧なトリオがもたらすのは、圧倒的なダンクさ（湿った草のような芳香）、シトラスの爽快感、松のようなシャープさ、そしてグアバのような南国の酸味。この一杯は、時の止まる場所から生まれました。",
-      "source": "antenna",
-      "added": "2026-12-08"
-    },
-    {
-      "id": "b109-c16011",
-      "name": "Coffee and Cigarettes",
-      "brewery": "Cellarmaker Brewing",
-      "style": "Smoked Coffee Porter",
-      "abv": "7.7%",
-      "hops": [],
-      "url": "https://www.antenna-america.com/products/b109-c16011",
-      "image": "https://cdn.shopify.com/s/files/1/0464/5673/3857/files/Coffee_and_Cigarettes_3.png?width=400",
-      "description": "Cellarmakerを代表する黒ビールがこのCoffee&Cigarettes。イングリッシュモルトをベースに少量のドイツ製燻製モルトを加え、Sightglass社の南米産コーヒー豆を大量に投入。香ばしいダークチョコレートや濃厚なコーヒーのアロマが口の中で柔らかく広がる絶品。",
-      "source": "antenna",
-      "added": "2026-12-08"
-    },
-    {
-      "id": "b098-c16008",
-      "name": "Puddy Porter",
-      "brewery": "Faction Brewing",
-      "style": "Baltic style Porter",
-      "abv": "8%",
-      "hops": [],
-      "url": "https://www.antenna-america.com/products/b098-c16008",
-      "image": "https://cdn.shopify.com/s/files/1/0464/5673/3857/files/Puddy_Porter.png?width=400",
-      "description": "Baltic Porterというビールスタイルはラガー酵母で発酵し低温で熟成させたPorter。Porter特有の香ばしいモルトの香りがありながらも、ラガーのようにボディが軽く飲み口がすっきりとしているため、食事との相性も抜群です。このPuddy Porterは2014年のGreat American Beer Festivalで銅賞を獲得しており、Factionの人気限定商品です。",
-      "source": "antenna",
-      "added": "2026-12-08"
-    },
-    {
-      "id": "b060-c16120",
-      "name": "Luminous Plasma Hazy IPA",
-      "brewery": "Smog City",
-      "style": "Hazy IPA",
-      "abv": "6.6%",
-      "hops": [],
-      "url": "https://www.antenna-america.com/products/b060-c16120",
-      "image": "https://cdn.shopify.com/s/files/1/0464/5673/3857/files/Luminous_Plasma_Hazy_IPA.png?width=400",
-      "description": "使用するホップをローテーションする「Smog Days Haze Craze」シリーズの最新作。繊細なタンジェリンのニュアンスに、ピーチキャンディやパッションフルーツの香りが重なり、豊かでフルーティーなアロマが口いっぱいに広がります。フルーツを思わせる風味をたっぷりと引き出し、控えめな苦みで後味にはほのかな甘さが残る仕上がり。",
-      "source": "antenna",
-      "added": "2026-12-08"
-    },
-    {
-      "id": "b010-c12011-06",
-      "name": "IPA 6本セット",
-      "brewery": "Stone Brewing",
-      "style": "IPA",
-      "abv": "-",
-      "hops": [],
-      "url": "https://www.antenna-america.com/products/b010-c12011-06",
-      "image": "https://cdn.shopify.com/s/files/1/0464/5673/3857/files/b010-c12011-06.jpg?width=400",
-      "description": "商品名：Stone Stone IPA (355ml) / ストーン アイピーエー商品説明：レモンの皮、フルーティーな柑橘、松のようなホップの香りと、モルトの味わいとのバランスが逸材。これを飲まずにIPAは語れない！スタイル：India Pale AleABV：6.9%IBU：71入数：6",
-      "source": "antenna",
-      "added": "2026-12-08"
-    },
-    {
-      "id": "set-50-nov-11",
-      "name": "IPA Variety Pack 2026",
-      "brewery": "Stone Brewing",
-      "style": "Session IPA",
-      "abv": "4.5%",
+      "id": "b041-c19002",
+      "name": "Torpedo",
+      "brewery": "Sierra Nevada",
+      "style": "Extra IPA",
+      "abv": "7.2%",
       "hops": [
         "Magnum",
-        "Chinook",
-        "Centennial",
-        "Azacca",
-        "Calypso",
-        "Ella",
-        "Vic Secret",
-        "El Dorado",
-        "Sabro",
-        "Loral",
-        "Mosaic",
-        "Vista",
-        "Nelson Sauvin"
+        "Crystal",
+        "Citra"
       ],
-      "url": "https://www.antenna-america.com/products/set-50-nov-11",
-      "image": "https://cdn.shopify.com/s/files/1/0464/5673/3857/files/set-09-jan-01_1_52df897e-26a8-4bfb-bcd2-bd3ea853f29e.png?width=400",
-      "description": ".aa-vp {    --aa-gold: #c89d3c;    --aa-gold-bg: #fdf9ef;    --aa-orange: #d96b27;    --aa-orange-bg: #fff6f0;    --aa-teal: #1f7a7a;    --aa-teal-bg: #f0f9f9;    --aa-plum: #6e3b77;    --aa-plum-bg: #faf2fc;    --aa-border: #e5e7eb;    --aa-text: #1f2937;    --aa-muted: #555e68;    color: var(--aa-text);    line-height: 1.75;    max-width: 100%;  }  .aa-vp-hero {    background: linear-gradient(135deg, #fffdf7 0%, #f5f7fa 100%);    border-left: 4px solid var(--aa-gold);    border-radius: 8px;    padding: 16px 18px;    margin-bottom: 18px;  }  .aa-vp-badge {    display: inline-block;    background: #111827;    color: #ffffff;    font-size: 12px;    font-weight: 700;    letter-spacing: 0.04em;    padding: 3px 10px;    border-radius: 999px;    margin-bottom: 8px;  }  .aa-vp-hero p {    margin: 0 0 10px 0;  }  .aa-vp-hero p:last-child {    margin-bottom: 0;  }  .aa-vp-first-pick {    background: var(--aa-gold-bg);    border: 1px solid #ecd89c;    border-radius: 6px;    padding: 10px 14px;    font-size: 14px;  }  .aa-vp h3 {    margin: 24px 0 12px 0;    padding-bottom: 6px;    border-bottom: 2px solid #f0f1f3;    font-size: 18px;  }  .aa-vp-grid {    display: grid;    grid-template-columns: 1fr;    gap: 12px;    margin-bottom: 22px;  }  @media (min-width: 640px) {    .aa-vp-grid {      grid-template-columns: 1fr 1fr;    }  }  .aa-vp-card {    border: 1px solid var(--aa-border);    border-radius: 8px;    padding: 14px 16px;    background: #ffffff;  }  .aa-vp-card--gold {    border-top: 4px solid var(--aa-gold);    background: var(--aa-gold-bg);  }  .aa-vp-card--orange {    border-top: 4px solid var(--aa-orange);    background: var(--aa-orange-bg);  }  .aa-vp-card--plum {    border-top: 4px solid var(--aa-plum);    background: var(--aa-plum-bg);  }  .aa-vp-card--teal {    border-top: 4px solid var(--aa-teal);    background: var(--aa-teal-bg);  }  .aa-vp-tag {    display: inline-block;    font-size: 11px;    font-weight: 700;    padding: 2px 8px;    border-radius: 4px;    margin-bottom: 6px;  }  .aa-vp-card--gold .aa-vp-tag {    background: var(--aa-gold);    color: #ffffff;  }  .aa-vp-card--orange .aa-vp-tag {    background: var(--aa-orange);    color: #ffffff;  }  .aa-vp-card--plum .aa-vp-tag {    background: var(--aa-plum);    color: #ffffff;  }  .aa-vp-card--teal .aa-vp-tag {    background: var(--aa-teal);    color: #ffffff;  }  .aa-vp-card-title {    font-weight: 700;    font-size: 15px;    margin-bottom: 6px;  }  .aa-vp-card p {    margin: 0;    font-size: 14px;    color: var(--aa-muted);  }  .aa-vp details.aa-vp-acc {    border: 1px solid var(--aa-border);    border-radius: 8px;    margin-bottom: 10px;    background: #fafafa;    overflow: hidden;  }  .aa-vp details.aa-vp-acc[open] {    background: #ffffff;    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);  }  .aa-vp summary.aa-vp-sum {    list-style: none;    cursor: pointer;    padding: 12px 16px;    font-weight: 700;    font-size: 15px;    display: flex;    align-items: center;    justify-content: space-between;    gap: 8px;  }  .aa-vp summary.aa-vp-sum::-webkit-details-marker {    display: none;  }  .aa-vp summary.aa-vp-sum::after {    content: \"＋ 開く\";    font-size: 12px;    font-weight: 600;    color: var(--aa-muted);    background: #eef0f2;    padding: 2px 8px;    border-radius: 999px;    flex-shrink: 0;  }  .aa-vp details[open] > summary.aa-vp-sum::after {    content: \"－ 閉じる\";    background: #e2e6ea;  }  .aa-vp-acc-body {    padding: 0 16px 16px 16px;    border-top: 1px solid #f0f1f3;  }  .aa-vp-acc-body p {    margin: 12px 0;    font-size: 14px;  }  .aa-vp-spec {    background: #f8f9fa;    border-radius: 6px;    padding: 10px 14px;    margin: 10px 0 0 0;    font-size: 13px;    list-style: none;  }  .aa-vp-spec li {    padding: 2px 0;  }飲み比べ4本セット「クラフトビールって難しそう」「海外のビールはクセが強そう」そんな方にこそ手に取ってほしい、飲み比べセットです。ビールはいつも同じ味ばかり…と感じていませんか？このセットに入っている4本は、同じ「IPA」というジャンルでも、香りや口当たり、苦味やジューシーさがまるで違います。まずはここから！ 王道の「STONE IPA」1本からグラスに注いで、香りや味の違いを気軽に楽しんでみてください。まずはここから！4本の味わいの違い最初の一本におすすめSTONE IPA（王道のキレと爽快感）レモンやグレープフルーツ、森の樹々のような爽やかな香りと、スッと切れる心地よい苦味。「これぞ定番！」という一杯なので、まずはここから試すのがおすすめです。トロピカル・まろやかSTONE Hazy IPA（まるでトロピカルジュースのような華やかさ）苦味は控えめで、オレンジやマンゴー、パイナップルのような甘い香りとまろやかな口当たり。ビール特有の苦味が苦手な方にも試しやすい一本です。ご褒美・濃厚ジューシー/// Fear.Movie.Lions Double IPA（ご褒美感のある濃厚ジューシー系）熟した果実やフレッシュなフルーツの香りが広がる、飲みごたえしっかりめの贅沢な一杯。休日の夜や、ゆっくり味わいたい時間にぴったりです。軽やか・気楽に一杯DayFest IPA（軽やかで気楽に楽しめる一杯）パイナップルやマンゴー、柑橘のフルーティーな香りを軽やかに楽しめる、アルコール度数4.5%の飲みやすいタイプ。仕事後のひと息や、最初の一杯にもおすすめです。各ビールの詳しい説明（タップ／クリックで開きます）🍺 1. STONE IPA の詳細を見るまずはStoneの実力をこのIPAから。白色のヘッドと美しい黄金色。はっきりと感じられるレモンの皮、フルーティーシリアルやシトラス、松のようなホップアロマ。軽めのモルトボディに力強いシトラスフレイバーが感じられる味わい。ホップの苦味、モルトの味わいの完璧なバランスが美しい。クリーンな苦味が舌に残り続ける余韻。Stoneチームにとっても一番のお気に入りの一つであるという。ホップの醸し出すアロマやフレイバーを十二分に楽しめる、王道ウェスト・コーストスタイルIPA。ABV：6.9%IBU：71酒類：ビール原材料：麦芽、ホップホップ：Magnum, Chinook, Centennial, Azacca, Calypso, Ella & Vic Secretブリュワリー：Stoneスタイル：India Pale Ale内容量：355ml容器：CAN生産地：CA｜カリフォルニア州エスコンディード🍊 2. STONE Hazy IPA の詳細を見る苦味を抑え醸造する事で、El Dorado、Azacca、Sabro由来のオレンジ、レモン、メロン、マンゴー、パイナップルの様な味わいが華やかに口の中に広がります。アルコール度数6.7%を感じさせない美しく濁ったオレンジの液体は、まるでフルーツビールの様にドリンカブル。缶のデザイン同様カラフルで魅惑的な味わいに仕上がっています。東海岸で産声をあげ、一気に世界中へと広まったHazy IPAというビールスタイル。今ではトレンドを超えて定番となりましたが、Stoneは今回それをどのように表現しているのか？この逸品で是非お確かめください！ABV：6.7%IBU：35酒類：ビール原材料：麦芽、ホップ、小麦、オーツ麦ホップ：El Dorado、Azacca、Sabroブリュワリー：Stoneスタイル：Hazy IPA内容量：355ml容器：CAN生産地：CA｜カリフォルニア州エスコンディード🍇 3. /// Fear.Movie.Lions Double IPA の詳細を見るビールに含まれるアロマは驚くほど芳醇で、収穫中の果樹園にいるよう。フレッシュなフルーツやジューシーなホップ、ほのかなパイナップルへと続き、ホワイトセージや洋梨のアロマもわずかに感じる。味わいも果物の搾りたてジュースのようにフレッシュで、イチゴ、ブドウ、ホワイトセージなどフルーティー。フィニッシュにはキレがあり適度な苦みがある。ホップのフレッシュな味わいを存分に楽しめるダブルIPA。ABV：8.5%IBU：60酒類：ビール原材料：麦芽、ホップホップ：Loral, Mosaicブリュワリー：Stoneスタイル：Hazy Double IPA内容量：355ml容器：CAN生産地：CA｜カリフォルニア州エスコンディード☀️ 4. DayFest IPA の詳細を見る人生はつい、あっという間に過ぎてしまいがち。だからこそ、たまには足を止めて、景色を楽しんでみるのもいい。小さな喜びを大切にして、もっと大きな夢に思いを馳せてみよう。新しい朝は気持ちをリセットするチャンスで、一日の終わりには、ちょっとした乾杯を。この華やかな香りのIPAは、そんなささやかな祝いの時間にぴったりの一本です。モザイク、ヴィスタ、ネルソンソーヴィンホップを使っており、マンゴー、パイナップル、柑橘、バブルガムのようなアロマが楽しめる一杯。ABV：4.5%IBU：-酒類：ビール原材料：麦芽、ホップホップ：Mosaic, Vista, Nelson Sauvinブリュワリー：Stoneスタイル：Session IPA内容量：355ml容器：CAN生産地：CA｜カリフォルニア州エスコンディード",
+      "url": "https://www.antenna-america.com/products/b041-c19002",
+      "image": "https://cdn.shopify.com/s/files/1/0464/5673/3857/files/Torpedo19.2oz.png?width=400",
+      "description": "どこまでも続く究極のホップ体験。2009年より醸造されているアメリカンIPA。Sierra Nevadaにとって定番商品として初めてのアメリカンIPAであり、ブリュワリー設立以来初となる29年目の新定番となった。当時、前年にリリースされた最新のホップであったCitraを使用し、トロピカルなアロマやフレイバーといったCitraのホップキャラクターを最大限まで引き出したIPAである。このビールの名称の由来はケン・グロスマンとブリュワー達が開発した「Hop Torpedo（ホップ・トルピード）」という画期的なドライホッピング設備である。ステンレス製の容器で、150gal（570L）分のビールと80lbs（36kg）分のホール・ホップが入る容量がある。仕組みとして、まず装置をホップで満たし、発酵タンクから送られてきたビールがその中をゆっくりと通過し、また発酵タンクへと戻っていく。バッチサイズにもよるが、タンクに戻るまでに2つの容器を通過し、1分につき3gal（11L）のペースで4日間循環を続ける。これにより無駄な苦みを出すことなく、ホップのフレイバーと香りを最大限引き出すことができるといった優れものである。ふわふわとした白い泡に深いオレンジ色の液色が美しいこのビールは、グラスから素晴らしいシトラスや松、アーシーさ、洋梨、そしてグレープフルーツ、マンゴー、パパイヤといったトロピカルフルーツのアロマが弾け出す。口に含むとまずはモルト由来のパンの様な風味やキャラメルの様な甘味が感じられ、そして最初はスムースにさえ感じられるホッピーさはすぐさまスパイシーなシトラスさへと変貌を遂げ、続いてフローラルさが感じられる味わい。まるで口の中で溶けるかのようなリフレッシングな口当たり、ミディアムボディーでとてもクリーミーな舌触り。クリスピーで心地の良いフィニッシュ。攻撃的だが他のどんなIPAよりも絶妙なバランス。全ての人にオススメしたい素晴らしい味わいのIPA。",
       "source": "antenna",
-      "added": "2026-12-08"
+      "added": "2026-12-14"
     },
     {
-      "id": "vertere-3289",
-      "name": "Stewartia",
-      "brewery": "Vertere",
-      "style": "Session Hazy",
-      "abv": "4%",
+      "id": "b093-c16003",
+      "name": "Satan Wears Pajamas",
+      "brewery": "Paperback Brewing",
+      "style": "Red Ale",
+      "abv": "7.1%",
+      "hops": [
+        "Columbus",
+        "Ekuanot",
+        "Azacca"
+      ],
+      "url": "https://www.antenna-america.com/products/b093-c16003",
+      "image": "https://cdn.shopify.com/s/files/1/0464/5673/3857/files/SatanWearsPajamasRedAle.png?width=400",
+      "description": "温かみのあるモルトの味わいのベースにジャムやプラムのようなニュアンス。コロンバス、エクアノット、アザッカホップを使用。",
+      "source": "antenna",
+      "added": "2026-12-14"
+    },
+    {
+      "id": "b041-c19109",
+      "name": "Cosmic Little Thing",
+      "brewery": "Sierra Nevada",
+      "style": "Hazy Double IPA",
+      "abv": "8%",
+      "hops": [
+        "Comet",
+        "Strata",
+        "Helios"
+      ],
+      "url": "https://www.antenna-america.com/products/b041-c19109",
+      "image": "https://cdn.shopify.com/s/files/1/0464/5673/3857/files/CosmicLittleThing568ml.png?width=400",
+      "description": "Comet、Strata、Heliosホップを大量に使用しており、その美しい濁りはさながら宇宙の星雲のよう。柑橘、キイチゴ、ライチを思わせるフレーバー",
+      "source": "antenna",
+      "added": "2026-12-14"
+    },
+    {
+      "id": "b058-c16024",
+      "name": "Dia De Los Deftones",
+      "brewery": "Belching Beaver",
+      "style": "Mexican Lager w/Lime",
+      "abv": "5%",
+      "hops": [],
+      "url": "https://www.antenna-america.com/products/b058-c16024",
+      "image": "https://cdn.shopify.com/s/files/1/0464/5673/3857/products/diadelos.png?width=400",
+      "description": "ライムを入れたクリスプなメキシカンスタイルのラガー。Digital Bath IPA 続き、Belching Beaverとグラミー賞受賞歴のあるアメリカのオルタナティヴ・メタルバンド 、デフトーンズ（Deftones）とのコラボレーションビール。ビール名のDia De Los Deftonesは、サンディエゴで毎年開催されているデフトーンズ主催のミュージックフェスティバルの名称である。フレッシュなライムのアロマと甘いモルトの香り。ライトなボディに控えめなライムの酸味が感じられる。軽いピルスナーモルトのキャラクターとライムジュースのように爽やかな後味が心地よい。独創性に富んだバンドのすばらしい音楽を聴きながら飲んでほしい一杯。",
+      "source": "antenna",
+      "added": "2026-12-14"
+    },
+    {
+      "id": "b055-c16032",
+      "name": "What What",
+      "brewery": "Revision Brewing",
+      "style": "Double IPA",
+      "abv": "9.1%",
+      "hops": [],
+      "url": "https://www.antenna-america.com/products/b055-c16032",
+      "image": "https://cdn.shopify.com/s/files/1/0464/5673/3857/products/WhatWhatDIPA.png?width=400",
+      "description": "“C Hops” と呼ばれる頭文字がCから始まるアメリカを代表するホップ数種類にEquinoxホップも加え、ホップのキャラクターを最大限に詰め込んだDouble India Pale Ale。それらのホップが、素晴らしいアロマとフレーバーの波をつくり出し、そこにかすかな甘みのあるモルトバックボーンがホップの苦みを支える。アロマを楽しむごとに一口ずつ飲んでいると、あっという間に一杯飲み干してしまうクセになる味わい。　グラスからはホップ由来のトロピカルマンゴー、パパイヤ、パイナップル、爽やかなタンジェリンなどのフルーティーな香りと、松や樹脂を思いおこさせるような苦みのある香りが漂い、モルト由来のキャラメルやビスケットなどの甘みのあるアロマも存在する。味わいは力強いモルトキャラクターに続き、微かなバニラやトフィーなどの甘いフレーバーにリードされ、ホップからのマンゴーやパイナップルなどのフルーティーフレーバーが追いかける。スムースな飲み心地のフルボディ。9.1% ABVらしいしっかりとした飲みごたえのある一杯だが、モルト由来の甘さとホップ由来の苦みが非常に良いバランスの仕上がり。",
+      "source": "antenna",
+      "added": "2026-12-14"
+    },
+    {
+      "id": "b041-c19100",
+      "name": "Atomic Torpedo",
+      "brewery": "Sierra Nevada",
+      "style": "Double IPA",
+      "abv": "9.2%",
+      "hops": [
+        "Cascade",
+        "Centennial",
+        "Mosaic",
+        "Magnum"
+      ],
+      "url": "https://www.antenna-america.com/products/b041-c19100",
+      "image": "https://cdn.shopify.com/s/files/1/0464/5673/3857/files/AtomicTorpedo202319oz.png?width=400",
+      "description": "Hazy IPAに使われるホップとWest Coast IPAに使われるホップ両方をバランス良く使い、それぞれの風味を融合させたIPA。Hazy IPA特有のジューシーでトロピカルな味わいとWest Coast IPA独特の松脂のようなダンク感が楽しめます。完熟フルーツ、松脂、そしてフローラルなフレーバーとしっかりとしたボディが特徴的。味わいのバランス感は流石老舗のSierra Nevadaといったところ。",
+      "source": "antenna",
+      "added": "2026-12-14"
+    },
+    {
+      "id": "b041-c19001",
+      "name": "Pale Ale",
+      "brewery": "Sierra Nevada",
+      "style": "American Pale Ale",
+      "abv": "5.6%",
+      "hops": [
+        "Cascade"
+      ],
+      "url": "https://www.antenna-america.com/products/b041-c19001",
+      "image": "https://cdn.shopify.com/s/files/1/0464/5673/3857/products/PaleAle19.2oz.png?width=400",
+      "description": "全ての始まり。永遠の名作。全米No.1ペールエール。1980年より醸造されている全米No.1の伝説的なペールエールであり、ブリュワリーの看板商品。このビールの誕生（およびCascadeホップの使用）によりクラフトビール革命が起こった。ホームブリュワーの夢に始まり、クラフトビールの代名詞へと変化し、そして数えきれないくらいのブリュワー達に多大な影響を与えたペールエールであり、そのユニークなホール・カスケードホップの松、グレープフルーツやシトラスのアロマとフレイバーは30年以上にわたって飲む人々を虜にさせてきた。これまでも、そしてこれからもずっと変わることなく100%天然の原料を使い、最高品質のモルト、ホール・ホップ、自家製酵母と天然水を使って醸造され、ボトル・コンディション、爽快でしっかりとした味わいであり続ける。ブリュワリーの売り上げの60%を占める看板商品であり、実に$112,000,000（約135億円）の売上高を誇る。そしてその売り上げは毎年伸び続けている。Great American Beer Festivalで4度の金賞に輝き、数えきれないほどたくさんの賞を受賞してきたこのビールの歴史はCascadeホップとクラフトビールの歴史そのものと言っても過言ではない。Cascadeホップは1971年に初めて市場に出回り、幸運にもにわかに勃興のきざしを見せ始めていたクラフトビールの流れに乗ったことで、その後このビールの大ヒットとともに今やアメリカンホップの代名詞とまで言える存在となった。それまでのヨーロピアンホップとは全く異なったキャラクターにより、アメリカの醸造史を塗り替えたとともに、「Cascadeホップ自体がクラフトビールというものを造った」とまで言われている。そして実際にSierra Nevada Pale AleとCascadeホップによって、アメリカン・ペールエールというスタイルそのものが造り出されたのだ。美しい琥珀色。はっきりと感じられるフローラルやシトラスといったホップアロマと温かみのあるモルトフレイバー。完璧と言っていいミディアムボディー、軽めの口当たりで青々とした草やフローラルさを連想させるホップのキャラクターがモルトの甘味とバランスよく絡み合い、爽快感あふれる味わい。ドライフィニッシュで後味にはホッピーさやビターさを感じ、いつも何度でも飲みたくなるようなクセになる味わいはさすが元祖アメリカン・ペールエール。ちなみに、パッケージとドラフトでレシピが異なり、パッケージ商品はアルコール度数5.6%・IBU38でドラフト商品はアルコール度数5.0%・IBU34となっている。",
+      "source": "antenna",
+      "added": "2026-12-14"
+    },
+    {
+      "id": "b055-c16035",
+      "name": "Pour Decisions",
+      "brewery": "Revision Brewing",
+      "style": "Northeast-Style 3XIPA",
+      "abv": "11%",
       "hops": [
         "Mosaic",
-        "Luminosa",
-        "Strata"
+        "Vic Secret",
+        "Amarillo"
       ],
-      "url": "https://verterebrew.com/brewlog/stewartia/",
-      "image": "https://verterebrew.com/wp/wp-content/uploads/2026/12/2nd-Anni_Eifuku--300x300.jpg",
-      "description": "ピーチやマンゴー、パッションフルーツを思わせる甘いトロピカルなアロマ。ほのかなベリーのニュアンスと、オーツ麦由来の柔らかな口当たり。穏やかな苦味と軽やかな余韻。アルコール度数を抑えながらも、豊かなホップの香りを楽しめるSession Hazy IPA。",
-      "source": "vertere",
-      "added": "2026-12-08"
+      "url": "https://www.antenna-america.com/products/b055-c16035",
+      "image": "https://cdn.shopify.com/s/files/1/0464/5673/3857/products/PourDecisions.png?width=400",
+      "description": "アルコール度数11%のNortheast-StyleトリプルIPA。最初は美味しいと思っていたものも飲み続けて泥酔して自分がわからなくなった時。それは間違った決断Poor Decision。そうさせるほど美味しいビール。モザイク、ビックシークレット、アマリロホップで作り上げたこと。それは正しい決断。さぁ、グラスに注ごう。Pour Decision。　グラスからホップ由来のダンクなアロマがあふれ出し、その中にシトラス、トロピカル、フローラルな香りが混ざり合う。松のようなホップアロマとストーンフルーツのジューシーアロマも感じる取ることが出来る。味わいはシトラス感に続いてマンゴーやメロンのジューシーフルーツ、そして樹脂のようなホップ由来のダンクな味わい、後からほのかにパンのようなモルトフレーバーも追いかける。ミドルボディで、ホップの心地良い苦みが残り後を引く美味しさ。トリプルIPAでありながら、11%というアルコール度数を感じさせない飲みやすさがある。",
+      "source": "antenna",
+      "added": "2026-12-14"
     },
     {
-      "id": "westcoast-winter-eclipse",
-      "name": "Winter Eclipse",
-      "brewery": "West Coast Brewing",
-      "style": "Barrel-aged Imperial Stout",
-      "abv": "13.5%",
-      "hops": [],
-      "url": "https://www.westcoastbrewing.jp/beer/winter-eclipse/",
-      "image": "https://www.westcoastbrewing.jp/wp/wp-content/uploads/2026/12/261202_WinterEclipse_art-384x384.jpg",
-      "description": "あっという間に過ぎ去った2026年を締めくくるのは、聖夜に溶け込む漆黒の誘惑。冬の寒さを忘れるほどの重厚なボディ感と、罪深きリッチな味わいに酔いしれる準備はできていますか？ 第20弾となる今作では、アメリカのブルワリー『3 Sons Brewing Co.』クルーの来日に合わせ、用宗でコラボレーションを決行。WCBの秘密の樽保管庫でともにテイスティングをした結果、副原料を加えずとも完璧な仕上がりの木樽を発見。今回は副原料なしのノーマル版と、液体との相性を考慮しパンプキンを投入したアレンジ版の2液種が完成しました。いずれも過去にWCBからリリースした「Double Slumber Party」の元になった原酒を、グレーンウイスキー樽でじっくりと熟成しています。 焙煎したコーヒーやダークチョコレートを思わせる濃厚なアロマに、キャラメリゼした砂糖やトフィー、糖蜜の印象も。香りが広がるにつれて、熟成したオークやスモーキーなニュアンスから、レーズンやウイスキーへ。フルボディで超濃厚、長い余韻を楽しむための一杯。 ※Artwork by @kac_one ■熟成容器：グレーンウイスキー樽\n\n■発酵熟成時間：41か月\n\n■副原料：なし 【保管と賞味方法について】\n\n■保存方法：5℃以下で要冷蔵\n\n■おすすめグラス：スニフター、チューリップ 開栓時に温度が上がってしまうと噴き出す恐れがあります。冷たい状態での開栓をお願いします。開栓時には栓抜きとナイフをご用意ください。蝋付け部分に出ているテープを引っ張り、王冠部分の蝋を剥がしていきます。その後、栓抜きで開栓してください。テープが途中で切れてしまった場合は、栓（王冠）下の蝋部分にナイフで一周ぐるりと切れ目を入れてから、栓抜きで開栓してください。",
-      "source": "westcoast",
-      "added": "2026-12-08"
-    },
-    {
-      "id": "westcoast-spiced-solstice",
-      "name": "Spiced Solstice",
-      "brewery": "West Coast Brewing",
-      "style": "Barrel-aged Imperial Stout",
-      "abv": "13.5%",
+      "id": "b055-c16062",
+      "name": "To Dream NE-Style Hazy IPA",
+      "brewery": "Revision Brewing",
+      "style": "NE-style Hazy IPA",
+      "abv": "7%",
       "hops": [
-        "Pumpkin"
+        "Samba"
       ],
-      "url": "https://www.westcoastbrewing.jp/beer/spiced-solstice/",
-      "image": "https://www.westcoastbrewing.jp/wp/wp-content/uploads/2026/12/261202_SpicedSolstice_art-384x384.jpg",
-      "description": "あっという間に過ぎ去った2026年を締めくくるのは、聖夜に溶け込む漆黒の誘惑。冬の寒さを忘れるほどの重厚なボディ感と、罪深きリッチな味わいに酔いしれる準備はできていますか？ 第20弾となる今作では、アメリカのブルワリー『3 Sons Brewing Co.』クルーの来日に合わせ、用宗でコラボレーションを決行。WCBの秘密の樽保管庫でともにテイスティングをした結果、副原料を加えずとも完璧な仕上がりの木樽を発見。今回は副原料なしのノーマル版と、液体との相性を考慮しパンプキンを投入したアレンジ版の2液種が完成しました。いずれも過去にWCBからリリースした「Double Slumber Party」の元になった原酒を、グレーンウイスキー樽でじっくりと熟成しています。 キャラメルやチョコレート、コーラなど豊かで甘く深い糖蜜のニュアンス。シナモンやジンジャーの温かみを感じるスパイシーさに、ウイスキーを思わせるアルコールの温もり。ドライベリーやダークフルーツのほのかな香りが、ロースト感あるニュアンスを引き立て、濃厚さはどこまでも続いていく。 ※Artwork by @kac_one ■熟成容器：グレーンウイスキー樽\n\n■発酵熟成時間：41か月\n\n■副原料：パンプキンピューレ、スパイス 【保管と賞味方法について】\n\n■保存方法：5℃以下で要冷蔵\n\n■おすすめグラス：スニフター、チューリップ 開栓時に温度が上がってしまうと噴き出す恐れがあります。冷たい状態での開栓をお願いします。開栓時には栓抜きとナイフをご用意ください。蝋付け部分に出ているテープを引っ張り、王冠部分の蝋を剥がしていきます。その後、栓抜きで開栓してください。テープが途中で切れてしまった場合は、栓（王冠）下の蝋部分にナイフで一周ぐるりと切れ目を入れてから、栓抜きで開栓してください。",
-      "source": "westcoast",
-      "added": "2026-12-08"
+      "url": "https://www.antenna-america.com/products/b055-c16062",
+      "image": "https://cdn.shopify.com/s/files/1/0464/5673/3857/products/ToDream.png?width=400",
+      "description": "まるで夢のように味わい深いこのビールはBelching Beaverとコラボして誕生した作品です。砂糖漬けされたオレンジやマンゴー果実のような味わいが特徴的なSambaホップをメインに使用しています。",
+      "source": "antenna",
+      "added": "2026-12-14"
     },
     {
-      "id": "westcoast-across-the-clouds",
-      "name": "Across the Clouds",
-      "brewery": "West Coast Brewing",
-      "style": "Hazy India Pale Ale",
-      "abv": "6%",
+      "id": "b041-c19070",
+      "name": "Hazy Little Thing",
+      "brewery": "Sierra Nevada",
+      "style": "Hazy IPA",
+      "abv": "6.7%",
       "hops": [
         "Citra",
-        "Nectaron",
-        "Eggers Special"
+        "El Dorado",
+        "Magnum",
+        "Mosaic",
+        "Simcoe"
       ],
-      "url": "https://www.westcoastbrewing.jp/beer/across-the-clouds/",
-      "image": "https://www.westcoastbrewing.jp/wp/wp-content/uploads/2026/12/261202_AcrosstheClouds_art-384x384.jpg",
-      "description": "WCB × everywhere Collaboration! 🇺🇸カリフォルニアのブルワリー『everywhere』との初コラボ。WCBでブルワーとして活躍中のShreyas（Wandering Boi）がかつて所属していた縁から繋がった、特別なビールが完成！ 今作では、everywhereの醸造テクニックに倣い、チームがよく使用する麦芽構成や酵母をレシピに採用（Flaked Oatsの量をより多く、酵母はA38 Juice💡）。 さらに、ビール造りにおける細やかな調整やさまざまな確認を徹底する彼らの姿勢に刺激を受け、改めて一つひとつの工程を丁寧に見直し仕込みました。 ドライホップには、NZ産 ＠eggershops のSpecial Xを中心に、相性の良いCitraとNectaronをチョイスし、トロピカルや柑橘フルーツを連想させる豊かなアロマへ。口に含んだ瞬間、シトラスなニュアンスや繊細な甘さが口いっぱいに。穏やかでクリーンな苦みが、フルーティーな風味を損なうことなく良いバランスを保ち、厚みのあるボディも飲み応え抜群。 雲を超え、海を越えて結ばれた絆と、お互いのブランドへのリスペクトが詰まった『Across the Clouds』が、ふたつの空をひとつに☁️ ※Artwork by @kac_one",
-      "source": "westcoast",
-      "added": "2026-12-08"
+      "url": "https://www.antenna-america.com/products/b041-c19070",
+      "image": "https://cdn.shopify.com/s/files/1/0464/5673/3857/products/HazyLittleThing19.2.png?width=400",
+      "description": "“Hazy Little Thing IPA”は、無濾過で濁ったホップ爆弾のようなIPA（注）。　ブリュワーの特権の一つとして、製造途中のビールをタンクから直接飲むことが出来るということがある。多くのビールは、タンクから出た後、更に味わいに磨きをかける必要があるが、そうでないものもある。Sierra Nevadaは、このブリュワリーだけでしか得られない体験を多くの人に広めたいと願い、そうしてこの無濾過でピュアなIPAは誕生した。　濁った黄金色の液色。香りはトロピカルフルーツ、ストーンフルーツ、シトラス、青々とした草にモルトのアロマも感じられる。味わいはジューシーなフルーツフレイバーにあふれ、ほんのりとした甘味とともにマイルドな苦味が楽しめる仕上がり。注) 2016年に一大ブームを巻き起こした、濁った液色とそのジューシーさが特徴の濁った外観が特徴のペールエールやIPA。アメリカ北東部ニューイングランド地方に起源を持つこれらのビール最大の特徴は“濁っている”こと。濁ったビールと聞くとあまり状態の良くないものを連想してしまう人もいるかもしれないが、実際のところ普段良く飲むペールエールやIPAたちも元々は濁っている。グラスに注いだ際に美しい色鮮やかな液体が顔を覗かせているのは、ビールを濁らせる細かい不純物が製造工程において濾過されているためである。不純物と言うと語弊を与えてしまうかもしれないが、それらはビールの製造過程で使われた酵母であり、ホップの残りである。もちろんずっと長い間残ってしまっていると、それらがビールの色を黒ずませ、さらには味を変化させるなどの原因となってしまうが、濾過をすることによりペールエール・IPAの魅力の一部でもあるホップによるフルーティーなアロマも同時にごく僅かではあるものの、失われてしまう。これら東海岸スタイルは濾過しない事により、スムースでクリーミーな口当たりを、そしてホップによる苦味を抑え、代わりにトロピカルでジューシーな、まるでフルーツジュースのような甘みをビールに持たせるのである",
+      "source": "antenna",
+      "added": "2026-12-14"
     },
     {
-      "id": "kyoto-its-ok-to-change-mind",
-      "name": "意見は変えたっていい (IT'S OKAY TO CHANGE YOUR MIND)",
-      "brewery": "Kyoto Brewing",
-      "style": "Belgian Ale",
-      "abv": "6%",
+      "id": "set-50-nov02",
+      "name": "【Revision】爽快なWest Coastから濃密なHazy DIPAまで、最新作3種飲み比べセット",
+      "brewery": "Revision Brewing",
+      "style": "West Coast IPA",
+      "abv": "6.25%",
+      "hops": [],
+      "url": "https://www.antenna-america.com/products/set-50-nov02",
+      "image": "https://cdn.shopify.com/s/files/1/0464/5673/3857/files/Revision_e09dd2b3-553f-468c-94f6-955a59f1ad48.jpg?width=400",
+      "description": "柑橘と松の爽快なキレが冴え渡るクラシックかつモダンなWest Coast IPA、桃やマンゴーの果実感あふれる滑らかなHazy IPA、そしてアルコール8%の満足感を誇るシルキーで濃厚なHazy DIPAの3本セットRevision Dust & Buckle Hazy IPA (473ml) / ダスト アンド バックル【11/5出荷】このヘイジーな暴れ馬を放て。Revisionが手掛けるHazy IPAならではの濃厚なホップキャラクターが、マンゴー、オレンジ、ピーチ、トロピカルシトラスを思わせるジューシーな味わいをたっぷりと引き出します。やわらかくふんわりとしたボディがなめらかな飲み口を生み、穏やかな苦味が心地よく余韻に残ります。存在感のある味わいながら、ジューシーで軽快に楽しめる一杯です。",
+      "source": "antenna",
+      "added": "2026-12-14"
+    },
+    {
+      "id": "vertere-3292",
+      "name": "Australis",
+      "brewery": "Vertere",
+      "style": "Hazy IPA",
+      "abv": "6.5%",
       "hops": [
-        "Willamette",
-        "Pacifica (NZ Hops)"
+        "Citra",
+        "Motueka",
+        "Motueka Kief"
       ],
-      "url": "https://kyotobrewing.com/products/its-ok-to-change-mind",
-      "image": "https://cdn.shopify.com/s/files/1/0259/1080/4560/files/1400_1700_6d4acfd1-2e23-40e2-939b-5837de36b5f2.png?width=400",
-      "description": "かつて造っていた定番「黒潮の如く」をしっかり踏襲した、今の京都醸造が考える黒の常識を変える黒ビール チョコレートやレーズンを思わせる甘やかなモルトの風味に、ベルジャン酵母が生み出す果実のような香りを重ねました。オーツ麦が生み出すやわらかくクリーミーな口当たりと、軽やかでキレのある後味が、豊かな味わいを心地よくまとめます。",
-      "source": "kyoto",
-      "added": "2026-12-06"
+      "url": "https://verterebrew.com/brewlog/australis/",
+      "image": "https://verterebrew.com/wp/wp-content/uploads/2026/12/254_Australis_Root-Branch_261119fix-300x300.jpg",
+      "description": "アメリカ・ニューヨークのRoot + BranchとのコラボレーションによるHazy IPA。マンゴーやパッションフルーツ、ライムやほのかにココナッツを思わせる濃密なアロマ。大量に使用した小麦とオーツ麦による滑らかで柔らかな口当たり。甘いトロピカルなニュアンスと爽やかな柑橘の香りが穏やかな苦味とともに広がる。",
+      "source": "vertere",
+      "added": "2026-12-14"
+    },
+    {
+      "id": "westcoast-starwatcher-xmas",
+      "name": "Starwatcher Xmas",
+      "brewery": "West Coast Brewing",
+      "style": "West Coast IPA",
+      "abv": "7%",
+      "hops": [
+        "LUPOMAX",
+        "Mosaic",
+        "Simcoe"
+      ],
+      "url": "https://www.westcoastbrewing.jp/beer/starwatcher-xmas/",
+      "image": "https://www.westcoastbrewing.jp/wp/wp-content/uploads/2026/12/261209_StarwatcherXmas_art-1-384x384.jpg",
+      "description": "冬の空気が張り詰めるクリスマスの夜、富士山を望むお気に入りの場所へ出かけたHop Dude親子。見上げた先には、星降る夜空を駆け抜ける、あのシルエット。今夜の出来事は、ふたりだけの秘密にしておこう。 WCBのフラッグシップ『Starwatcher』のシーズン限定ラベル。定番ホップのCitra・Mosaic・Simcoeをふんだんに使用。 ぶどうやパイニーを連想させるダンクで華やかなアロマ。シトラスやベリーのフルーティーな要素も重なり、芳醇なウッディさやハーブのような青々しい草のニュアンスから、飲みごたえのある一杯に。",
+      "source": "westcoast",
+      "added": "2026-12-14"
+    },
+    {
+      "id": "westcoast-tropical-punch",
+      "name": "Tropical Punch",
+      "brewery": "West Coast Brewing",
+      "style": "Hazy Double IPA",
+      "abv": "7.5%",
+      "hops": [
+        "Southern Cross (NZ Hops)",
+        "Motueka",
+        "Riwaka",
+        "Tropical Fusion Kief",
+        "Riwaka Kief"
+      ],
+      "url": "https://www.westcoastbrewing.jp/beer/tropical-punch/",
+      "image": "https://www.westcoastbrewing.jp/wp/wp-content/uploads/2026/12/261209_TropicalPunch_art-384x384.jpg",
+      "description": "混ぜるなキケン？いやいや、混ぜたら最高かも。WCBの秘密の地下ラボの片隅で繰り広げる、Hop Dude研究員が密かに企てた、とある実験。 シングル使いがセオリーの@freestylehops製 Hop Kief※1を、今回はTropical Fusion※2とRiwakaの2種類で併用チャレンジ！巻き起こるのは、未体験ゾーンの超濃厚トロピカルウェーブ。 ※1…液体化された濃縮ルプリン💣\n\n※2…Riwaka・Southern Cross・Motuekaの3種ホップを同じ区画で一緒に栽培&収穫する製法で生まれたブレンドホップ 熟したメロンを連想させる濃厚アロマ。さらにマンゴーのようなトロピカルフルーツの香りが加わり、ジューシーさたっぷり。後味にはフレッシュな草の印象も感じられ、爽やかながらフルボディで飲み応えバツグン。 名前に騙されないで。これはオトナだけのキケンなパンチ🥊制御不能のエネルギーを手に入れたHop Dudeたちは、ロケットにまたがり星々の先へ行ったっきり戻って来ない。ルール無用なこの一杯、イイ子のみんなはマネしないでね。",
+      "source": "westcoast",
+      "added": "2026-12-14"
+    },
+    {
+      "id": "westcoast-citrus-party",
+      "name": "Citrus Party",
+      "brewery": "West Coast Brewing",
+      "style": "Session Hazy IPA",
+      "abv": "5%",
+      "hops": [
+        "Limequat"
+      ],
+      "url": "https://www.westcoastbrewing.jp/beer/citrus-party/",
+      "image": "https://www.westcoastbrewing.jp/wp/wp-content/uploads/2026/12/261209_CitrusParty_art-384x384.jpg",
+      "description": "静岡のWCB直営店『12 - twelve』9周年記念！ WCBのルーツは、Mr.Dがブルワリー創業前に開いた1軒のビアバーから。 現在の場所へ店舗が移ってからも、多くのファンの方に支えられ9年経つ今も爆進中。 毎年恒例のフルーツパーティーな周年ビール！今年は、爽やかな飲み口が駆け巡る“シトラス”がテーマ。店舗スタッフも仕込みに参加し、感謝を込めた特別な一杯に。 WCB初使用となる@freestylehopsのLimequatでドライホップをおこない、グレープフルーツ果汁を副原料として投入。ライムやレモンのように爽快な柑橘アロマが広がり、果肉たっぷりのオレンジジュースを思わせる味わいに。ほのかな甘みと苦みに加えてシトラス感ある酸味が加わり、おかわりを欲する飲み口に。 駆け抜ける師走の合間に、ひとときの休息。優しい飲み心地に油断して、気付けば乾杯エンドレス？――実はそれ、すべてHop Dudeたちの思惑だったりして🤪",
+      "source": "westcoast",
+      "added": "2026-12-14"
     }
   ],
   "recycled_handles": [],
   "hops_needing_aroma_review": [
-    "CO2 EXTRACT",
-    "Eggers Special",
-    "Pumpkin",
-    "Riwaka Amplifire Fresh Hop Oil",
-    "Tropical Fusion SubZero Kief"
+    "Galaxy Abstrax",
+    "LUPOMAX",
+    "Limequat",
+    "Samba",
+    "Simcoe Abstrax",
+    "Tropical Fusion Kief",
+    "Wet Centennial"
   ],
   "hops_from_description": [
     {
-      "id": "set-50-nov-12",
-      "name": "新商品1本含むおすすめビール4本セット",
-      "hops": [
-        "Rakau",
-        "Nelson Sauvin",
-        "Mosaic Cryo",
-        "Mosaic",
-        "Simcoe",
-        "Citra",
-        "Nectaron"
-      ]
-    },
-    {
-      "id": "b127-c16002",
-      "name": "Dad Beer",
-      "hops": [
-        "Simcoe"
-      ]
-    },
-    {
-      "id": "b060-c16108",
-      "name": "Kampai from Torrance DDH IPA",
-      "hops": [
-        "Nelson Sauvin",
-        "Simcoe",
-        "Cascade",
-        "Columbus",
-        "Strata HyperBoost"
-      ]
-    },
-    {
-      "id": "b127-c16008",
-      "name": "Red Head Retention Red Ale",
-      "hops": [
-        "Cascade"
-      ]
-    },
-    {
-      "id": "b134-c16015",
-      "name": "Blazed Orange Milkshake Hazy DIPA",
+      "id": "b137-c16006",
+      "name": "Limiter Panic Hazy DIPA",
       "hops": [
         "Citra",
-        "Strata"
+        "Nelson Sauvin",
+        "Mosaic Cryo"
       ]
     },
     {
-      "id": "b134-c16012",
-      "name": "Galaxy Bowl Hazy DIPA",
-      "hops": [
-        "Galaxy"
-      ]
-    },
-    {
-      "id": "b127-c16028",
-      "name": "Juice in Space DDH Hazy IPA",
+      "id": "b093-c16058",
+      "name": "The Office Mummy TDH WC Hazy Pale Ale",
       "hops": [
         "Mosaic",
-        "Mosaic Cryo",
-        "Nectaron"
-      ]
-    },
-    {
-      "id": "b109-c16044",
-      "name": "Green Knuckle: Citra Wet Hop IPA",
-      "hops": [
+        "Idaho 7",
         "Citra"
       ]
     },
     {
-      "id": "b109-c16043",
-      "name": "The Ghost I Used To Be WC IPA (Brujosコラボ)",
+      "id": "b093-c16056",
+      "name": "Misfits of Murder WC IPA",
       "hops": [
-        "Citra",
-        "Simcoe",
-        "Chinook",
-        "Nectaron",
-        "Simcoe Cryo",
-        "Columbus Cryo"
+        "Mosaic"
       ]
     },
     {
-      "id": "b109-c16041",
-      "name": "Pacific Crush WC IPA",
+      "id": "b041-c12128",
+      "name": "Mosaic Little Thing Hazy IPA",
       "hops": [
-        "Mosaic",
-        "Citra",
-        "Cascade",
-        "Krush"
+        "Mosaic"
       ]
     },
     {
-      "id": "b109-c16040",
-      "name": "Absolutely Fantastic WC IPA (KernRiverコラボ)",
+      "id": "b058-c16066",
+      "name": "Imperial Phantom Bride IIPA",
       "hops": [
         "Citra",
         "Amarillo",
-        "Simcoe"
-      ]
-    },
-    {
-      "id": "b109-c16039",
-      "name": "Get Pitted WC Pale Ale (Burgeonコラボ)",
-      "hops": [
         "Simcoe",
-        "Centennial",
-        "Simcoe Cryo"
+        "Mosaic"
       ]
     },
     {
-      "id": "b109-c16036",
-      "name": "Cloudweaver Hazy IPA",
+      "id": "b093-c16003",
+      "name": "Satan Wears Pajamas",
       "hops": [
-        "Citra",
-        "Peacharine",
-        "Nectaron"
+        "Columbus",
+        "Ekuanot",
+        "Azacca"
       ]
     },
     {
-      "id": "b109-c16030",
-      "name": "Wild Gooseberry Chase Hazy IPA",
+      "id": "b041-c19109",
+      "name": "Cosmic Little Thing",
       "hops": [
-        "Nelson Sauvin"
+        "Comet",
+        "Strata",
+        "Helios"
       ]
     }
   ],
   "new_products_without_hops": [
     {
-      "id": "r136-c12004",
-      "name": "Dirty Shirley",
+      "id": "b093-c16057",
+      "name": "Sports Golden Pilsner",
       "source": "antenna"
     },
     {
-      "id": "r136-c12003",
-      "name": "Strawberry Vodka Lemonade",
+      "id": "b058-c16059",
+      "name": "Death by Blueberry",
       "source": "antenna"
     },
     {
-      "id": "r136-c12002",
-      "name": "Orange Cream Vodka Pop",
+      "id": "b058-c16024",
+      "name": "Dia De Los Deftones",
       "source": "antenna"
     },
     {
-      "id": "r136-c12001",
-      "name": "Colorado Mule",
+      "id": "b055-c16032",
+      "name": "What What",
       "source": "antenna"
     },
     {
-      "id": "n136-c12001",
-      "name": "Kure's Ginger Beer",
+      "id": "set-50-nov02",
+      "name": "【Revision】爽快なWest Coastから濃密なHazy DIPAまで、最新作3種飲み比べセット",
       "source": "antenna"
-    },
-    {
-      "id": "b060-c16104",
-      "name": "Winter Ale",
-      "source": "antenna"
-    },
-    {
-      "id": "b127-c16011",
-      "name": "Brose Berry Gose",
-      "source": "antenna"
-    },
-    {
-      "id": "b098-c16039",
-      "name": "Hemi 5.4 Pale",
-      "source": "antenna"
-    },
-    {
-      "id": "b109-c16011",
-      "name": "Coffee and Cigarettes",
-      "source": "antenna"
-    },
-    {
-      "id": "b098-c16008",
-      "name": "Puddy Porter",
-      "source": "antenna"
-    },
-    {
-      "id": "b060-c16120",
-      "name": "Luminous Plasma Hazy IPA",
-      "source": "antenna"
-    },
-    {
-      "id": "b010-c12011-06",
-      "name": "IPA 6本セット",
-      "source": "antenna"
-    },
-    {
-      "id": "westcoast-winter-eclipse",
-      "name": "Winter Eclipse",
-      "source": "westcoast"
     }
   ],
-  "new_products_sold_out": [
-    "set-50-nov-12"
-  ],
+  "new_products_sold_out": [],
   "refreshed": [
     {
-      "id": "vertere-2161",
-      "name": "Galanthus",
+      "id": "vertere-869",
+      "name": "Ambrax",
       "source": "vertere",
       "changes": {
         "hops": [
           [
-            "Citra",
-            "Cascade",
-            "Amarillo",
-            "Centennial",
-            "Tettnanger"
+            "El Dorado",
+            "Azacca"
           ],
           [
-            "Cascade",
-            "Comet",
-            "Tettnanger",
-            "Amarillo",
-            "Citra"
-          ]
-        ]
-      }
-    },
-    {
-      "id": "vertere-1622",
-      "name": "Coffea",
-      "source": "vertere",
-      "changes": {
-        "hops": [
-          [
-            "Tettnanger"
-          ],
-          [
-            "Comet"
+            "Mosaic"
           ]
         ]
       }
@@ -940,7 +574,7 @@
   "sources": {
     "antenna": {
       "status": "ok",
-      "added": 38,
+      "added": 24,
       "refreshed": 0
     },
     "southbound": {
@@ -951,7 +585,7 @@
     "vertere": {
       "status": "ok",
       "added": 1,
-      "refreshed": 2
+      "refreshed": 1
     },
     "westcoast": {
       "status": "ok",
@@ -960,7 +594,7 @@
     },
     "kyoto": {
       "status": "ok",
-      "added": 1,
+      "added": 0,
       "refreshed": 0
     }
   },
