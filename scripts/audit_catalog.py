@@ -69,9 +69,10 @@ KNOWN_UNRESOLVED_HOPS |= {"Noble", "Blanc Hops"}
 # CO2 EXTRACT=苦味づけ用のCO2ホップエキスという製品の種類で品種ではない(Modern Times Black House)。
 # Eggers Special=NZのEggers Hops農場の名前つきセレクション(WCB Across the Clouds。説明文は"Special X"。小売店の記載ではRiwaka由来とも
 #   農場の育種品種とも書かれ、公式の品種資料が見つからない。同じ物の旧称らしい"Special X"は上で既に未解決扱い)。香りの数値の根拠が無い
-# Tropical Fusion SubZero Kief=Freestyle Hopsのin-fieldブレンド(Riwaka/Southern Cross/Motueka、小売店の記載)のKief版。
-#   単一品種ではないので1つの元品種のベクトルを当てられない(上の"Tropical Fusion"と同じ扱い。Hop Butcher Consomme Hazy DIPA)
-KNOWN_UNRESOLVED_HOPS |= {"CO2 EXTRACT", "Eggers Special", "Tropical Fusion SubZero Kief"}
+# Tropical Fusion Kief=Freestyle Hopsのin-fieldブレンド(Riwaka/Southern Cross/Motueka、小売店の記載)のKief版。
+#   単一品種ではないので1つの元品種のベクトルを当てられない(上の"Tropical Fusion"と同じ扱い。WCB Tropical Punch、Hop Butcher Consomme Hazy DIPAの
+#   "Tropical Fusion SubZero Kief"は HOP_NAME_FIXES でこの名前に寄せる)
+KNOWN_UNRESOLVED_HOPS |= {"CO2 EXTRACT", "Eggers Special", "Tropical Fusion Kief"}
 
 
 # 「同一商品か」の判定ロジックは週次スクリプトと共通なので、update_products.pyの定義を使う

@@ -169,6 +169,17 @@ check("banner stripped from a single beer", antenna_name("＼新宿店オープ�
 check("banner kept on a Japanese set name", antenna_name("＼新宿西口店オープン記念ビール入り／Monkish 満喫8本セット【11/26出荷】", "Monkish"), "＼新宿西口店オープン記念ビール入り／Monkish 満喫8本セット【11/26出荷】")
 check("normalize German Hallertau Mittelfruh", up.split_hops("German Hallertau Mittelfruh"), ["Hallertauer Mittelfruher"])
 check("normalize Nectaron2026 (harvest year glued on)", up.split_hops("Citra, Nectaron2026"), ["Citra", "Nectaron"])
+# 2026-12-15: 総チェックで出た未知名の解決(実データの例)
+check("Samba is the old name of Zamba", up.split_hops("Samba"), ["Zamba"])
+check("Wet Centennial is Centennial", up.split_hops("Wet Centennial"), ["Centennial"])
+check("bare LUPOMAX fills the Citra slot (WCB Starwatcher Xmas)", up.split_hops("LUPOMAX, Mosaic, Simcoe"), ["Citra Lupomax", "Mosaic", "Simcoe"])
+check("pumpkin is an adjunct, not a hop (WCB Spiced Solstice)", up.split_hops("Pumpkin"), [])
+check("Riwaka Amplifire Fresh Hop Oil", up.split_hops("Citra, Riwaka Amplifire Fresh Hop Oil"), ["Citra", "Riwaka Amplifire"])
+check("Tropical Fusion SubZero Kief shares the WCB spelling", up.split_hops("Tropical Fusion SubZero Kief"), ["Tropical Fusion Kief"])
+check("Amplifire counts as a concentrate of the base variety", up.hop_core("Riwaka Amplifire"), "Riwaka")
+KNOWN_NOW = up.known_hop_names()
+for _name in ("Zamba", "Centennial", "Citra Lupomax", "Riwaka Amplifire", "Limequat", "Galaxy Abstrax", "Simcoe Abstrax", "Nelson Sauvin Cryo"):
+    check(f"chart has {_name}", _name in KNOWN_NOW, True)
 
 if failures:
     print(f"FAILED {len(failures)}")

@@ -2163,22 +2163,6 @@
       "added": "2026-08-03"
     },
     {
-      "id": "b047-c12034",
-      "name": "Firestone Walker DBA",
-      "brewery": "Firestone Walker",
-      "style": "Pale Ale",
-      "abv": "5%",
-      "hops": [
-        "East Kent Golding",
-        "Fuggle"
-      ],
-      "url": "https://www.antenna-america.com/en/products/b047-c12034",
-      "image": "https://www.antenna-america.com/cdn/shop/files/DBA.png?width=400",
-      "description": "「ダブル・バレル・エール」の略。ファイアーストーン・ウォーカーのシグネチャー製法であるオーク樽発酵で醸したイギリス風ペールエール。イースト・ケント・ゴールディング、フグルというイギリス伝統ホップを使用し、キャラメル・バニラ・モルトの温かみあるアロマが広がる。",
-      "source": "antenna",
-      "added": "2026-08-03"
-    },
-    {
       "id": "b080-c12050",
       "name": "King Crispy",
       "brewery": "Deschutes",
@@ -3682,7 +3666,10 @@
       "brewery": "Firestone Walker",
       "style": "British Pale Ale",
       "abv": "5%",
-      "hops": [],
+      "hops": [
+        "East Kent Golding",
+        "Fuggle"
+      ],
       "url": "https://www.antenna-america.com/products/b047-b12001",
       "added": "2026-08-17",
       "image": "https://cdn.shopify.com/s/files/1/0464/5673/3857/products/DBA_17643002-7472-4250-80ae-5db4b5d2bc72.png?width=400",
@@ -12861,7 +12848,7 @@
         "Citra",
         "Columbus Cryo"
       ],
-      "url": "https://www.antenna-america.com/products/dba銀賞受賞記念-firestone-walker６本セット",
+      "url": "https://www.antenna-america.com/products/firestoneset2026",
       "image": "https://cdn.shopify.com/s/files/1/0464/5673/3857/files/DBA_Firestone_Walker.jpg?width=400",
       "description": "いつものお気に入りも、まだ飲んだことのない1本も。この6本から、Firestone Walkerの魅力をあらためて見つけてみてください。DBA、又の名をDouble Barrel Ale。1996年のFirestone Walker創業と当時に発売を開始、常に時代の最先端を突き進み続けてきた看板イングリッシュ・スタイル・ペールエール。グラスに注がれる美しいクリアな赤褐色のビールからはペールモルトが生み出すスムースなキャラメル、トフィー、そして木樽由来のスモーキーさやバニラといった美しい風味が感じられる。",
       "source": "antenna",
@@ -26629,7 +26616,7 @@
         "Riwaka",
         "Galaxy",
         "Riwaka Amplifire",
-        "Tropical Fusion SubZero Kief"
+        "Tropical Fusion Kief"
       ],
       "url": "https://www.antenna-america.com/products/b134-c16014",
       "image": "https://cdn.shopify.com/s/files/1/0464/5673/3857/files/ConsommeHazyDIPA.png?width=400",
@@ -27194,7 +27181,7 @@
       "style": "Wet Hop IPA",
       "abv": "6.7%",
       "hops": [
-        "Wet Centennial"
+        "Centennial"
       ],
       "url": "https://www.antenna-america.com/products/b041-c12019",
       "image": "https://cdn.shopify.com/s/files/1/0464/5673/3857/files/NorthernHemisphereHarves2026.png?width=400",
@@ -27383,7 +27370,7 @@
       "style": "NE-style Hazy IPA",
       "abv": "7%",
       "hops": [
-        "Samba"
+        "Zamba"
       ],
       "url": "https://www.antenna-america.com/products/b055-c16062",
       "image": "https://cdn.shopify.com/s/files/1/0464/5673/3857/products/ToDream.png?width=400",
@@ -27447,7 +27434,7 @@
       "style": "West Coast IPA",
       "abv": "7%",
       "hops": [
-        "LUPOMAX",
+        "Citra Lupomax",
         "Mosaic",
         "Simcoe"
       ],

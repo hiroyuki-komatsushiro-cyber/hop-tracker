@@ -254,6 +254,14 @@ HOP_NAME_FIXES = {
     "Pumpkin": "",  # WCB Spiced Solstice(Imperial Stout)の「w/ Pumpkin」。パンプキンは副原料でホップではない
     # Hop Butcher Consomme Hazy DIPA。Clayton HopsのAmplifire(Riwakaのフレッシュホップオイル)。チャートでは<品種> <加工名>の表記
     "Riwaka Amplifire Fresh Hop Oil": "Riwaka Amplifire",
+    # 2026-12-15 の総チェック(週次の直後に走った最初の回)で出た未知名
+    "Samba": "Zamba",  # BSG Hop Solutionsの独自ホップ。旧称Samba、現在の名称はZamba(Brewer's Friend・Homebrewers Associationの記載)。Revision To Dreamの記載は旧称。チャートにはZambaがある
+    "Wet Centennial": "Centennial",  # Sierra Nevada Northern Hemisphere Harvest。"Wet"は収穫直後の生ホップを使うという状態の修飾で、品種はCentennial
+    # WCB Starwatcher Xmasの「w/」行は品種名の無い"LUPOMAX"。同じ個別ページ本文は「Citra・Mosaic・Simcoe」と明記し、
+    # 「w/」行の残り2つがMosaic・Simcoeなので、LUPOMAXはCitraの枠。定番Starwatcherの「w/」行もCitra Lupomax(2021〜)。品種名なしのLupomaxは他に無い
+    "LUPOMAX": "Citra Lupomax",
+    # Freestyle HopsのTropical Fusion(Riwaka・Southern Cross・Motuekaの区画混植ブレンド)のSubZero Hop Kief。WCB Tropical Punchの表記に揃える
+    "Tropical Fusion SubZero Kief": "Tropical Fusion Kief",
 }
 
 # 区切り文字が抜けて1語になっている記載(Vertereの入力ミス)を、複数のホップに展開する

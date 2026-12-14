@@ -174,7 +174,10 @@ Shopify系(Antenna America / Southbound)は、各サイトが公開しているS
 - ホップはアロマチャートに未収録のものがあれば hops_tab.js の hops配列と hopDesc オブジェクトにも追加。ただしアロマの0〜5スコアは感覚評価が必要なため自動生成せず、実在確認(BeerMaverick/Hopsteiner/Yakima Chief等の一次情報源)を取った上で追加すること。`data/audit_review.json`の`needs_review.unknown_hop_names`に溜まったものがレビュー対象
 - ブルワリー名・ホップ名の表記ゆれは`update_products.py`の`BREWERY_ALIASES`/`HOP_NAME_FIXES`に追記していく方式。新しいゆれを見つけたら必ずそこに追記する(2箇所以上に同じ正規化ロジックを書き写さない)
 - 週次の新商品検出は「ハンドルが既知か」ではなく「ハンドルが既知 **かつ** 同一商品か(`same_product`、ブリュワリー・商品名の一致)」で判定する。Shopifyは廃盤商品のハンドル(連番URL)を別商品へ再利用するため、ハンドルだけで判定すると再利用ハンドル上の新商品を永久に取りこぼす(2026-10-06にAmbitious AlesのPorch Rack Mexican Lagerで実害を確認)。再利用ハンドル上の新商品は `<handle>-recycledN` というidで追加され(旧レコードには触らない)、urlが本来のハンドルを保持する。idがハンドルと一致しない商品が存在するのは正常
-- Antenna Americaの非ビール商品(ハードセルツァー等)は`ANTENNA_EXCLUDE_VENDORS`/`ANTENNA_EXCLUDE_TAGS`で除外する。vendor欄がスタイル名(ビール)またはカテゴリ名(それ以外)になっているため、新しい非ビールカテゴリが混入したらここに追記する(2026-10-06にHard Seltzer 4件が混入して発覚)。逆に、除外ルールがビールを落としていないかは総チェックのA2(`coverage_check.py`)で目視する(2026-11-16に`Mix`=ミックスパックの誤除外を発見)
+- Antenna Americaの非ビール商品(ハードセルツァー等)は`ANTENNA_EXCLUDE_VENDORS`/`ANTENNA_EXCLUDE_TAGS`で除外する。vendor欄がスタイル名(ビール)またはカテゴリ名(それ以外)になっているため、新しい非ビールカテゴリが混入したらここに追記する(2026-10-06にHard Seltzer 4件が混入して発覚)。
+  **完全一致の除外は新しい名前に弱い**(12/1 Hard Tea、12/8 RTD cocktail/NA Ginger Beerが、その都度別の名前で混入した)ので、スペック欄のスタイル(無ければvendor)の文字列も`NON_BEER_STYLE_RX`
+  (rtd・kombucha・seltzer・ginger beer・hard tea/soda/sparkling/lemonade/iced tea/cocktail/coffee)で判定する(2026-12-15)。**「cocktail」「vodka」単独は使わない**(ビールの副原料・Vodka樽熟成に当たる)。
+  サイダー・ミード・シャンディは収集対象のまま。実データの回帰テストは`test_refresh.py`。登録済みの全商品への同じ判定が総チェックのB6。逆に、除外ルールがビールを落としていないかは総チェックのA2(`coverage_check.py`)で目視する(2026-11-16に`Mix`=ミックスパックの誤除外を発見)
 - 出力ファイル名は `docs/index.html` 固定（GitHub Pages公開用）
 
 ## 製品別ホップ成分表の絞り込み（スタイル36分類・度数帯、2026-11-10導入）
@@ -299,14 +302,32 @@ Shopify系(Antenna America / Southbound)は、各サイトが公開しているS
   `hop_text.py`の`EN_COMMON`にAnchovyを追加(食べ物のアンチョビと同形のため、説明文からは「hop」が近くにあるときだけ採用)。
   スタイル分類にGrodziskie(ポーランドの燻製小麦ビール)を追加。残る「その他のビール」7件はFruited Ale/Fruit/Blueberry Ale/Milkshake/Winter Ale/Low ABV Brews(0.5%)
 - **画面の確認(1486件)**: 検索の再描画は約20〜40ミリ秒、DOMは約1.9万ノード、ページは1.9MB。ブラウザのコンソールエラーなし
-- **総チェックは2週間に1回、GitHub上で自動実行する**(2026-11-26、ユーザー提案「月次だと、在庫が無くなるとWEB表示が消える。2週間に1回はどうか」):
-  `coverage-check.yml`が毎週水曜10:00 JST(週次の巡回の翌日)に起動し、偶数週だけ`coverage_check.py --strict`を実行する。
-  人が見るべきもの(未登録・登録後の食い違い・二重登録の疑い・チャートに無いホップ・公開ページの不一致・読めない収集元)が1つでもあれば失敗扱いになり、
-  GitHubの通知メールで気づける。何も無ければ静かに成功する。直前の週次より後(同日含む)に公開された未登録は、次の週次が入れるだけなので数えない。
+- **総チェックは毎週、週次更新の直後にGitHub上で自動実行する**(2026-12-15、ユーザー提案「取りこぼしがあるなら週1回」。それまでは2026-11-26の
+  ユーザー提案「月次だと、在庫が無くなるとWEB表示が消える。2週間に1回はどうか」で、偶数週の水曜に単独で起動していた):
+  `coverage-check.yml`は`workflow_call`+手動実行になり、`weekly-update.yml`の最後のジョブ`coverage-check`として呼ばれる(`needs: update-products`、
+  更新が一部失敗しても`!cancelled()`で走る)。最新のmain(週次のボットのコミットを含む)を点検するので、「更新の後に公開された遅れ分」は出ない。
+  人が見るべきもの(未登録・登録後の食い違い・二重登録の疑い・チャートに無いホップ・**ビール以外の混入(B6)**・公開ページの不一致・読めない収集元)が1つでもあれば失敗扱いになり、
+  GitHubの通知メールで気づける。何も無ければ静かに成功する。結果のJSON(`attention`に要確認の一覧)は成果物`coverage-report`(14日保存)に残るので、
+  手元で修正する側は`gh run download <id> -n coverage-report`で取れる(手元のPCから全カタログを取らずに済む)。
+  直前の週次より後(同日含む)に公開された未登録、記事の修正日が前回の週次より後のB2は、次の週次が自分で直すだけなので数えない。
+  **2026-12-15の総チェックで分かったこと**(取りこぼしの正体は「更新の後に公開された遅れ分」ではなかった): ①ビール以外の飲料が**毎回違う名前で**混入した
+  (10/6ハードセルツァー、12/1 Hard Tea 4件、12/8 Kure's Craft BeverageのRTD cocktail 4件+NA Ginger Beer 1件)。vendor/タグの完全一致の除外は新しい名前に弱いので、
+  スペック欄のスタイル(無ければvendor)の文字列を`update_products.NON_BEER_STYLE_RX`でも判定する(`shopify_scope`)。B6は登録済みの全商品に同じ語を当てる逆方向の点検
+  ②月次の自動修正タスクが12/2に途中で落ち(アプリ内ブラウザのnavigateでセッションが`error_during_execution`)、検証済みの修正が13日間コミットされなかった
+  ③Vertere Ambraxのように、週次の数時間後に修正された記事が翌日の総チェックに出る(遅れ分)。GitHubのスケジュール実行は毎時0分が混むため、週次のcronを`17 0 * * 2`にした
+  (0分ちょうどでは12/1が12時間24分、12/8が8時間42分遅れた)
   **「在庫が無くなるとWEB表示が消える」件**: Shopifyのフィード(このツールが読む裏側)には、売り切れ商品も残っている(2026-11-26時点でAntennaは在庫あり297件に対し
   売り切れ2,693件がフィードに残り、うち1年超が2,105件。京都醸造は売り切れ103件)。表示から消えるのは店頭の一覧だけで、フィードからは消えない。
   フィードから消えるのは廃盤(Antenna42件・Southbound62件)だけで、これらは削除せず残す。取りこぼすのは「公開されて週次の前に完全に消えた商品」だけなので、
   確認の頻度を上げるより、週次の巡回(売り切れでも公開14日以内なら登録)で足りている。月次の監査(`audit_catalog.py`)は従来どおり月1回
+- **週次の修正タスク(2026-12-15新設、このPCのClaude Code scheduled task `hop-tracker-weekly-fix`、毎週水曜10:20 JST、アプリ起動中のみ)**:
+  総チェックが挙げた`attention`を、翌日に実在確認して直す役割(月次タスク`hop-tracker-monthly-audit`と同じ判断基準。月次は重複統合・説明文からのホップ抽出の確認・WCBの取りこぼし等、総チェックに無い項目を毎月2日に担当)。
+  指示書の正は`~/.claude/scheduled-tasks/hop-tracker-weekly-fix/SKILL.md`。手順は「最新の総チェックの成果物`coverage-report`を`gh run download`で取る→`attention`を項目ごとに解決→**1項目ごとに検証・コミット・push**」。
+  月次タスクが10/2・11/2・12/2に「stopped」になった原因を見て、次を禁止事項にした: ①アプリ内ブラウザを使わない(12/2はnavigateでセッションが`error_during_execution`になり、検証済みの修正が13日間コミットされなかった。
+  Yakima Chiefの成分取り込みは対話セッションで)、②自分の指示書(SKILL.md)を編集しない(自動モードで拒否され、10/2・11/2は最後のこの編集でセッションが止まった。仕事自体はコミット・push済みだった)。
+  週次の火曜の実行が飛ばされたとき(最新の完了した実行が8日より古い)は、このタスクが`gh workflow run weekly-update.yml`で手動起動する。
+  初回の実例(2026-12-15、手動で実施): 総チェックの指摘9件=ホップ名7(Samba=旧称Zamba・Wet Centennial=Centennial・LUPOMAX=Citra Lupomax・Tropical Fusion SubZero Kief=Tropical Fusion Kief・
+  Limequat/Galaxy Abstrax/Simcoe Abstraxをチャートに追加)、二重登録の疑い2(DBA銀賞受賞記念6本セットはurl付替え、Firestone Walker DBAの旧レコードは現行ハンドルの記録へ統合)
 - **二重登録の疑い(B3)の処理**: 同じ銘柄が別ハンドルで再掲載されたとき(缶サイズ違いの再掲載等)は、旧レコードのidは変えずurlだけ新しいハンドルへ付け替える
   (旧URLはリンク切れで、付け替えないと在庫が戻ったとき新商品として二重登録される)。2026-11-26にAntennaのKing Sue・Pseudo Sueで実施。
   目で確かめて別の銘柄だったもの(Wormtown Be Juicy Hazy IPA。候補のBe Wild/Be Smoothは別のビール)は`coverage_check.NOT_RELOCATED`に入れて、毎回の失敗通知を避ける
