@@ -70,9 +70,18 @@ REQUEST_DELAY = 1.2  # seconds between requests - be polite to small retail site
 #    Trademark ミリーちゃん Mix Pack等)で、大文字の"MIX"(14件)や"set-"のセット商品は元から収集対象なのに、
 #    綴りが違うだけの"Mix"だけ除外されていた(総チェックで在庫あり1件の登録漏れを発見)。
 ANTENNA_EXCLUDE_VENDORS = {"Merchandise", "Cheese", "Food&sauce", "Food", "Liquor", "Pickles",
-                           "Hard Seltzer", "Hard Sparkling Tea"}
-ANTENNA_EXCLUDE_TAGS = {"RTD", "Non Alcohol", "Food", "Food & Sauces", "Hard Seltzer"}
+                           "Hard Seltzer", "Hard Sparkling Tea", "Hard Tea"}
+# "Hard Tea"(2026-12-02): Night Shift Boston Tea Party(紅茶+ウォッカのハードティー)4件が12-01の週次で混入した。
+#   保存されたstyleが"Hard Tea"(=スペック欄が無いのでvendor)だったため、vendorとタグの両方に足す
+ANTENNA_EXCLUDE_TAGS = {"RTD", "Non Alcohol", "Food", "Food & Sauces", "Hard Seltzer", "Hard Tea"}
 _EXCLUDE_TAGS_LOWER = {t.lower() for t in ANTENNA_EXCLUDE_TAGS}
+# スペック欄の「スタイル」(無ければvendor)の文字列が、ビール以外の飲料を示すもの。上のvendor/タグの完全一致は
+# 「新しい名前」が出るたびに漏れる(2026-10-06 ハードセルツァー、12-01 Hard Tea、12-08 Kure's Craft BeverageのRTD cocktail 4件と
+# NA Ginger Beer 1件。毎回、別の名前で混入した)ので、文字列でも広く捕まえる。
+# 「cocktail」「vodka」単独は使わない(ビールの副原料・Vodka樽熟成のスタウト等に当たる)。ハードサイダー/ミード/シャンディは対象外(ビール系として収集する)
+NON_BEER_STYLE_RX = re.compile(
+    r"\b(?:rtd|ready[- ]to[- ]drink|kombucha|seltzer|ginger\s+beer"
+    r"|hard\s+(?:tea|soda|sparkling|lemonade|iced\s+tea|cocktail|coffee))\b", re.I)
 # Southboundはproduct_typeがそのままカテゴリ(Beer/Cider/Mead/Accessories/Apparel/Set)。
 # "Set"(現在2件: Eclipse 2024の瓶セットとTシャツ付きセット)は、中身が個別に登録済みの銘柄かグッズなので収集しない(2026-11-16確認)
 SOUTHBOUND_INCLUDE_TYPES = {"Beer", "Cider", "Mead"}
@@ -241,6 +250,10 @@ HOP_NAME_FIXES = {
     "None": "",  # 「ホップ: None」=記載なし
     "Flex": "",  # クリーンな苦味づけに使うホップエキス(製品名。香りはほぼ付かない)で、品種ではない
     "Modern Times Idea Machine": "",  # 別のビール(ブレンド用)の名前で、ホップではない
+    # 2026-12-15(総チェックで発見)
+    "Pumpkin": "",  # WCB Spiced Solstice(Imperial Stout)の「w/ Pumpkin」。パンプキンは副原料でホップではない
+    # Hop Butcher Consomme Hazy DIPA。Clayton HopsのAmplifire(Riwakaのフレッシュホップオイル)。チャートでは<品種> <加工名>の表記
+    "Riwaka Amplifire Fresh Hop Oil": "Riwaka Amplifire",
 }
 
 # 区切り文字が抜けて1語になっている記載(Vertereの入力ミス)を、複数のホップに展開する
@@ -452,6 +465,13 @@ def shopify_scope(p: dict, source_key: str) -> tuple[bool, str]:
     if source_key == "antenna":
         if p.get("vendor") in ANTENNA_EXCLUDE_VENDORS:
             return False, f"vendor={p.get('vendor')}"
+        # スペック欄の「スタイル」がカテゴリ名(Hard Tea等)の場合も同じく除外(vendorが別の値でも漏れないように。2026-12-02)
+        spec_style = antenna_spec_fields(p.get("body_html", "")).get("スタイル")
+        if spec_style in ANTENNA_EXCLUDE_VENDORS:
+            return False, f"style={spec_style}"
+        for text in (spec_style, p.get("vendor")):  # スペック欄が無い商品はvendorがスタイル名の代わりになる
+            if text and NON_BEER_STYLE_RX.search(text):
+                return False, f"non-beer style={text}"
         excluded_tags = {t.lower() for t in p.get("tags", [])} & _EXCLUDE_TAGS_LOWER
         if excluded_tags:
             return False, f"tag={sorted(excluded_tags)[0]}"
@@ -498,7 +518,7 @@ STYLE_TEXT_MAX_LEN = 70
 def hop_core(h: str) -> str:
     """供給元の括弧書きと加工品の接尾を除いた、比較用のホップ名(Citra CryoとCitraを同じ品種として比べる)"""
     h = re.sub(r"\s*\(.*?\)$", "", h)
-    return re.sub(r"\s+(Cryo|CGX|Lupomax|Incognito|Spectrum|Quantum|Prysma|HyperBoost|Lupocore|Abstrax|Dynaboost|Kief)$", "", h)
+    return re.sub(r"\s+(Cryo|CGX|Lupomax|Incognito|Spectrum|Quantum|Prysma|HyperBoost|Lupocore|Abstrax|Dynaboost|Kief|Amplifire)$", "", h)
 
 
 def clean_style_text(s: str) -> bool:

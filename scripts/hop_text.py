@@ -125,7 +125,10 @@ EN_EXCLUDE_AFTER = re.compile(r"^\s*(?:Brewing|Brewery|Brewers|Brewhouse|Beer Co
 
 # 「Hop」の表記ゆれで、辞書(チャート名)と別名の英語表記
 EN_ALIASES = {"Nelson Sauvin": ["Nelson Sauvign"], "Mandarina Bavaria": ["Mandarina"], "Hallertau Blanc": ["Hallertauer Blanc"],
-              "Strisselspalter": ["Strisselspalt"], "Idaho 7": ["Idaho7"], "Vic Secret": ["Vic's Secret"]}
+              "Strisselspalter": ["Strisselspalt"], "Idaho 7": ["Idaho7"], "Vic Secret": ["Vic's Secret"],
+              # 2026-12-02: WCB Bohemian Pilsの本文「ホップにはMckenzieとMittelfrühをセレクト」で取りこぼした
+              "Hallertauer Mittelfruher": ["Hallertau Mittelfrüh", "Hallertau Mittelfruh", "Hallertauer Mittelfrüh",
+                                           "Mittelfrüh", "Mittelfruh", "Mittelfrueh"]}
 
 
 def _chart_bases(chart_names):

@@ -60,6 +60,18 @@ KNOWN_UNRESOLVED_HOPS |= {"Kohia Nelson", "Nelson Terpene", "Maui Nelson Kief", 
                           "HBC 342", "Usda 008", "Pelre"}
 # (2026-11-26) 京都醸造のホップ欄に出る、出典が見つからない名前(X-14は試験コードらしい。Mega Terps/Mega Motuekaは製品名のようだが詳細不明)
 KNOWN_UNRESOLVED_HOPS |= {"X-14", "Mega Terps", "Mega Motueka"}
+# (2026-12-02) Antennaのスペック欄の記載どおり保存しているが、品種としてチャート化しない名前。
+# Noble=「ノーブルホップ」という分類の総称で単一品種ではない(Toppling Goliath Dorothy's)。
+# Blanc Hops=Jack's Abby Fest of Both Worlds(2nd edition)。Hallertau Blancの可能性はあるが、
+# ブルワリー・報道とも品種名を出しておらず裏付けが取れない(推測で寄せない)
+KNOWN_UNRESOLVED_HOPS |= {"Noble", "Blanc Hops"}
+# (2026-12-15) 総チェックで出た、品種としてチャート化しない名前(香りの出典が単一品種として確認できないもの)。
+# CO2 EXTRACT=苦味づけ用のCO2ホップエキスという製品の種類で品種ではない(Modern Times Black House)。
+# Eggers Special=NZのEggers Hops農場の名前つきセレクション(WCB Across the Clouds。説明文は"Special X"。小売店の記載ではRiwaka由来とも
+#   農場の育種品種とも書かれ、公式の品種資料が見つからない。同じ物の旧称らしい"Special X"は上で既に未解決扱い)。香りの数値の根拠が無い
+# Tropical Fusion SubZero Kief=Freestyle Hopsのin-fieldブレンド(Riwaka/Southern Cross/Motueka、小売店の記載)のKief版。
+#   単一品種ではないので1つの元品種のベクトルを当てられない(上の"Tropical Fusion"と同じ扱い。Hop Butcher Consomme Hazy DIPA)
+KNOWN_UNRESOLVED_HOPS |= {"CO2 EXTRACT", "Eggers Special", "Tropical Fusion SubZero Kief"}
 
 
 # 「同一商品か」の判定ロジックは週次スクリプトと共通なので、update_products.pyの定義を使う

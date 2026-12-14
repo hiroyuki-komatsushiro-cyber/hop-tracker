@@ -15008,7 +15008,8 @@
       "style": "Bohemian Pils",
       "abv": "5%",
       "hops": [
-        "McKenzie"
+        "McKenzie",
+        "Hallertauer Mittelfruher"
       ],
       "url": "https://www.westcoastbrewing.jp/beer/bohemian-pils/",
       "image": "https://www.westcoastbrewing.jp/wp/wp-content/uploads/2026/11/261111_BohemianPils_art-384x384.jpg",
@@ -26232,58 +26233,6 @@
       "added": "2020-04-29"
     },
     {
-      "id": "r132-c12004",
-      "name": "Boston Tea Party: Lemon Vodka Tea",
-      "brewery": "Night Shift",
-      "style": "Hard Tea",
-      "abv": "4.5%",
-      "hops": [],
-      "url": "https://www.antenna-america.com/products/r132-c12004",
-      "image": "https://cdn.shopify.com/s/files/1/0464/5673/3857/files/BostonTeaPartyLemonVodkaTea.png?width=400",
-      "description": "茶葉から抽出した紅茶とウォッカをベースに、レモンで風味付けをしたグルテンフリー・砂糖不使用のハードティー。「Boston Tea Party」は、既成概念にとらわれず、自分らしいスタイルを貫く人々に向けて造られた一杯です。紅茶本来の風味をしっかりと感じられ、すっきりとした後味と甘さを抑えた飲み心地が特徴です。キンキンに冷やして、気の合う仲間と楽しむのがおすすめです。",
-      "source": "antenna",
-      "added": "2026-12-01"
-    },
-    {
-      "id": "r132-c12003",
-      "name": "Boston Tea Party: Mango Vodka Tea",
-      "brewery": "Night Shift",
-      "style": "Hard Tea",
-      "abv": "4.5%",
-      "hops": [],
-      "url": "https://www.antenna-america.com/products/r132-c12003",
-      "image": "https://cdn.shopify.com/s/files/1/0464/5673/3857/files/BostonTeaPartyMangoVodkaTea.png?width=400",
-      "description": "茶葉から抽出した紅茶とウォッカをベースに、マンゴーで風味付けをしたグルテンフリー・砂糖不使用のハードティー。「Boston Tea Party」は、既成概念にとらわれず、自分らしいスタイルを貫く人々に向けて造られた一杯です。紅茶本来の風味をしっかりと感じられ、すっきりとした後味と甘さを抑えた飲み心地が特徴です。キンキンに冷やして、気の合う仲間と楽しむのがおすすめです。",
-      "source": "antenna",
-      "added": "2026-12-01"
-    },
-    {
-      "id": "r132-c12002",
-      "name": "Boston Tea Party: Peach Vodka Tea",
-      "brewery": "Night Shift",
-      "style": "Hard Tea",
-      "abv": "4.5%",
-      "hops": [],
-      "url": "https://www.antenna-america.com/products/r132-c12002",
-      "image": "https://cdn.shopify.com/s/files/1/0464/5673/3857/files/BostonTeaPartyPeachVodkaTea.png?width=400",
-      "description": "茶葉から抽出した紅茶とウォッカをベースに、ピーチで風味付けをしたグルテンフリー・砂糖不使用のハードティー。「Boston Tea Party」は、既成概念にとらわれず、自分らしいスタイルを貫く人々に向けて造られた一杯です。紅茶本来の風味をしっかりと感じられ、すっきりとした後味と甘さを抑えた飲み心地が特徴です。キンキンに冷やして、気の合う仲間と楽しむのがおすすめです。",
-      "source": "antenna",
-      "added": "2026-12-01"
-    },
-    {
-      "id": "r132-c12001",
-      "name": "Boston Tea Party: Raspberry Vodka Tea",
-      "brewery": "Night Shift",
-      "style": "Hard Tea",
-      "abv": "4.5%",
-      "hops": [],
-      "url": "https://www.antenna-america.com/products/r132-c12001",
-      "image": "https://cdn.shopify.com/s/files/1/0464/5673/3857/files/BostonTeaPartyRaspberryVodkaTea.png?width=400",
-      "description": "茶葉から抽出した紅茶とウォッカをベースに、ラズベリーで風味付けをしたグルテンフリー・砂糖不使用のハードティー。「Boston Tea Party」は、既成概念にとらわれず、自分らしいスタイルを貫く人々に向けて造られた一杯です。紅茶本来の風味をしっかりと感じられ、すっきりとした後味と甘さを抑えた飲み心地が特徴です。キンキンに冷やして、気の合う仲間と楽しむのがおすすめです。",
-      "source": "antenna",
-      "added": "2026-12-01"
-    },
-    {
       "id": "b138-c12005",
       "name": "Green Machine Krush IPA",
       "brewery": "Diamondback",
@@ -26499,71 +26448,6 @@
       "added": "2026-12-08"
     },
     {
-      "id": "r136-c12004",
-      "name": "Dirty Shirley",
-      "brewery": "Kure's Craft Beverage",
-      "style": "RTD cocktail",
-      "abv": "7%",
-      "hops": [],
-      "url": "https://www.antenna-america.com/products/r136-c12004",
-      "image": "https://cdn.shopify.com/s/files/1/0464/5673/3857/files/DairtyShirley.png?width=400",
-      "description": "Dirty Shirleyは、懐かしさを感じるクラシックなシャーリー・テンプルに、ウォッカのアクセントを加えたカクテルです。本物のチェリーピューレを使用することで、自然で豊かなチェリーの風味を実現。甘く爽やかな味わいの中にほどよいアルコール感が加わり、遊び心と上品さを兼ね備えた一杯に仕上がっています。気軽に楽しみたいときにも、少し特別な気分を味わいたいときにもぴったりのリフレッシングなカクテルです。",
-      "source": "antenna",
-      "added": "2026-12-08"
-    },
-    {
-      "id": "r136-c12003",
-      "name": "Strawberry Vodka Lemonade",
-      "brewery": "Kure's Craft Beverage",
-      "style": "RTD cocktail",
-      "abv": "7%",
-      "hops": [],
-      "url": "https://www.antenna-america.com/products/r136-c12003",
-      "image": "https://cdn.shopify.com/s/files/1/0464/5673/3857/files/StrawberryVodkaLemonade.png?width=400",
-      "description": "この爽やかな缶入りカクテルは、ストロベリーピューレの自然な甘みと、レモンジュースの爽やかな酸味を絶妙に組み合わせています。完熟イチゴのジューシーな風味に、レモンの心地よい酸味、そしてウォッカのアクセントが加わり、フルーティーでバランスの取れた味わいを楽しめます。いつでも気軽に味わえる、爽快で印象的な一杯です。",
-      "source": "antenna",
-      "added": "2026-12-08"
-    },
-    {
-      "id": "r136-c12002",
-      "name": "Orange Cream Vodka Pop",
-      "brewery": "Kure's Craft Beverage",
-      "style": "RTD cocktail",
-      "abv": "7%",
-      "hops": [],
-      "url": "https://www.antenna-america.com/products/r136-c12002",
-      "image": "https://cdn.shopify.com/s/files/1/0464/5673/3857/files/OrangeCreamVodkaPop.png?width=400",
-      "description": "オレンジジュース、ウォッカ、自家製バニラエキスを使用したスモールバッチの缶入りカクテルです。なめらかでクリーミーな口当たりが特徴で、まるでオレンジクリームアイスを思わせる懐かしい味わい。オレンジの爽やかな風味とバニラのやさしい甘みが調和し、大人向けのアレンジを加えたクラシックなオレンジクリームポップのような一杯に仕上がっています。そのまま手軽に楽しめる、どこかノスタルジックな缶入りカクテルです。",
-      "source": "antenna",
-      "added": "2026-12-08"
-    },
-    {
-      "id": "r136-c12001",
-      "name": "Colorado Mule",
-      "brewery": "Kure's Craft Beverage",
-      "style": "RTD cocktail",
-      "abv": "7%",
-      "hops": [],
-      "url": "https://www.antenna-america.com/products/r136-c12001",
-      "image": "https://cdn.shopify.com/s/files/1/0464/5673/3857/files/ColoradoMule.png?width=400",
-      "description": "ジンジャーの刺激と爽快感が際立つ、力強い味わいの缶入りカクテルです。Kure's Ginger Beer、プレミアムウォッカ、そしてライムジュースを使用し、アルコール度数7％に仕上げました。スパイシーなジンジャーの風味、なめらかなウォッカの飲み口、そしてライムの爽やかな酸味が絶妙に調和し、一口ごとに豊かな味わいを楽しめます。手軽さと本格的な味わいを兼ね備えたこのColorado Muleは、まるでロッキー山脈の爽やかな空気を缶に閉じ込めたような一杯です。",
-      "source": "antenna",
-      "added": "2026-12-08"
-    },
-    {
-      "id": "n136-c12001",
-      "name": "Kure's Ginger Beer",
-      "brewery": "Kure's Craft Beverage",
-      "style": "NA Ginger Beer",
-      "abv": "0%",
-      "hops": [],
-      "url": "https://www.antenna-america.com/products/n136-c12001",
-      "image": "https://cdn.shopify.com/s/files/1/0464/5673/3857/files/GingerBeer.png?width=400",
-      "description": "ジンジャービアは名前に「Beer」と付いていますが、ビールではなく、アルコールも含まれていない炭酸飲料です。ジンジャーエールの一種で、より濃厚な生姜の風味が特徴です。Kure's Ginger Beerは、少量ずつ丁寧に造られるクラフトジンジャービア。すべてのバッチで生の生姜を手作業で搾ることから始まり、本格的で力強いジンジャーフレーバーを引き出しています。原材料は、炭酸水、ピュアケーンシュガー（サトウキビ糖）、搾りたての生姜ジュース、そして少量のクエン酸という4つのシンプルで高品質な素材のみ。余計なものを加えず、生姜本来の魅力を最大限に活かしています。一口飲むごとに、生姜の鮮烈な香りと心地よい刺激、爽快な炭酸感が広がる、リフレッシュにぴったりのクラフトドリンクです。",
-      "source": "antenna",
-      "added": "2026-12-08"
-    },
-    {
       "id": "b127-c16002",
       "name": "Dad Beer",
       "brewery": "Long Beach Beer Lab",
@@ -26745,7 +26629,7 @@
         "Mosaic",
         "Riwaka",
         "Galaxy",
-        "Riwaka Amplifire Fresh Hop Oil",
+        "Riwaka Amplifire",
         "Tropical Fusion SubZero Kief"
       ],
       "url": "https://www.antenna-america.com/products/b134-c16014",
@@ -27121,9 +27005,7 @@
       "brewery": "West Coast Brewing",
       "style": "Barrel-aged Imperial Stout",
       "abv": "13.5%",
-      "hops": [
-        "Pumpkin"
-      ],
+      "hops": [],
       "url": "https://www.westcoastbrewing.jp/beer/spiced-solstice/",
       "image": "https://www.westcoastbrewing.jp/wp/wp-content/uploads/2026/12/261202_SpicedSolstice_art-384x384.jpg",
       "description": "あっという間に過ぎ去った2026年を締めくくるのは、聖夜に溶け込む漆黒の誘惑。冬の寒さを忘れるほどの重厚なボディ感と、罪深きリッチな味わいに酔いしれる準備はできていますか？ 第20弾となる今作では、アメリカのブルワリー『3 Sons Brewing Co.』クルーの来日に合わせ、用宗でコラボレーションを決行。WCBの秘密の樽保管庫でともにテイスティングをした結果、副原料を加えずとも完璧な仕上がりの木樽を発見。今回は副原料なしのノーマル版と、液体との相性を考慮しパンプキンを投入したアレンジ版の2液種が完成しました。いずれも過去にWCBからリリースした「Double Slumber Party」の元になった原酒を、グレーンウイスキー樽でじっくりと熟成しています。 キャラメルやチョコレート、コーラなど豊かで甘く深い糖蜜のニュアンス。シナモンやジンジャーの温かみを感じるスパイシーさに、ウイスキーを思わせるアルコールの温もり。ドライベリーやダークフルーツのほのかな香りが、ロースト感あるニュアンスを引き立て、濃厚さはどこまでも続いていく。 ※Artwork by @kac_one ■熟成容器：グレーンウイスキー樽\n\n■発酵熟成時間：41か月\n\n■副原料：パンプキンピューレ、スパイス 【保管と賞味方法について】\n\n■保存方法：5℃以下で要冷蔵\n\n■おすすめグラス：スニフター、チューリップ 開栓時に温度が上がってしまうと噴き出す恐れがあります。冷たい状態での開栓をお願いします。開栓時には栓抜きとナイフをご用意ください。蝋付け部分に出ているテープを引っ張り、王冠部分の蝋を剥がしていきます。その後、栓抜きで開栓してください。テープが途中で切れてしまった場合は、栓（王冠）下の蝋部分にナイフで一周ぐるりと切れ目を入れてから、栓抜きで開栓してください。",

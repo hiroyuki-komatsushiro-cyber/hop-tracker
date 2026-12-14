@@ -128,6 +128,32 @@ check("Mix pack now in scope", up.shopify_scope({"vendor": "Mix", "tags": ["Beer
 check("Merchandise out of scope", up.shopify_scope({"vendor": "Merchandise", "tags": [], "product_type": "x"}, "antenna")[0], False)
 check("Southbound Set out of scope", up.shopify_scope({"product_type": "Set"}, "southbound")[0], False)
 
+
+def in_scope(style, vendor="Other", tags=("Beer", "BTOB"), product_type="X Brewing"):
+    """Antennaの商品(スペック欄のスタイルだけ指定)が収集対象か。実データと同じ <li>スタイル：…</li> の形"""
+    body = "<ul><li>スタイル：%s</li></ul>" % style if style else ""
+    return up.shopify_scope({"vendor": vendor, "tags": list(tags), "product_type": product_type, "body_html": body}, "antenna")[0]
+
+
+# ---- ビール以外の飲料の混入(2026-12-01 Hard Tea 4件、12-08 Kure's Craft BeverageのRTD cocktail 4件+NA Ginger Beer 1件) ----
+# スペック欄のスタイルが新しい名前でも、文字列で捕まえる(vendor/タグには出ない: vendor="Other"、タグはBeer/BTOB)
+check("RTD cocktail (Kure's Colorado Mule) out of scope", in_scope("RTD cocktail", product_type="Kure's Craft Beverage"), False)
+check("NA Ginger Beer (Kure's) out of scope", in_scope("NA Ginger Beer", product_type="Kure's Craft Beverage"), False)
+check("Hard Tea out of scope (vendor)", in_scope("Hard Tea", vendor="Hard Tea", product_type="Night Shift"), False)
+check("Hard Tea out of scope (style only, other vendor)", in_scope("Hard Tea"), False)
+check("Hard Kombucha out of scope", in_scope("Hard Kombucha", vendor="Kombucha"), False)
+check("Hard Kombucha Cocktail out of scope", in_scope("Hard Kombucha Cocktail"), False)
+check("Kombucha vendor without a spec style out of scope", in_scope("", vendor="Kombucha"), False)
+check("Hard Sparkling Lemonade out of scope", in_scope("Hard Sparkling Lemonade", product_type="Green Cheek"), False)
+# 巻き込まないもの(ビール・サイダー・シャンディ。Vodka樽熟成のビールは「vodka」単独では除外しない)
+check("Pina Colada Sour stays", in_scope("Pina Colada Sour", vendor="Sour", product_type="Toppling Goliath"), True)
+check("Strawberry Lemonade Shandy stays", in_scope("Strawberry Lemonade Shandy", product_type="UFO Beer Company"), True)
+check("Ginger Hard Cider stays", in_scope("Ginger Hard Cider", vendor="Cider", product_type="Stowe Cider"), True)
+check("Whisky Highball Hard Cider stays", in_scope("Whisky-flavored Highball Hard Cider", vendor="Cider", product_type="Shacksbury"), True)
+check("Vodka barrel-aged stout stays", in_scope("Vodka Barrel-Aged Imperial Stout", vendor="Stout"), True)
+check("Hazy IPA stays", in_scope("Hazy IPA", vendor="Hazy IPA"), True)
+check("Tart Ale stays", in_scope("Tart Ale", vendor="Sour"), True)
+
 # ---- 商品名: 先頭の販促タグを除く(英字の銘柄名が続くときだけ) ----
 def antenna_name(title, product_type=""):
     p = {"handle": "x", "title": title, "body_html": "<ul><li>ブリュワリー：%s</li></ul>" % product_type, "product_type": product_type,

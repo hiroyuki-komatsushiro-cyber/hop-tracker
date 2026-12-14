@@ -16,7 +16,13 @@ B. 更新漏れ(判定は週次と同じ update_products.refresh_changes。こ�
   B2 [公式サイト系] 登録後にサイト側で更新された銘柄(Vertere=WP記事のmodifiedから再取得して比較、WCB=先頭72銘柄)
   B3 [Shopify] 現在のサイトに見つからない登録済み商品(ハンドル失効=廃盤または移転)。別ハンドルで再掲載されていないかも照合する
   B4 アロマチャートに無いホップ名
-  B5 公開ページ(docs/index.html と GitHub Pages)が products.json と一致しているか
+  B5 公開ページ(docs/index.html と GitHub Pages)が products.json と一致しているか。公開反映(Pages)が遅れているだけの可能性があるので、数分待って再確認する
+  B6 登録済みなのにビール以外の飲料に見える商品(スタイル/商品名が update_products.NON_BEER_STYLE_RX に当たる)。週次の収集対象判定が
+     新しい種類(Hard Tea / RTD cocktail 等)を取りこぼして混入した場合に、翌週のうちに見つける逆方向の点検(2026-12-15新設)
+  B7 [参考表示のみ] 直近2週間に登録され、スタイルが「その他のビール」に落ちた商品(style_class.pyに足すか、混入なら除外ルールを足す判断材料)
+
+2026-12-15から、毎週の週次更新(weekly-update.yml)の直後に自動で走る(ユーザー提案「取りこぼしがあるなら週1回」)。
+更新の直後に走るので「公開が前回更新より後」の遅れ分は出ず、出たものは本物の確認事項になる。
 """
 import argparse
 import json
@@ -42,6 +48,11 @@ DETAIL_LIMIT = 12                 # 各項目の詳細表示の上限
 # B3で「別ハンドルで再掲載(二重登録の疑い)」と出たが、目で確かめて別の銘柄だったもの(偽陽性)。毎回の失敗通知を避けるため除外する。
 # Wormtown Be Juicy Hazy IPAは、候補のBe Wild/Be Smoothが別のビール(2026-11-26確認)。確認したら理由つきで足す
 NOT_RELOCATED = {"b131-c12003"}
+# B6で「ビール以外の飲料に見える」と出たが、目で確かめてビール(またはサイダー/ミード)だったもの(偽陽性)。確認したら理由つきで足す
+REVIEWED_NOT_NONBEER = set()
+PAGES_RETRIES = 8                 # B5: 公開ページ(GitHub Pages)が更新直後で古いままのとき、再確認する回数
+PAGES_WAIT_SECONDS = 30           #     と、その間隔(最大 約4分。週次の直後に走るので、Pagesのデプロイ完了を待つ)
+RECENT_ADDED_DAYS = 14            # B7: 「直近に登録された」とみなす日数
 
 
 def parse_date(s: str):
@@ -210,31 +221,75 @@ def check_chart(products: list, report: dict):
     report["B4"] = {h: ids[:5] for h, ids in sorted(unk.items())}
 
 
+def check_contamination(products: list, report: dict):
+    """B6: 登録済みなのにビール以外の飲料に見える商品。判定の語は週次の収集対象判定と同じ update_products.NON_BEER_STYLE_RX
+    (2か所に同じ判定を書かない)。登録時には通ったものが、後から除外ルールが増えて対象外になった場合もここで拾う"""
+    hits = []
+    for p in products:
+        if p["id"] in REVIEWED_NOT_NONBEER:
+            continue
+        text = " | ".join(x for x in (p.get("style"), p.get("name")) if x)
+        m = up.NON_BEER_STYLE_RX.search(text)
+        if m:
+            hits.append({"id": p["id"], "name": p["name"][:50], "brewery": p.get("brewery"), "style": p.get("style"),
+                         "matched": m.group(0), "added": p.get("added")})
+    report["B6"] = hits
+
+
+def check_recent_unclassified(products: list, report: dict):
+    """B7(参考表示のみ): 直近RECENT_ADDED_DAYS日に登録され、スタイルが「その他のビール」に落ちた商品。
+    style_class.py の RULES に足せる認識できるスタイルか、混入(ビール以外)かを見る材料。失敗にはしない"""
+    import style_class as sc
+    since = str(date.today() - timedelta(days=RECENT_ADDED_DAYS))
+    report["B7"] = [{"id": p["id"], "name": p["name"][:50], "style": p.get("style"), "added": p.get("added")}
+                    for p in products
+                    if (p.get("added") or "") >= since and sc.classify_style(p.get("style", ""), p.get("name", ""))[1] == sc.FALLBACK]
+
+
 def embedded_products(html: str):
     m = re.search(r"var products = (\[.*?\]);</script>", html, re.S)
     return json.loads(m.group(1)) if m else None
 
 
+def page_matches(data: dict, loader) -> dict:
+    """公開ページ(のHTML)に埋め込まれた商品一覧が products.json と一致するか"""
+    try:
+        html = loader()
+        emb = embedded_products(html)
+        if emb is None:
+            return {"error": "could not find the embedded product data"}
+        ids_data = [p["id"] for p in data["products"]]
+        ids_emb = [p["id"] for p in emb]
+        hops_diff = sum(1 for a, b in zip(data["products"], emb) if a["id"] == b["id"] and a.get("hops") != b.get("hops"))
+        m = re.search(r"最終更新:\s*([\d-]+)", html)
+        return {"count": len(emb), "ids_equal": ids_emb == ids_data, "hops_differ": hops_diff,
+                "last_updated_text": m.group(1) if m else None}
+    except Exception as e:
+        return {"error": f"{type(e).__name__}: {e}"}
+
+
+def page_ok(b: dict) -> bool:
+    return "error" not in b and bool(b.get("ids_equal")) and not b.get("hops_differ")
+
+
 def check_pages(data: dict, report: dict):
     r = {"data_last_updated": data.get("last_updated"), "data_count": len(data["products"])}
-    for label, loader in (("docs_file", lambda: DOCS_PATH.read_text(encoding="utf-8")),
-                          ("github_pages", lambda: urllib.request.urlopen(
-                              urllib.request.Request(LIVE_SITE, headers={"User-Agent": "Mozilla/5.0 (coverage check)"}),
-                              timeout=30).read().decode("utf-8"))):
-        try:
-            html = loader()
-            emb = embedded_products(html)
-            if emb is None:
-                r[label] = {"error": "could not find the embedded product data"}
-                continue
-            ids_data = [p["id"] for p in data["products"]]
-            ids_emb = [p["id"] for p in emb]
-            hops_diff = sum(1 for a, b in zip(data["products"], emb) if a["id"] == b["id"] and a.get("hops") != b.get("hops"))
-            m = re.search(r"最終更新:\s*([\d-]+)", html)
-            r[label] = {"count": len(emb), "ids_equal": ids_emb == ids_data, "hops_differ": hops_diff,
-                        "last_updated_text": m.group(1) if m else None}
-        except Exception as e:
-            r[label] = {"error": f"{type(e).__name__}: {e}"}
+    r["docs_file"] = page_matches(data, lambda: DOCS_PATH.read_text(encoding="utf-8"))
+
+    def fetch_live():
+        req = urllib.request.Request(LIVE_SITE, headers={"User-Agent": "Mozilla/5.0 (coverage check)"})
+        return urllib.request.urlopen(req, timeout=30).read().decode("utf-8")
+
+    r["github_pages"] = page_matches(data, fetch_live)
+    # 週次の更新(コミット)の直後はGitHub Pagesのデプロイが終わるまで古いページが返る。リポジトリ側のdocs/index.htmlが
+    # products.jsonと一致しているときだけ(=待てば揃うはず)、数分待って再確認する。リポジトリ側が食い違うなら待たずに失敗として出す
+    for attempt in range(PAGES_RETRIES):
+        if page_ok(r["github_pages"]) or not page_ok(r["docs_file"]):
+            break
+        print(f"[B5] GitHub Pages is not yet in sync with the repository (attempt {attempt + 1}/{PAGES_RETRIES}); "
+              f"waiting {PAGES_WAIT_SECONDS}s for the deployment", flush=True)
+        time.sleep(PAGES_WAIT_SECONDS)
+        r["github_pages"] = page_matches(data, fetch_live)
     report["B5"] = r
 
 
@@ -276,10 +331,16 @@ def attention_items(report: dict, last_updated: date) -> list[str]:
             real = [x for x in r["A4"] if not (x.get("date") and x["date"] >= last)]
             if real:
                 out.append(f"{key}: A4 サイトにあるのに未登録 {len(real)}件 例: {real[0]['id']}")
-            if r["B2"]:
-                out.append(f"{key}: B2 登録後にサイトで変わった銘柄 {len(r['B2'])}件 例: {r['B2'][0]['id']}")
+            # 記事の修正日が前回の週次更新以降のものは、次の週次(Vertereは直近14日に修正された記事を読み直す)が自分で直す。
+            # 2026-12-09の実例: Ambraxが週次の4時間後に修正されて、翌日の総チェックに出た(遅れ分であって取りこぼしではない)
+            real = [x for x in r["B2"] if not ((x.get("modified") or "") >= last)]
+            if real:
+                out.append(f"{key}: B2 登録後にサイトで変わった銘柄(修正が前回更新より前) {len(real)}件 例: {real[0]['id']}")
     if report.get("B4"):
         out.append(f"B4 アロマチャートに無いホップ名 {sorted(report['B4'])[:5]}")
+    if report.get("B6"):
+        b6 = report["B6"]
+        out.append(f"B6 ビール以外の飲料に見える登録済み商品(混入の疑い) {len(b6)}件 例: {b6[0]['id']} {b6[0]['name'][:30]} ({b6[0]['style']})")
     for label, b in (report.get("B5") or {}).items():
         if isinstance(b, dict) and label in ("docs_file", "github_pages"):
             if "error" in b or not b.get("ids_equal") or b.get("hops_differ"):
@@ -315,6 +376,8 @@ def main():
         except Exception as e:
             errors[key] = f"{type(e).__name__}: {e}"
     check_chart(products, report)
+    check_contamination(products, report)
+    check_recent_unclassified(products, report)
     check_pages(data, report)
     report["errors"] = errors
 
@@ -350,17 +413,23 @@ def main():
                 ("(先頭の窓)" if "live_window" in r else "")
             print(f"\n----- {key}: サイト{total}件{window} / 登録{r['registered']}件 -----")
             show("A4 サイトにあるのに未登録", r["A4"], lambda x: f"{x['id']} {x['title']}")
-            show("B2 登録後にサイト側で変わった銘柄(次回の週次が直す/要確認)", r["B2"], fmt_pending)
+            show("B2 登録後にサイト側で変わった銘柄(次回の週次が直す/要確認)", r["B2"],
+                 lambda x: ("[修正が前回更新の後=次の週次が直す] " if (x.get("modified") or "") >= str(last_updated) else "") + fmt_pending(x))
             if "refetched" in r:
                 print(f"   (サイト側で更新された記事を再取得して比較: {r['refetched']}件)")
     print(f"\nB4 アロマチャートに無いホップ名: {len(report['B4'])}  {report['B4']}")
+    show("B6 ビール以外の飲料に見える登録済み商品(混入の疑い。ビールだと確認できたら REVIEWED_NOT_NONBEER に足す)", report["B6"],
+         lambda x: f"{x['id']} {x['brewery']} {x['name']} (style={x['style']}, matched={x['matched']!r}, added={x['added']})")
+    show(f"B7 [参考] 直近{RECENT_ADDED_DAYS}日に登録され、スタイルが『その他のビール』に落ちた商品", report["B7"],
+         lambda x: f"{x['id']} {x['name']} (style={x['style']!r}, added={x['added']})")
     print(f"B5 公開ページ: {json.dumps(report['B5'], ensure_ascii=False)}")
     if errors:
         print(f"\n!! 点検できなかった収集元: {errors}")
+    problems = attention_items(report, last_updated)
+    report["attention"] = problems  # 手元で続きの作業をする側(--jsonを読む)が、何が要確認だったかをそのまま使えるように
     if args.json:
         Path(args.json).write_text(json.dumps(report, ensure_ascii=False, indent=2, default=str), encoding="utf-8")
         print(f"\n(詳細JSON: {args.json})")
-    problems = attention_items(report, last_updated)
     print("\nRESULT: " + ("OK(人が見るべきものは無し)" if not problems else f"ATTENTION {len(problems)}件"))
     for line in problems:
         print("  - " + line)

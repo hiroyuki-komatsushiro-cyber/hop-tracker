@@ -2,8 +2,9 @@ name: Weekly Hop Product Update (all sources)
 
 on:
   schedule:
-    # Every Tuesday at 09:00 JST (00:00 UTC)
-    - cron: '0 0 * * 2'
+    # Every Tuesday, 09:17 JST (00:17 UTC) nominally. 分を17にしたのは、毎時0分ちょうどのスケジュール実行がGitHub側の混雑で
+    # 数時間遅れていたため(0 0 * * 2 では2026-12-01が12時間24分遅れ、12-08が8時間42分遅れ)。混雑する0分を避ける
+    - cron: '17 0 * * 2'
   workflow_dispatch: {}   # allows manual "Run workflow" trigger from GitHub UI
 
 permissions:
@@ -56,3 +57,14 @@ jobs:
               print(f"::error title=Source {key} failed::{msg}")
           sys.exit(1 if errs else 0)
           PY
+
+  # 更新の直後に「総チェック」を走らせる(2026-12-15から毎週。ユーザー提案「取りこぼしがあるなら週1回」)。
+  # 更新が一部失敗していても、その状態を点検する(=!cancelled())。人が見るべきものがあるとこのジョブが失敗し、通知メールが届く。
+  # 中身は coverage-check.yml(手動実行もできる)。読み取り専用で、何も書き換えない
+  coverage-check:
+    name: Coverage check (fails only when something needs a human look)
+    needs: update-products
+    if: ${{ !cancelled() }}
+    permissions:
+      contents: read
+    uses: ./.github/workflows/coverage-check.yml

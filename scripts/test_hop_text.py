@@ -46,6 +46,8 @@ POSITIVE = [
     ("フランスのアルザス地方で栽培されている最高級のアロマホップ、フレンチ・ストリッセルシュパルトを組み合わせています。", ["Strisselspalter"]),
     ("ドルシータ、シトラ、モザイクホップを限界まで投入！", ["Dolcita", "Citra", "Mosaic"]),  # Belching Beaver
     ("マニリタ、センテニアル、ネクタロン、エルドラドの新たなホップとモルトの組み合わせが生み出す", ["Manilita", "Centennial", "Nectaron", "El Dorado"]),
+    ("ホップにはMckenzieとMittelfrühをセレクト。", ["McKenzie", "Hallertauer Mittelfruher"]),  # WCB Bohemian Pils(2026-12-02)
+    ("Hallertau Mittelfrüh hops give a floral note.", ["Hallertauer Mittelfruher"]),
     ("シトラ、ギャラクシー、クラッシュという強力な3種のホップを贅沢に使用したHazy Double IPAです。", ["Citra", "Galaxy", "Krush"]),
     ("クラッシュ・クライオ、リワカ、ストラータ、カスケードホップを使用し、ピルスナーモルトを組み合わせています。",
      ["Krush Cryo", "Riwaka", "Strata", "Cascade"]),
