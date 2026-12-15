@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-12-14",
+  "last_updated": "2026-12-15",
   "products": [
     {
       "id": "b105-c16036",
@@ -27477,6 +27477,112 @@
       "description": "静岡のWCB直営店『12 - twelve』9周年記念！ WCBのルーツは、Mr.Dがブルワリー創業前に開いた1軒のビアバーから。 現在の場所へ店舗が移ってからも、多くのファンの方に支えられ9年経つ今も爆進中。 毎年恒例のフルーツパーティーな周年ビール！今年は、爽やかな飲み口が駆け巡る“シトラス”がテーマ。店舗スタッフも仕込みに参加し、感謝を込めた特別な一杯に。 WCB初使用となる@freestylehopsのLimequatでドライホップをおこない、グレープフルーツ果汁を副原料として投入。ライムやレモンのように爽快な柑橘アロマが広がり、果肉たっぷりのオレンジジュースを思わせる味わいに。ほのかな甘みと苦みに加えてシトラス感ある酸味が加わり、おかわりを欲する飲み口に。 駆け抜ける師走の合間に、ひとときの休息。優しい飲み心地に油断して、気付けば乾杯エンドレス？――実はそれ、すべてHop Dudeたちの思惑だったりして🤪",
       "source": "westcoast",
       "added": "2026-12-14"
+    },
+    {
+      "id": "jk-germanstylepilsner-pkg",
+      "name": "German Style Pilsner",
+      "brewery": "Jester King",
+      "style": "German-Style Pilsner",
+      "abv": "4.8%",
+      "hops": [
+        "Hallertauer Mittelfruher"
+      ],
+      "url": "https://southbound.jp/products/jk-germanstylepilsner-pkg",
+      "image": "https://cdn.shopify.com/s/files/1/0269/3677/0662/files/JK-product-germanpilsner_can-1440x1800.jpg?width=400",
+      "description": "伝統的なジャーマンスタイル・ピルスナーで、トリニティ帯水層の水、100％ワイヤーマン・ピルスナーモルト、ハラタウ・ミッテルフルーホップを使用。8週間根気よく熟成させ、キレのある飲みやすさを実現。濾過されていることで、見事な飲み口に仕上がっている。",
+      "source": "southbound",
+      "added": "2026-12-15"
+    },
+    {
+      "id": "jk-citrusfrootdirect-pkg",
+      "name": "Citrus Froot Direct",
+      "brewery": "Jester King",
+      "style": "Farmhouse Ale Fermented with Oranges & Mandarins",
+      "abv": "6.1%",
+      "hops": [
+        "Simcoe",
+        "El Dorado",
+        "Idaho 7"
+      ],
+      "url": "https://southbound.jp/products/jk-citrusfrootdirect-pkg",
+      "image": "https://cdn.shopify.com/s/files/1/0269/3677/0662/products/JK_product_citrusfrootdirect-glamour_1060x1365_c39b25b2-4390-48cb-a0bf-7c2922076464.jpg?width=400",
+      "description": "シトラスフルートディレクトは、テキサス州のTex Malt社のサンジャシント2-ロウとワイルドファイアペールモルト、新鮮な湧き水をベースに、アイダホ７を加えてケトルホッピングし、そこからシムコー、エルドラド、そして更にアイダホ７を加えてドライホッピングしています。ステンレススチールの中でジェスターキング独自のスタイルで発酵させ、その過程で生産者自ら手作業で加工したオレンジとマンダリンの果汁と皮を加えることで、よりみずみずしく、シトラス感を感じられるような仕上がりとなっています。",
+      "source": "southbound",
+      "added": "2026-12-15"
+    },
+    {
+      "id": "jk-nani-pkg",
+      "name": "NANI?!",
+      "brewery": "Jester King",
+      "style": "Rice Lager with Jasmine Rice",
+      "abv": "4.8%",
+      "hops": [
+        "Sorachi Ace"
+      ],
+      "url": "https://southbound.jp/products/jk-nani-pkg",
+      "image": "https://cdn.shopify.com/s/files/1/0269/3677/0662/files/JK-product-nani_glamour-1092x1365.jpg?width=400",
+      "description": "NANI?!は、日本の控えめながらも飲みやすいライスラガーにインスピレーションを得たビールです。ジャスミンライスとソラチエースホップの柔らかなアロマが、キリッとした爽快なラガーへと導きます。ヒルカントリーのろ過された井戸水を使用し、ビール酵母で発酵させています。低温殺菌はしていません。",
+      "source": "southbound",
+      "added": "2026-12-15"
+    },
+    {
+      "id": "fy-donnerpartyporter-pkg",
+      "name": "Donner Party Porter",
+      "brewery": "FiftyFifty",
+      "style": "American Porter",
+      "abv": "7.2%",
+      "hops": [],
+      "url": "https://southbound.jp/products/fy-donnerpartyporter-pkg",
+      "image": "https://cdn.shopify.com/s/files/1/0269/3677/0662/files/FY-product-donnerparty_can-1440x1800.jpg?width=400",
+      "description": "この美味しいポーターの風味には、オーツケーキ、糖蜜、滑らかでリッチなダークチョコレート、モカ、エスプレッソのヒントが含まれている。これこそが力強く、歴史的なポーターと呼ばれるものであり、\"友人にも飲ませてあげたい！\"と言われる所以である。",
+      "source": "southbound",
+      "added": "2026-12-15"
+    },
+    {
+      "id": "jk-nobleking-pkg",
+      "name": "Noble King",
+      "brewery": "Jester King",
+      "style": "Noble-Hopped Farmhouse Ale",
+      "abv": "6.1%",
+      "hops": [
+        "Fuggle",
+        "Perle"
+      ],
+      "url": "https://southbound.jp/products/jk-nobleking-pkg",
+      "image": "https://cdn.shopify.com/s/files/1/0269/3677/0662/products/JK_product_nobleking-glamour_975x1257_42f5c39e-aeb7-4286-b0a6-370c89ec84b3.jpg?width=400",
+      "description": "ノーブルキングは、ジェスターキング初期のビールの一つであり、醸造理念を最もよく表しているビールの一つである。「ノーブル・キング」の由来は、「アルファ・キング」と対をなす、高アルファ酸、ホップ主体のビールとして着想されました。低アルファ酸でノーブルホップ主体のビールなので、「ノーブル・キング」という名前がふさわしいと思いました。トリニティ帯水層の井戸水、TexMalt社のテキサス産麦芽と小麦、パールとファグルのホップを使っています。ジェスターキング独自の酵母を使用し、ステンレスタンクで発酵した後、再度パールとファグルのホップでドライホッピングしています。",
+      "source": "southbound",
+      "added": "2026-12-15"
+    },
+    {
+      "id": "fy-tahoepilz-pkg",
+      "name": "Tahoe Pilz",
+      "brewery": "FiftyFifty",
+      "style": "Czech-Style Pilsner",
+      "abv": "5.3%",
+      "hops": [],
+      "url": "https://southbound.jp/products/fy-tahoepilz-pkg",
+      "image": "https://cdn.shopify.com/s/files/1/0269/3677/0662/files/FY-product-tahoepilz_can-1440x1800.jpg?width=400",
+      "description": "タホ・ピルズは、クリアでクリーンな見た目と口当たりで、季節を問わず爽快感を与えてくれる。チェコにインスパイアされたクラシックなピルスナー。夏を代表するビールではあるものの、もちろん一年中お楽しみいただけます！ 2023年GABF大会とWBC大会で、ボヘミアンスタイルピルスナー部門で銅賞受賞！",
+      "source": "southbound",
+      "added": "2026-12-15"
+    },
+    {
+      "id": "jk-thegarys-pkg",
+      "name": "The Garys",
+      "brewery": "Jester King",
+      "style": "West Coast IPA",
+      "abv": "7.2%",
+      "hops": [
+        "Columbus",
+        "Strata",
+        "Centennial"
+      ],
+      "url": "https://southbound.jp/products/jk-thegarys-pkg",
+      "image": "https://cdn.shopify.com/s/files/1/0269/3677/0662/files/JK-product-thegarys_glamour-1440x1800.jpg?width=400",
+      "description": "夜は暗く、ゲイリーでいっぱいだ。あなたが飲むジェスターキングのビールはどれも、穀物室の廊下や背の高い草むらをうろつくゲイリーという名の兄弟醸造猫によって、忠実に守られている。「大きい」と「小さい」という識別記号だけが唯一の違いであるこの二人は、私たちの日々に喜びをもたらし、すべてのトカゲの日々に恐怖をもたらす。",
+      "source": "southbound",
+      "added": "2026-12-15"
     }
   ]
 }
