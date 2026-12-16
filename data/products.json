@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-12-15",
+  "last_updated": "2026-12-16",
   "products": [
     {
       "id": "b105-c16036",
@@ -11299,10 +11299,11 @@
       "abv": "8.5%",
       "hops": [
         "Chinook",
-        "Bobek",
-        "Comet",
-        "Barbe Rouge",
-        "Mosaic Lupomax"
+        "Lorien",
+        "Cascade",
+        "Meridian",
+        "Mosaic Cryo",
+        "Mosaic"
       ],
       "url": "https://verterebrew.com/brewlog/albizia/",
       "image": "https://verterebrew.com/wp/wp-content/uploads/2024/05/b1125125795c23846e2d3379d3329420-300x300.jpg",
