@@ -2,12 +2,19 @@ name: Monthly Full Catalog Audit
 
 on:
   schedule:
-    # Every 1st of the month at 09:00 JST (00:00 UTC)
-    - cron: '0 0 1 * *'
+    # 毎月1日 03:23 UTC(12:23 JST)。以前は 00:00 UTC で、GitHubの混雑で十数時間遅れた(2026-12-01は15時間)。
+    # 世界中のcronが集中する 00:00 UTC と毎時0分を避けた(毎日の更新 weekly-update.yml と同じ考え方)。
+    # このPCの月次タスク(毎月2日10:00 JST=01:00 UTC)が audit_review.json を読むので、2日の01:00 UTCまでに終わっていればよい
+    - cron: '23 3 1 * *'
   workflow_dispatch: {}   # allows manual "Run workflow" trigger from GitHub UI
 
 permissions:
   contents: write
+
+# 毎日の更新(weekly-update.yml)と同じデータ・ページを書き換えてコミットするので、同時には走らせず順番に待たせる
+concurrency:
+  group: hop-data-writes
+  cancel-in-progress: false
 
 jobs:
   audit:
@@ -38,6 +45,8 @@ jobs:
           git config user.email "hop-bot@users.noreply.github.com"
           git add data/products.json data/audit_review.json docs/index.html
           git diff --cached --quiet || git commit -m "Monthly audit: $(date +'%Y-%m-%d')"
+          # 実行中に人や自動タスクが別のコミットをpushしていても落ちないよう、取り込んでからpushする(weekly-update.ymlと同じ)
+          git pull --rebase --autostash origin main
           git push
 
       - name: Show summary

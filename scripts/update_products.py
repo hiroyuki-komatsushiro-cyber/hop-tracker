@@ -1,7 +1,7 @@
 """
 新商品自動検出・追記スクリプト (Antenna America + Southbound)
 
-毎週実行され、以下を行う:
+毎日実行され(2026-12-17から。それまでは毎週火曜)、以下を行う:
 1. 各サイトが公開しているShopify標準の products.json フィード(全ページ)を取得
 2. 在庫あり(variants[].available)かつビール/サイダー/ミードに該当する商品を判定
 3. data/products.json に存在しないIDのみ、body_htmlから構造化データを直接抽出して追記
@@ -26,7 +26,7 @@ products.jsonフィードは商品ページと全く同じ構造化スペック(
 のみ使う(未設定でも収集・追記の本体機能は問題なく動作する)。
 
 2026-11-16(ユーザー依頼「登録漏れ、更新漏れがないか総チェック」の結果):
-- 売り切れでも直近(RECENT_SOLDOUT_DAYS日)に公開された未登録商品は登録する。週次の合間に売り切れた商品は
+- 売り切れでも直近(RECENT_SOLDOUT_DAYS日)に公開された未登録商品は登録する。更新の合間に売り切れた商品は
   在庫ありの判定だけだと永久に見えなかった(Topa Topa/The Bruery等、公開後4日で完売した予約枠9件が実例)
 - 登録済み商品の「更新」を加えた(refresh_changes。方針はそこのコメント)。以前は追加だけで、登録後にサイト側で
   変わったスタイル・ABV・ホップは二度と読み直されなかった
@@ -86,9 +86,10 @@ NON_BEER_STYLE_RX = re.compile(
 # "Set"(現在2件: Eclipse 2024の瓶セットとTシャツ付きセット)は、中身が個別に登録済みの銘柄かグッズなので収集しない(2026-11-16確認)
 SOUTHBOUND_INCLUDE_TYPES = {"Beer", "Cider", "Mead"}
 
-# 売り切れでも、公開から何日以内の未登録商品なら登録するか。週次は火曜朝の1回だけ在庫を見るため、
-# 公開後その週のうちに売り切れた商品(限定・予約枠)は在庫ありの判定だけだと一度も見えない。
-# 通常は週次1回分+余裕で14日。取りこぼしの一括補充は環境変数 HOP_RECENT_SOLDOUT_DAYS=45 のように広げて1回だけ実行する
+# 売り切れでも、公開から何日以内の未登録商品なら登録するか。更新は1日1回だけ在庫を見る(2026-12-17までは週1回だった)ため、
+# 公開後その合間に売り切れた商品(限定・予約枠)は在庫ありの判定だけだと一度も見えない。
+# 通常は14日(毎日の更新が数日止まっても、止まっていた間に公開された分を拾える余裕)。取りこぼしの一括補充は
+# 環境変数 HOP_RECENT_SOLDOUT_DAYS=45 のように広げて1回だけ実行する
 RECENT_SOLDOUT_DAYS = int(os.environ.get("HOP_RECENT_SOLDOUT_DAYS") or 14)
 # Vertereの登録済み記事を、WP側のmodified(更新日時)が何日以内なら再取得して読み直すか(HOP_WP_MODIFIED_DAYSで広げられる)
 WP_MODIFIED_DAYS = int(os.environ.get("HOP_WP_MODIFIED_DAYS") or 14)
@@ -1654,7 +1655,7 @@ def main():
               f"(HOP_NAME_FIXES updated since they were first collected).")
     if new_sold_out:
         print(f"[note] {len(new_sold_out)} of the new product(s) were sold out but published within the last "
-              f"{RECENT_SOLDOUT_DAYS} days (registered so that limited releases that sell out between weekly runs "
+              f"{RECENT_SOLDOUT_DAYS} days (registered so that limited releases that sell out between runs "
               f"are not missed): {', '.join(new_sold_out)}")
     if refreshed_log:
         print(f"\nRefreshed {len(refreshed_log)} registered product(s) to match the site's current listing:")

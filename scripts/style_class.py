@@ -94,7 +94,8 @@ RULES = [
     ("cider", r"\bcider\b|\bcidre\b|\bperry\b"),
     ("mead", r"\bmead\b"),
     # --- ダーク・ストロング系(ベルジャンのストロング/クアッドより先に。"Blend of Stout, Quadrupel, and Barleywine"対策)
-    ("dark_strong", r"barley ?wine|wheat ?wine|old ale|scotch ale|wee heavy|american strong ale"),
+    # 日本語表記: 京都醸造の「ウィートワイン」(2026-12-17。英語のwheat wineと同じ分類)
+    ("dark_strong", r"barley ?wine|wheat ?wine|ウィートワイン|ウイートワイン|old ale|scotch ale|wee heavy|american strong ale"),
     ("dark_imperial", r"(stout|porter).*(imperial|russian|barrel|bourbon|double|\bba\b|aged)|(imperial|russian|barrel aged|bourbon barrel|\bba\b|double barrel).*(stout|porter)"),
     ("dark_stout", r"stout"),
     ("dark_porter", r"porter"),
@@ -121,7 +122,8 @@ RULES = [
     ("bel_strong", r"tripel|quad|dubbel|belgian.*strong|strong dark|abbey"),
     ("bel_ale", r"belgian"),
     ("sai_farm", r"saison|saizon|saiosn|farmhouse|grisette|biere de garde"),
-    ("wheat", r"wheat|weizen|hefe|weiss|grodziskie|gratzer"),  # Grodziskie/Grätzer=ポーランドの燻製小麦ビール(WCB、2026-11-16)
+    # Grodziskie/Grätzer=ポーランドの燻製小麦ビール(WCB、2026-11-16)。京都醸造は「グロジスキー」と書く(2026-12-17)
+    ("wheat", r"wheat|weizen|hefe|weiss|grodziskie|gratzer|グロジスキー|グロジスキ"),
     # --- ラガー(ペールエールの "Pale Lager" より先に)。"unfiltered lager"が"red lager"に部分一致しないよう単語境界を付ける
     ("lager_pils", r"pils|bohemian"),
     ("lager_mexican", r"mexican|baja"),

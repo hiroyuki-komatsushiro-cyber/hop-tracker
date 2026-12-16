@@ -21,8 +21,13 @@ B. 更新漏れ(判定は週次と同じ update_products.refresh_changes。こ�
      新しい種類(Hard Tea / RTD cocktail 等)を取りこぼして混入した場合に、翌週のうちに見つける逆方向の点検(2026-12-15新設)
   B7 [参考表示のみ] 直近2週間に登録され、スタイルが「その他のビール」に落ちた商品(style_class.pyに足すか、混入なら除外ルールを足す判断材料)
 
-2026-12-15から、毎週の週次更新(weekly-update.yml)の直後に自動で走る(ユーザー提案「取りこぼしがあるなら週1回」)。
+2026-12-15から、週次更新(weekly-update.yml)の直後に自動で走る(ユーザー提案「取りこぼしがあるなら週1回」)。
 更新の直後に走るので「公開が前回更新より後」の遅れ分は出ず、出たものは本物の確認事項になる。
+
+2026-12-17から、更新が毎日になった(ユーザー「更新漏れがなくなるのであればどんどん改善して」)のに合わせて、点検を2種類にした。
+  --light  ライブのサイトを取りに行かない軽い点検(B4・B5・B6・B7だけ。登録済みのデータと公開ページを見る)。更新のある毎日の直後に走る。
+           ビール以外の混入・チャートに無いホップ名・公開ページの不一致を、翌日のうちに見つける。サイトには1回もアクセスしない
+  (既定) 全項目(A1〜A4・B1〜B3も)。ライブのサイトを全件取るので、週1回(火曜の更新の直後)と手動実行だけ
 """
 import argparse
 import json
@@ -50,7 +55,12 @@ DETAIL_LIMIT = 12                 # 各項目の詳細表示の上限
 NOT_RELOCATED = {"b131-c12003"}
 # B6で「ビール以外の飲料に見える」と出たが、目で確かめてビール(またはサイダー/ミード)だったもの(偽陽性)。確認したら理由つきで足す
 REVIEWED_NOT_NONBEER = set()
-PAGES_RETRIES = 8                 # B5: 公開ページ(GitHub Pages)が更新直後で古いままのとき、再確認する回数
+# B7(参考表示)に出たが、目で見て「その他のビール」のままにすると決めたもの。毎日の確認で同じ商品を何度も判断し直さないための印
+# (id -> 理由)。新しいスタイル表記は style_class.py に足すのが先で、ここは「合う細分類が無い」と判断したものだけ
+REVIEWED_OTHER_BEER = {
+    "b060-c16104": "Smog City Winter Ale(8%、季節のスパイス系)。季節の限定ビールは強さも作りも幅広く、合う細分類が無い(2026-12-17判断)",
+}
+PAGES_RETRIES = 8                # B5: 公開ページ(GitHub Pages)が更新直後で古いままのとき、再確認する回数
 PAGES_WAIT_SECONDS = 30           #     と、その間隔(最大 約4分。週次の直後に走るので、Pagesのデプロイ完了を待つ)
 RECENT_ADDED_DAYS = 14            # B7: 「直近に登録された」とみなす日数
 
@@ -243,7 +253,8 @@ def check_recent_unclassified(products: list, report: dict):
     since = str(date.today() - timedelta(days=RECENT_ADDED_DAYS))
     report["B7"] = [{"id": p["id"], "name": p["name"][:50], "style": p.get("style"), "added": p.get("added")}
                     for p in products
-                    if (p.get("added") or "") >= since and sc.classify_style(p.get("style", ""), p.get("name", ""))[1] == sc.FALLBACK]
+                    if (p.get("added") or "") >= since and p["id"] not in REVIEWED_OTHER_BEER
+                    and sc.classify_style(p.get("style", ""), p.get("name", ""))[1] == sc.FALLBACK]
 
 
 def embedded_products(html: str):
@@ -354,14 +365,16 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--json", help="結果をJSONで書き出す先")
     ap.add_argument("--strict", action="store_true", help="人が見るべきものが1つでもあれば終了コード1(GitHub上の定期実行用)")
+    ap.add_argument("--light", action="store_true",
+                    help="ライブのサイトを取りに行かない軽い点検(B4・B5・B6・B7だけ)。毎日の更新の直後用。サイトへのアクセスは公開ページ1件だけ")
     args = ap.parse_args()
     data = json.loads(DATA_PATH.read_text(encoding="utf-8"))
     products = data["products"]
     last_updated = parse_date(data.get("last_updated", "")) or date.today()
-    report = {"date": str(date.today()), "last_updated": str(last_updated)}
+    report = {"date": str(date.today()), "last_updated": str(last_updated), "mode": "light" if args.light else "full"}
     errors = {}
     known = up.known_hop_names()
-    for source in up.load_sources():
+    for source in ([] if args.light else up.load_sources()):  # 軽い点検は収集元のサイトを取りに行かない
         key, stype = source["source_key"], source.get("type", "shopify")
         print(f"[{key}] checking ({stype}) ...")
         try:
@@ -381,7 +394,8 @@ def main():
     check_pages(data, report)
     report["errors"] = errors
 
-    print("\n" + "=" * 70 + f"\n登録漏れ・更新漏れの総チェック {date.today()}  (products.json最終更新: {last_updated}, {len(products)}件)")
+    print("\n" + "=" * 70 + f"\n登録漏れ・更新漏れの総チェック{'(軽い点検: ライブのサイトとの突き合わせはしない)' if args.light else ''} "
+          f"{date.today()}  (products.json最終更新: {last_updated}, {len(products)}件)")
     for key, r in report.items():
         if not isinstance(r, dict) or "live_total" not in r and "live_window" not in r:
             continue

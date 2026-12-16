@@ -1,17 +1,33 @@
-name: Coverage Check (weekly, right after the update + manual, read-only)
+name: Coverage Check (after each update; full once a week; manual too; read-only)
 
 # 「総チェック」(scripts/coverage_check.py)をGitHub上で実行する。何も書き換えない・コミットしない。
-#  - 定期実行: 毎週の週次更新(weekly-update.yml)の最後のジョブとして呼ばれる(2026-12-15から。ユーザー提案「取りこぼしがあるなら週1回」。
-#    以前は偶数週の水曜に単独で起動していた)。更新の直後に走るので、「更新の後に公開された遅れ分」は出ない。
+#  - 定期実行: 毎日の更新(weekly-update.yml。ファイル名は歴史的経緯でweeklyのまま)の最後のジョブとして呼ばれる(2026-12-15から。
+#    ユーザー提案「取りこぼしがあるなら週1回」)。更新の直後に走るので、「更新の後に公開された遅れ分」は出ない。
+#    * mode=full  : 火曜の更新の直後だけ。全項目(登録漏れA・更新漏れB1〜B3も)。収集元のサイトを全件取って突き合わせる
+#    * mode=light : それ以外の毎日(2026-12-17から)。登録済みのデータと公開ページだけ(B4チャートに無いホップ名・B5公開ページの一致・
+#                   B6ビール以外の混入・B7参考表示)。収集元のサイトには1回もアクセスしない
 #    出たものは人(AI)が見るべき確認事項で、1つでもあれば失敗扱い(=GitHubの通知メール)。何も無ければ静かに成功する。
-#  - 手動実行: gh workflow run coverage-check.yml
-#  - 結果: 「Run coverage check」のログ、または成果物 coverage-report(JSON。ATTENTIONの一覧 attention を含む。14日保存)。
+#  - 手動実行: gh workflow run coverage-check.yml [-f mode=light]
+#  - 結果: 「Run coverage check」のログ、または成果物 coverage-report(JSON。ATTENTIONの一覧 attention と mode を含む。14日保存)。
 #    手元で修正を進める側は gh run download <id> -n coverage-report で取れる。
 # 手元のPCから全カタログを繰り返し取ると、AntennaとSouthbound等のCloudflare/Shopifyにボット確認・レート制限で止められる
-# (2026-11-25に発生。突破はしない)ので、総チェックはここで実行する。
+# (2026-11-25に発生。突破はしない)ので、総チェックのfullはここで実行する。
 on:
-  workflow_dispatch: {}
-  workflow_call: {}
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'full = compare with the live sites (about 3 min), light = registered data and the published page only'
+        type: choice
+        options:
+          - full
+          - light
+        default: full
+  workflow_call:
+    inputs:
+      mode:
+        description: 'full or light'
+        type: string
+        default: full
 
 permissions:
   contents: read
@@ -20,8 +36,8 @@ jobs:
   check:
     runs-on: ubuntu-24.04
     steps:
-      # 週次更新のボットのコミットは、このジョブの起動後にmainへ入る。呼び出し元の起動時点のコミットではなく、最新のmainを点検する
-      - name: Checkout repository (latest main, including the weekly update's commit)
+      # 更新のボットのコミットは、このジョブの起動後にmainへ入る。呼び出し元の起動時点のコミットではなく、最新のmainを点検する
+      - name: Checkout repository (latest main, including the update's commit)
         uses: actions/checkout@v4
         with:
           ref: main
@@ -34,10 +50,10 @@ jobs:
       - name: Install dependencies
         run: pip install -r requirements.txt
 
-      - name: Run coverage check
+      - name: Run coverage check (${{ inputs.mode }})
         env:
           PYTHONUTF8: '1'
-        run: python scripts/coverage_check.py --strict --json coverage_report.json
+        run: python scripts/coverage_check.py --strict --json coverage_report.json ${{ inputs.mode == 'light' && '--light' || '' }}
 
       # 人が見るべきもの(ATTENTION)があって上のステップが失敗しても、結果のJSONは残す
       - name: Upload the report

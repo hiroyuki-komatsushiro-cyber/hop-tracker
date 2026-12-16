@@ -1,14 +1,45 @@
-name: Weekly Hop Product Update (all sources)
+name: Hop Product Update (daily, all sources)
 
+# 実行の一覧(gh run list / Actionsの画面)に、その回の総チェックの種類(full / light)を出す。手元の確認タスクが
+# 「直近8日以内にfullの総チェックが走ったか」を、成果物を開かずにこの題名だけで判断する(定期実行が1回落ちて、その週のfullが飛んだときに気づくため)。
+# 判定式は下のcoverage-checkジョブのmodeと同じ。cron式を変えるときは両方直すこと
+run-name: ${{ github.event_name == 'workflow_dispatch' && format('manual ({0} check)', inputs.check_mode) || (github.event.schedule == '43 3 * * 2' && 'scheduled (full check)' || 'scheduled (light check)') }}
+
+# ファイル名は weekly-update.yml のまま(2026-12-17に毎日実行へ変えた。手順書・自動タスク・記録がこの名前で呼ぶので、名前は変えない)
 on:
   schedule:
-    # Every Tuesday, 09:17 JST (00:17 UTC) nominally. 分を17にしたのは、毎時0分ちょうどのスケジュール実行がGitHub側の混雑で
-    # 数時間遅れていたため(0 0 * * 2 では2026-12-01が12時間24分遅れ、12-08が8時間42分遅れ)。混雑する0分を避ける
-    - cron: '17 0 * * 2'
-  workflow_dispatch: {}   # allows manual "Run workflow" trigger from GitHub UI
+    # 2026-12-17から毎日(ユーザー「更新漏れがなくなるのであればどんどん改善して」)。以前は毎週火曜で、更新の直後に公開された商品は
+    # 次の週まで(+開始の遅れ)入らなかった。毎日にすると遅れは最大1日になり、公開後すぐ売り切れて消える限定品も取りこぼしにくい。
+    # 収集先のサイトへのアクセスは、1日あたり「フィード全ページ+新規の個別ページ」だけ。総チェックのfull(サイトを全件取って突き合わせる)は
+    # 週1回だけで、毎日はlight(サイトに触れない)なので、アクセスが7倍になるのは更新本体の分だけ。
+    #
+    # 時刻は 03:43 UTC(12:43 JST)。以前の「毎週火曜 00:00 UTC」はGitHubの混雑で開始がどんどん遅れていた
+    # (2026-08: 0.4時間 / 09: 2時間 / 10: 2〜4時間 / 11: 4〜7時間 / 12/1: 12時間 / 12/8: 8.7時間 / 12/15: 19時間。分を17にずらしても効かなかった)。
+    # 世界中のcronが集中する 00:00 UTC と毎時0分を避けた。遅れが残るなら、開始時刻の実測(gh run list)を見て時刻を動かす。
+    #
+    # 火曜の更新の直後だけ総チェックを全項目(full)で、それ以外の日は軽い点検(light)で行う。
+    # 判定は下のcoverage-checkジョブのmodeが github.event.schedule(ここのcron式の文字列そのもの)で行うので、
+    # cron式を変えるときは、下のmodeの式の '43 3 * * 2' も同じ文字列に直すこと。
+    - cron: '43 3 * * 2'
+    - cron: '43 3 * * 0,1,3,4,5,6'
+  workflow_dispatch:   # 手動実行(GitHubの画面か gh workflow run weekly-update.yml)。総チェックは既定でfull
+    inputs:
+      check_mode:
+        description: 'Coverage check after the update. full = compare with the live sites (about 3 min more), light = registered data and the published page only'
+        type: choice
+        options:
+          - full
+          - light
+        default: full
 
 permissions:
   contents: write
+
+# このワークフローと月次監査(monthly-audit.yml)は、どちらも data/ と docs/ を書き換えてコミットする。毎日になって重なる可能性が
+# 上がったので、同時には走らせず順番に待たせる(待っている間に別の実行が入ると、古い待ちは取り消される。更新は冪等なので、取り消されても翌日に入る)
+concurrency:
+  group: hop-data-writes
+  cancel-in-progress: false
 
 jobs:
   update-products:
@@ -40,10 +71,10 @@ jobs:
           git config user.name "hop-bot"
           git config user.email "hop-bot@users.noreply.github.com"
           git add data/products.json data/last_run_summary.json docs/index.html
-          git diff --cached --quiet || git commit -m "Weekly update: $(date +'%Y-%m-%d')"
+          git diff --cached --quiet || git commit -m "Daily update: $(date +'%Y-%m-%d')"
           # 実行中(約5分)に人や自動タスクが別のコミットをpushしていても、更新が捨てられないよう取り込んでからpushする
-          # (以前は単なるpushで、その間に1コミットでも入ると拒否されて、その週の更新が失敗した)。
-          # 同じファイルを書き換えて本当に競合したときは、ここで失敗する(通知メールで気づける。上書きはしない)
+          # (以前は単なるpushで、その間に1コミットでも入ると拒否されて、その回の更新が失敗した)。
+          # 同じファイルを書き換えて本当に競合したときは、ここで失敗する(通知メールで気づける。上書きはしない。更新は冪等なので次の回が入れる)
           git pull --rebase --autostash origin main
           git push
 
@@ -62,9 +93,9 @@ jobs:
           sys.exit(1 if errs else 0)
           PY
 
-  # 更新の直後に「総チェック」を走らせる(2026-12-15から毎週。ユーザー提案「取りこぼしがあるなら週1回」)。
-  # 更新が一部失敗していても、その状態を点検する(=!cancelled())。人が見るべきものがあるとこのジョブが失敗し、通知メールが届く。
-  # 中身は coverage-check.yml(手動実行もできる)。読み取り専用で、何も書き換えない
+  # 更新の直後に「総チェック」を走らせる(2026-12-15から。ユーザー提案「取りこぼしがあるなら週1回」)。2026-12-17から毎日の更新に合わせて
+  # 火曜=full(全項目)・それ以外=light(サイトに触れない軽い点検)。更新が一部失敗していても、その状態を点検する(=!cancelled())。
+  # 人が見るべきものがあるとこのジョブが失敗し、通知メールが届く。中身は coverage-check.yml(手動実行もできる)。読み取り専用で、何も書き換えない
   coverage-check:
     name: Coverage check (fails only when something needs a human look)
     needs: update-products
@@ -72,3 +103,6 @@ jobs:
     permissions:
       contents: read
     uses: ./.github/workflows/coverage-check.yml
+    with:
+      # 手動実行は入力どおり(既定full)。定期実行は、火曜のcron(上の '43 3 * * 2')で起動したときだけfull、それ以外はlight
+      mode: ${{ github.event_name == 'workflow_dispatch' && inputs.check_mode || (github.event.schedule == '43 3 * * 2' && 'full' || 'light') }}

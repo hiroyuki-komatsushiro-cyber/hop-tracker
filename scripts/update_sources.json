@@ -95,6 +95,6 @@
     "source フィールドで収集元(antenna / southbound / vertere / westcoast)を区別",
     "last_updated を更新日に設定",
     "2026-09: コレクションページのHTMLスクレイピング方式は廃止。各サイト公開のproducts.jsonフィードを直接使う(誤検出が無く、個別ページの再取得も不要なため)",
-    "新しい収集先の追加 = このファイルに1件足す。週次ワークフロー(weekly-update.yml)はここの全ソースを順に処理するので、登録すれば自動的に定期巡回の対象になる。画面の絞り込み・バッジ・リンク文言は ui から、見出しと注記は kind(retailer=販売中の商品 / brewery=公式サイト掲載銘柄)から自動生成される。サイトの構造が新しい場合だけ update_products.py の COLLECTORS に収集関数を足す。手順の全体は README_MIGRATION.md「新しい収集先の追加チェックリスト」"
+    "新しい収集先の追加 = このファイルに1件足す。定期ワークフロー(weekly-update.yml。2026-12-17から毎日実行)はここの全ソースを順に処理するので、登録すれば自動的に定期巡回の対象になる(総チェックcoverage_check.pyも、typeがshopifyなら自動で点検する。shopify以外のtypeは点検関数が要る)。画面の絞り込み・バッジ・リンク文言は ui から、見出しと注記は kind(retailer=販売中の商品 / brewery=公式サイト掲載銘柄)から自動生成される。サイトの構造が新しい場合だけ update_products.py の COLLECTORS に収集関数を足す。手順の全体は README_MIGRATION.md「新しい収集先の追加チェックリスト」"
   ]
 }
