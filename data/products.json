@@ -27586,6 +27586,24 @@
       "description": "夜は暗く、ゲイリーでいっぱいだ。あなたが飲むジェスターキングのビールはどれも、穀物室の廊下や背の高い草むらをうろつくゲイリーという名の兄弟醸造猫によって、忠実に守られている。「大きい」と「小さい」という識別記号だけが唯一の違いであるこの二人は、私たちの日々に喜びをもたらし、すべてのトカゲの日々に恐怖をもたらす。",
       "source": "southbound",
       "added": "2026-12-15"
+    },
+    {
+      "id": "kyoto-nishi-no-tori1",
+      "name": "西の酉 ウェストコーストダブルIPA編 (Nishi no Tori)",
+      "brewery": "Kyoto Brewing",
+      "style": "Double IPA",
+      "abv": "8%",
+      "hops": [
+        "El Dorado",
+        "Mosaic",
+        "Citra",
+        "Anchovy"
+      ],
+      "url": "https://kyotobrewing.com/products/nishi-no-tori1",
+      "image": "https://cdn.shopify.com/s/files/1/0259/1080/4560/files/1400_1700_17f95661-4764-49df-b3ac-5885bac0d75b.png?width=400",
+      "description": "飲みごたえのある豊かな味わいながら、危険なほどスイスイ飲めてしまうウエストコースト・ダブルIPA ベリーや柑橘を思わせる力強い香りが広がるウエストコーストスタイルのダブルIPA。松脂を思わせる樹脂感と、よく熟したストーンフルーツの豊かな風味。ほどよい苦味に、モルト由来のほのかな甘みが重なり、後味はすっきりとドライに仕上げました。",
+      "source": "kyoto",
+      "added": "2026-12-08"
     }
   ]
 }
