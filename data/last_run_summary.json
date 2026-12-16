@@ -6,32 +6,7 @@
   "hops_from_description": [],
   "new_products_without_hops": [],
   "new_products_sold_out": [],
-  "refreshed": [
-    {
-      "id": "vertere-790",
-      "name": "Albizia",
-      "source": "vertere",
-      "changes": {
-        "hops": [
-          [
-            "Chinook",
-            "Bobek",
-            "Comet",
-            "Barbe Rouge",
-            "Mosaic Lupomax"
-          ],
-          [
-            "Chinook",
-            "Lorien",
-            "Cascade",
-            "Meridian",
-            "Mosaic Cryo",
-            "Mosaic"
-          ]
-        ]
-      }
-    }
-  ],
+  "refreshed": [],
   "refresh_review": [],
   "refresh_errors": {},
   "parse_errors": [],
@@ -50,7 +25,7 @@
     "vertere": {
       "status": "ok",
       "added": 0,
-      "refreshed": 1
+      "refreshed": 0
     },
     "westcoast": {
       "status": "ok",
