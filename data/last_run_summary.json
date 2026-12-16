@@ -6,7 +6,21 @@
   "hops_from_description": [],
   "new_products_without_hops": [],
   "new_products_sold_out": [],
-  "refreshed": [],
+  "refreshed": [
+    {
+      "id": "b055-c16032",
+      "name": "What What",
+      "source": "antenna",
+      "changes": {
+        "hops": [
+          [],
+          [
+            "Ekuanot"
+          ]
+        ]
+      }
+    }
+  ],
   "refresh_review": [],
   "refresh_errors": {},
   "parse_errors": [],
@@ -15,7 +29,7 @@
     "antenna": {
       "status": "ok",
       "added": 0,
-      "refreshed": 0
+      "refreshed": 1
     },
     "southbound": {
       "status": "ok",
