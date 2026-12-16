@@ -62,6 +62,11 @@ POSITIVE = [
     ("ペッコ、アデーナ、マニリタホップを使用", ["Pekko", "Adeena", "Manilita"]),
     ("リバティホップとオパールホップを使用", ["Liberty", "Opal"]),  # 日常語と同形の名前は「…ホップ」と続くときだけ
     ("Dry Hopped with Anchovy hops and Strata", ["Anchovy", "Strata"]),  # 実在のホップ(Segal Ranchの実験品種)
+    # --- 旧称のEquinox(=Ekuanot)。名前の直後に「ホップ」「hops」が付くときだけ拾う(2026-12-17) ---
+    ("“C Hops” と呼ばれる頭文字がCから始まるアメリカを代表するホップ数種類にEquinoxホップも加え、ホップのキャラクターを最大限に詰め込んだDouble India Pale Ale。",
+     ["Ekuanot"]),  # Revision What What
+    ("Dry hopped with Equinox hops and Citra.", ["Ekuanot", "Citra"]),
+    ("Equinox Brewing's hazy IPA is hopped with Citra.", ["Citra"]),  # ブルワリー名のEquinoxは品種にしない
 ]
 
 # 拾ってはいけない例(すべて空リストが期待値)
@@ -87,6 +92,8 @@ NEGATIVE = [
     "「オーロラのようにホップアロマが輝く」新サンディエゴスタイルIPA",  # 比喩のオーロラ(実例: Karl Strauss Aurora Hoppyalis)
     "ホップにはリバティ号のような自由さがある。",  # 日常語のリバティ(ホップ語は同じ文にあるが名前の直後に「ホップ」が無い)
     "This hoppy lager pairs well with a pizza topped with Anchovy and olives.",  # 食べ物のanchovy(ホップ語は近くに無い)
+    "Brewed on the Spring Equinox with Pilsner malt and a touch of hops.",  # 春分の意味のEquinox(名前の直後にホップ語が無い)
+    "秋分(Equinox)の日に仕込んだ、ホップ香る一杯。",  # 同上(日本語の文でもEquinoxの直後がホップではない)
 ]
 
 

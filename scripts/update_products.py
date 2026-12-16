@@ -133,6 +133,7 @@ HOP_NAME_FIXES = {
     "Cristal": "Crystal",
     "Czech Saaz": "Saaz",
     "Equanot": "Ekuanot",
+    "Equinox": "Ekuanot",  # 旧称(Yakima Chief Hopsが2016年にEkuanot(HBC 366)へ改称)。2026-12-17: Revision「What What」の説明文に旧称で載っていた
     "Hallertau": "Hallertauer Mittelfruher",
     "Hallertau Mittelfruh": "Hallertauer Mittelfruher",
     "Crush": "Krush",  # 実在するホップ品種名では無く、Krush(HBC 586)の誤記とほぼ断定できる

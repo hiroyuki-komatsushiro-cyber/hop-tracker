@@ -38,12 +38,12 @@ jobs:
     steps:
       # 更新のボットのコミットは、このジョブの起動後にmainへ入る。呼び出し元の起動時点のコミットではなく、最新のmainを点検する
       - name: Checkout repository (latest main, including the update's commit)
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           ref: main
 
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7
         with:
           python-version: '3.11'
 
@@ -58,7 +58,7 @@ jobs:
       # 人が見るべきもの(ATTENTION)があって上のステップが失敗しても、結果のJSONは残す
       - name: Upload the report
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: coverage-report
           path: coverage_report.json

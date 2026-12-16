@@ -120,6 +120,10 @@ EN_COMMON = {
     "Endeavour", "Equinox", "First Gold", "Progress", "Zythos Blend", "Pink Boots Blend", "Veterans' Blend",
     "Anchovy",  # 食べ物のアンチョビと同形(2026-11-16にチャートへ追加)。「hop」が近くにあるときだけ採用する
 }
+# 英語の日常語と同形の「旧称」: 名前の直後に「ホップ」「hop(s)」が付いているときだけ採用する(大文字小文字も一致)。
+# Equinox=Ekuanotの旧称(2016年に改称)だが、春分・秋分の意味でも使われるので、「Spring Equinox」等を品種と誤認しないよう文脈だけでは採用しない。
+# 2026-12-17: Revision「What What」の説明文「Equinoxホップも加え」を取りこぼしていた。他の旧称が見つかったらここに足す
+EN_NEEDS_SUFFIX = {"Equinox": "Ekuanot"}
 # 英語表記で、ブルワリー名の一部になる場合の除外
 EN_EXCLUDE_AFTER = re.compile(r"^\s*(?:Brewing|Brewery|Brewers|Brewhouse|Beer Co|Barrel House|Ales\b|Cellars)", re.I)
 
@@ -174,6 +178,10 @@ def _spans(seg, chart_names, bases):
                 if re.search(r"(?:Mount|Mt\.?|Lake|Fort|Port|Cape)\s+$", seg[:m.start()]) and not base.startswith("Mt."):
                     continue
                 out.append((m.start(), m.end(), base, True if common else False, common))
+    # 日常語と同形の旧称(名前の直後に「ホップ」「hop(s)」が付いているときだけ)
+    for key, canon in EN_NEEDS_SUFFIX.items():
+        for m in re.finditer(r"(?<![A-Za-z])%s(?=\s*ホップ|\s+hops?\b)" % re.escape(key), seg):
+            out.append((m.start(), m.end(), canon, True, False))
     return out
 
 
