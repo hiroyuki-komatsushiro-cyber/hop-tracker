@@ -133,7 +133,8 @@ Shopify系(Antenna America / Southbound)は、各サイトが公開しているS
 3. **`scripts/update_sources.json` に1件足す**: `name` / `base_url` / `source_key`(idの接頭辞、重複不可) / `kind`(`retailer`=販売中の商品 /
    `brewery`=公式サイト掲載銘柄、見出しと注記の文言が変わる) / `ui`(`filter`=絞り込み名、`badge`/`badge_bg`/`badge_fg`=バッジ、`link`=詳細リンクの文言) / `notes`。
    Shopifyなら`type`省略。解析器は`parser`(`antenna`/`kyoto`、無ければsource_key。それ以外はSouthbound形式)、収集対象は`scope`
-   (`include_types`/`exclude_tags`/`exclude_title_regex`/`include_sold_out`。`scope`が無いAntenna/Southboundは`update_products.shopify_scope`の固定ルール)、
+   (`include_types`/`exclude_tags`/`exclude_title_regex`/`include_sold_out`。`scope`が無いAntenna/Southboundは`update_products.shopify_scope`の固定ルール。
+   **`exclude_title_regex`は、下見で取った生のカタログ全件に当てて、単品ビールが外れないか確かめてから足す**(「コース」が「ウェストコースト」に当たって新作を9日間取りこぼした。総チェックのA5が出す)、
    商品ページを読む収集先は`page_parser`、公開日で登録するなら`added_from: published_at`(京都醸造の設定が見本)。
    **まず`gh workflow run probe-shopify.yml -f base_url=...`で構造を下見する**(`gh run download`で生データを手元に取り、オフラインで解析できる)。
    それ以外は`type`を決めて次へ。公式サイト系は`brewery`も必須
@@ -291,7 +292,7 @@ Shopify系(Antenna America / Southbound)は、各サイトが公開しているS
     旧→新は当日のコミットメッセージと`last_run_summary.json`にある
 - **商品名の整形**: 先頭の販促タグ(`【再入荷】`等)は英字の銘柄名が続くときだけ除く(タグがあるとブリュワリー名の接頭辞除去も効かなかった)。セット名はそのまま
 - **売り切れ商品も読むため**、解析できない1商品でソース全体が止まらないよう、商品ごとにtry/exceptし`parse_errors`に記録する
-- **総チェック**: `python scripts/coverage_check.py [--json 出力先]`(読み取り専用)。A=登録漏れ(A1在庫あり未登録/A2除外条件で外れた在庫あり商品の目視用/A3売り切れ最近公開の未登録/A4公式サイト系の未登録)、
+- **総チェック**: `python scripts/coverage_check.py [--json 出力先]`(読み取り専用)。A=登録漏れ(A1在庫あり未登録/A2除外条件で外れた在庫あり商品の目視用/A3売り切れ最近公開の未登録/A4公式サイト系の未登録/A5型は対象なのに題名の除外語だけで外れた商品=誤除外の疑い、2026-12-17新設)、
   B=更新漏れ(B1・B2=次回の週次が直す差、B3=ハンドル失効と別ハンドルでの再掲載、B4=チャートに無いホップ、B5=公開ページとの一致)。
   更新の判定は週次と同じ`refresh_changes`を呼ぶので食い違わない。修正後の状態では A1/A3/A4/B1/B2/B4 が全て0、B3は廃盤(再掲載の疑い0件)になる
 - **HBC 522 / Alora**: B4で見つかったチャート未収録のホップ。HBC 522は米国植物特許PP29894(Hop Breeding Company、Columbus×986-2、香り「シトラス、フローラル」、α酸9.9〜11.7%)、
@@ -387,6 +388,14 @@ Shopify系(Antenna America / Southbound)は、各サイトが公開しているS
     `hop_text.EN_NEEDS_SUFFIX`(名前の直後に「ホップ」「hop(s)」が付くときだけ採用。「Spring Equinox」「Equinox Brewing」を品種にしない)と`HOP_NAME_FIXES`を足した。
     全1746件の説明文の前後比較で、抽出が変わったのはこの1件だけ。直後の更新が通常の更新点検でホップを埋めた(`refreshed`に`[] → [Ekuanot]`)。この商品は、
     新しい`recent_additions.py`が「旗: NO_HOPS」で見つけた(旗つきの一覧が実際に取りこぼしを拾った最初の例)
+  - **題名の除外語が別の語に当たる穴(2026-12-17、A5新設)**: 京都醸造の`scope.exclude_title_regex`は「セット/パック/コース」を題名に含む商品を単品ビールの対象から外す(福袋・コース=定期便の誤登録を防ぐため)が、
+    「コース」が**「ウェストコースト」の「コース」に当たって**、「西の酉 ウェストコーストダブルIPA編」(2026-12-08公開、350ml缶、在庫あり)が9日間未登録だった。
+    A1(収集対象の未登録)にもA2(除外された在庫あり商品の内訳。理由は`title looks like a set/pack`と出るだけ)にも「誤り」としては出ない種類の取りこぼしで、
+    京都醸造の全カタログをGitHub上で取って突き合わせて見つけた。直し方は、正規表現を`コース(?!ト)`にした(コースター・福は家コースは引き続き除外。回帰テストは`test_kyoto.py`)。
+    **再発の検知がA5**: 型は対象(Beer)でタグ除外にも当たらないのに題名の語だけで外れた商品(在庫あり、または売り切れも集めるソースでは売り切れも)を`attention`に出す。
+    本当にセットなら`coverage_check.REVIEWED_TITLE_EXCLUDED`にhandle(理由つき)を足す(京都醸造の限定ミックス4件=福始セット・壱・弐セット・古今往来セット・夏休みセットは確認済みで入っている)。
+    題名の語が別の語に当たっただけなら`update_sources.json`の正規表現を直す。**新しいブルワリーに`exclude_title_regex`を足すときは、先に生のカタログ全件に当てて、単品ビールが外れないか確かめる**
+    (外れた商品の題名を全部見る。上の手順の下見で取った生データでオフラインにできる)
   - **GitHub Actionsのバージョン**: checkout v4→v7、setup-python v5→v7、upload-artifact v4→v7(Node 24対応。それまではNode 20のアクションがNode 24へ強制実行され、警告が出ていた)。
     新版での手動実行は成功し、警告は消えた
   - **新しいブルワリーを足すとき**: `update_sources.json`に1件足すだけで、更新も総チェック(Shopify系なら`check_shopify`が自動で対応)も対象になる。構造が新しいサイトだけ、

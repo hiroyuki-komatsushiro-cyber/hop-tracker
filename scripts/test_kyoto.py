@@ -35,6 +35,54 @@ for handle, want in (("denko-sekka", True), ("comet-wcipa", True), ("hyotto-four
                      ("kbc-socks", False), ("fukuwauchi-set", False), ("summer-gift-set-2026", False)):
     check(f"scope {handle}", up.shopify_scope(feed[handle], "kyoto")[0], want)
 
+# ---- 題名の除外語(セット/パック/コース)が別の語に当たって単品ビールを外さない ----
+# 2026-12-17: 「ウェストコースト」の「コース」に当たり、「西の酉 ウェストコーストダブルIPA編」が公開(12/8)から未登録だった(実在の商品名)
+def _beer(title, ptype="Beer", tags=()):
+    return {"title": title, "product_type": ptype, "tags": list(tags), "variants": [{"available": True}]}
+
+
+for title, want in (("西の酉 ウェストコーストダブルIPA編 (Nishi no Tori)", True), ("ウエストコーストIPA (West Coast IPA)", True),
+                    ("ノースコーストIPA", True), ("ウェストコースト (West Coast)", True),
+                    ("福始セット", False), ("壱・弐セット (One-Two Set)", False), ("Summer Pack", False), ("ビール飲み比べコース", False),
+                    ("Tasting Course", False), ("ラバーロゴコースター (Rubber Logo Coaster)", False)):  # コースターはコース+ター=除外のまま
+    check(f"title scope {title!r}", up.shopify_scope(_beer(title), "kyoto")[0], want)
+check("title scope: Merch is out by type, whatever the title", up.shopify_scope(_beer("ウェストコースト", "Merch"), "kyoto")[1], "product_type=Merch")
+check("title scope: reason text is the shared constant", up.shopify_scope(_beer("福始セット"), "kyoto")[1], up.TITLE_EXCLUDE_REASON)
+
+# ---- 総チェックのA5: 対象の型なのに題名だけで除外された商品を拾う(売り切れも集めるソースは売り切れも) ----
+import coverage_check as cc  # noqa: E402
+from datetime import date  # noqa: E402
+
+
+def _cat(handle, title, ptype="Beer", tags=(), avail=True):
+    p = {"id": abs(hash(handle)) % 10**9, "handle": handle, "title": title, "product_type": ptype, "tags": list(tags), "vendor": "Kyoto Brewing",
+         "published_at": "2026-12-01T00:00:00+09:00", "body_html": "", "images": [], "variants": [{"available": avail, "price": "700", "title": "Can"}]}
+    return p
+
+
+_catalog = [
+    _cat("a-real-beer", "ウェストコーストIPA"),                              # 対象: 登録候補(A1)であってA5ではない
+    _cat("b-set-in-stock", "秋のセット"),                                  # 題名だけで除外・在庫あり → A5
+    _cat("c-set-sold-out", "春のパック", avail=False),                       # 題名だけで除外・売り切れ(京都醸造は売り切れも集める) → A5
+    _cat("gentei-mix-25-bottle", "福始セット", avail=False),                 # 確認済みの本物のセット → A5に出さない
+    _cat("d-tag-set", "ホリデーセット", tags=("Beer Set",)),                # タグで除外 → 題名の問題ではない → A5ではない
+    _cat("e-merch", "ウェストコースト缶バッジ", ptype="Merch"),               # 型で除外 → A5ではない
+]
+_saved_fetch = up.fetch_catalog
+up.fetch_catalog = lambda base_url, *a, **k: _catalog
+try:
+    _rep = {}
+    cc.check_shopify(src, [], _rep, date(2026, 12, 1), known)
+finally:
+    up.fetch_catalog = _saved_fetch
+_r = _rep["kyoto"]
+check("A5 handles (in stock + sold out, reviewed set and tag/type exclusions left out)", sorted(x["handle"] for x in _r["A5"]), ["b-set-in-stock", "c-set-sold-out"])
+check("A5 records in_stock", {x["handle"]: x["in_stock"] for x in _r["A5"]}, {"b-set-in-stock": True, "c-set-sold-out": False})
+check("the real beer is a registration candidate, not an A5", [x["handle"] for x in _r["A1"]], ["a-real-beer"])
+_attn = cc.attention_items(_rep, date(2026, 12, 1))
+check("A5 makes the strict check ask for a look", any("A5" in line for line in _attn), True)
+check("the reviewed sets are in the reviewed list", {"gentei-mix-25-bottle", "gentei-mix-19-bottle", "gentei-mix-18-bottle", "gentei-mix-15-bottle"} <= cc.REVIEWED_TITLE_EXCLUDED, True)
+
 # ---- feedの解析: 古い商品は本文のスペック(スタイル/ABV)と味わいの特徴、新しい商品は紹介文だけ ----
 old = up.parse_shopify_product(feed["denko-sekka"], src)
 check("old id", old["id"], "kyoto-denko-sekka")

@@ -11,6 +11,10 @@ A. 登録漏れ
   A3 [Shopify] 売り切れだが最近公開された収集対象の商品 → 週次の合間に売り切れた限定品。週次は直近update_products.RECENT_SOLDOUT_DAYS日
      (既定14日)の公開分を売り切れでも登録する。それより古く、一度も登録されなかった分がここに出る
   A4 [公式サイト系] サイトに載っているのに未登録の銘柄(Vertere=全記事、WCB=WP REST APIの全銘柄。2026-11-16に過去分を全件取り込んだので0が正常)
+  A5 [Shopify、scope設定のあるソース=京都醸造] product_typeは対象(Beer)でタグ除外にも当たらないのに、題名の除外語(セット/パック/コース)だけで外れた商品。
+     在庫ありか、売り切れも集めるソースのとき。本当にセットなら REVIEWED_TITLE_EXCLUDED にhandleを足し、題名の語が別の語に当たっただけなら
+     update_sources.jsonの scope.exclude_title_regex を直す。2026-12-17新設: 「ウェストコースト」の「コース」に当たって、京都醸造の
+     「西の酉 ウェストコーストダブルIPA編」が公開(12/8)から9日間、登録されていなかった(A1にもA2にも出ない種類の取りこぼし)
 B. 更新漏れ(判定は週次と同じ update_products.refresh_changes。ここに出る=次回の週次が自動で直す、またはreviewは人の確認が要る)
   B1 [Shopify] 登録済み商品のうち、サイトの現在の記載とスタイル・度数・ホップが食い違うもの(商品名・説明文・画像の差は仕様上更新しない)
   B2 [公式サイト系] 登録後にサイト側で更新された銘柄(Vertere=WP記事のmodifiedから再取得して比較、WCB=先頭72銘柄)
@@ -53,6 +57,15 @@ DETAIL_LIMIT = 12                 # 各項目の詳細表示の上限
 # B3で「別ハンドルで再掲載(二重登録の疑い)」と出たが、目で確かめて別の銘柄だったもの(偽陽性)。毎回の失敗通知を避けるため除外する。
 # Wormtown Be Juicy Hazy IPAは、候補のBe Wild/Be Smoothが別のビール(2026-11-26確認)。確認したら理由つきで足す
 NOT_RELOCATED = {"b131-c12003"}
+# A5で「対象の型なのに題名だけで除外された」と出たが、目で確かめて本当にセット/パックだったもの(商品のhandleで足す。理由をコメントに)。
+# 題名の語が別の語に当たっただけなら、ここでなく update_sources.json の scope.exclude_title_regex を直す
+REVIEWED_TITLE_EXCLUDED = {
+    # 京都醸造の限定ミックス(Bottle 330ml 6 Pack、複数銘柄の詰め合わせ。product_typeはBeerでタグ無し)。商品本文とバリエーションで確認(2026-12-17)
+    "gentei-mix-25-bottle",  # 福始セット(クラフトビールオンラインフェス限定)
+    "gentei-mix-19-bottle",  # 壱・弐セット(同じビールのドライホップ量違い2種x3本)
+    "gentei-mix-18-bottle",  # 古今往来セット(ドイツスタイル2種x3本)
+    "gentei-mix-15-bottle",  # 夏休みセット(3種の詰め合わせ)
+}
 # B6で「ビール以外の飲料に見える」と出たが、目で確かめてビール(またはサイダー/ミード)だったもの(偽陽性)。確認したら理由つきで足す
 REVIEWED_NOT_NONBEER = set()
 # B7(参考表示)に出たが、目で見て「その他のビール」のままにすると決めたもの。毎日の確認で同じ商品を何度も判断し直さないための印
@@ -98,7 +111,7 @@ def check_shopify(source: dict, products: list, report: dict, last_updated: date
     live_handles = {p["handle"] for p in catalog}
 
     r = {"live_total": len(catalog), "registered": len(stored), "A1": [], "A2": Counter(), "A2_titles": {}, "A3": [],
-         "B1": [], "B3": [], "parse_errors": []}
+         "A5": [], "B1": [], "B3": [], "parse_errors": []}
     # フィードの中身(登録対象かを問わない全体): 売り切れ商品がどれだけ長くフィードに残っているか。
     # 「在庫が無くなるとWEB表示が消える」商品でも、フィード(裏)には残っているかの確認用(2026-11-26、ユーザーの指摘)
     today = date.today()
@@ -118,6 +131,12 @@ def check_shopify(source: dict, products: list, report: dict, last_updated: date
             if instock:
                 r["A2"][reason] += 1
                 r["A2_titles"].setdefault(reason, []).append(p["title"][:60])
+            if reason == up.TITLE_EXCLUDE_REASON and (instock or up.include_sold_out(key)) and handle not in REVIEWED_TITLE_EXCLUDED:
+                # 対象の型(Beer等)で、除外タグも無いのに、題名の除外語だけで外れた商品(在庫あり、または売り切れも集めるソース)。
+                # 本当にセットか、題名の語が別の語に当たっただけ(例: 「ウェストコースト」の「コース」。2026-12-17、京都醸造の
+                # 西の酉が12/8から未登録だった)かを見る
+                r["A5"].append({"handle": handle, "title": p["title"][:70], "type": p.get("product_type"),
+                                "published": (p.get("published_at") or "")[:10], "in_stock": instock})
             continue
         try:
             rec = up.parse_shopify_product(p, source)
@@ -331,6 +350,8 @@ def attention_items(report: dict, last_updated: date) -> list[str]:
                 out.append(f"{key}: A1 登録漏れ(公開が前回更新より前) {len(real)}件 例: {real[0]['title'][:40]}")
             if r["A3"]:
                 out.append(f"{key}: A3 売り切れで最近公開された未登録 {len(r['A3'])}件")
+            if r.get("A5"):
+                out.append(f"{key}: A5 対象の型で在庫ありなのに題名の除外語だけで外れた商品(セットでなければ誤除外) {len(r['A5'])}件 例: {r['A5'][0]['title'][:40]}")
             if r["B1"]:
                 out.append(f"{key}: B1 サイトの記載と食い違う登録済み {len(r['B1'])}件 例: {r['B1'][0]['id']}")
             moved = [x for x in r["B3"] if x["relocated_to"]]
@@ -411,6 +432,8 @@ def main():
                 print(f"   [{reason}] " + " / ".join(titles[:4]) + (" ..." if len(titles) > 4 else ""))
             show(f"A3 売り切れだが最近{RECENT_DAYS}日に公開された未登録商品", r["A3"],
                  lambda x: f"{x['published']} {x['title']} ({x['vendor']})")
+            show("A5 対象の型で在庫ありなのに題名の除外語だけで外れた商品(本当にセットなら REVIEWED_TITLE_EXCLUDED に足す。題名の語の誤反応なら scope.exclude_title_regex を直す)",
+                 r["A5"], lambda x: f"{x['published']} {x['title']} (type={x['type']}, handle={x['handle']})")
             show("B1 サイトの現在の記載と食い違う登録済み商品(次回の週次が直す/要確認)", r["B1"], fmt_pending)
             moved = [x for x in r["B3"] if x["relocated_to"]]
             show("B3 現在のサイトに見つからない登録済み商品(ハンドル失効=廃盤または移転)", r["B3"],

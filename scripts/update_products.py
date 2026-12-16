@@ -441,6 +441,10 @@ def in_stock(p: dict) -> bool:
     return any(v.get("available") for v in p.get("variants", []))
 
 
+# shopify_scopeが「題名がセット/パックに見える」ことを理由に除外したときの理由の文言。coverage_checkのA5(対象の型なのに題名だけで除外された
+# 商品=誤除外の疑い)がこの文言で拾うので、2か所に同じ文字列を書き写さずここを共有する
+TITLE_EXCLUDE_REASON = "title looks like a set/pack"
+
 _SOURCE_CFG: dict = {}
 
 
@@ -470,7 +474,7 @@ def shopify_scope(p: dict, source_key: str) -> tuple[bool, str]:
             return False, f"tag={sorted(excluded)[0]}"
         rx = cfg.get("exclude_title_regex")
         if rx and re.search(rx, p.get("title", ""), re.I):
-            return False, "title looks like a set/pack"
+            return False, TITLE_EXCLUDE_REASON
         return True, ""
     if source_key == "antenna":
         if p.get("vendor") in ANTENNA_EXCLUDE_VENDORS:
