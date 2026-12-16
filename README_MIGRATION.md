@@ -5,26 +5,28 @@
 ```
 hop-automation/
 ├── data/
-│   └── products.json          # 全商品データ（1661件、2026-11-26時点。画像・説明文・ホップ・ABV）
+│   └── products.json          # 全商品データ（1746件、2026-12-17時点。画像・説明文・ホップ・ABV）
 ├── docs/
 │   └── index.html             # 公開用Webページ（GitHub Pages用）
 ├── scripts/
 │   ├── build_html.py          # products.json → index.html を生成するビルドスクリプト（収集元の表示はupdate_sources.jsonから生成）
-│   ├── hops_tab.js            # ホップアロマチャート（240品種・説明文付き）
+│   ├── hops_tab.js            # ホップアロマチャート（245品種・説明文付き）
 │   ├── products_tab.js        # 製品成分表タブ（スタイル/度数/並び順の絞り込み・モーダル・戻る機能）
 │   ├── style_class.py         # スタイルの細分類(36種)と度数帯。画面の絞り込み用（test_style_class.pyでテスト）
 │   ├── hop_text.py            # 説明文からのホップ抽出（test_hop_text.pyでテスト）
 │   ├── update_products.py     # 全収集元の自動巡回スクリプト（新商品の追加+登録済み商品の更新。収集先ごとの収集関数はCOLLECTORS/REFRESHERS。test_refresh.pyでテスト）
-│   ├── coverage_check.py      # 登録漏れ・更新漏れの総チェック（読み取り専用。GitHub上のcoverage-check.ymlで実行する）
+│   ├── coverage_check.py      # 登録漏れ・更新漏れの総チェック（読み取り専用。GitHub上のcoverage-check.ymlで実行する。--lightは収集元のサイトに触れない軽い点検）
+│   ├── recent_additions.py    # 直近N日に登録された商品を、gitの履歴から旗つきで一覧する（読み取り専用。手元の確認タスク用。test_recent_additions.pyでテスト）
+│   ├── test_coverage_light.py # 軽い点検のテスト（収集元を取りに行く関数が呼ばれたら失敗にする。ネットワークに出ない）
 │   ├── probe_shopify.py       # 新しいShopify系の収集先の下見（GitHub上のprobe-shopify.ymlで実行。products.jsonを1回だけ取って構造を要約）
 │   ├── test_wcb.py            # West Coast Brewingの「w/」行(ホップ欄)の解析のテスト（wcb_hops）
 │   ├── test_kyoto.py          # 京都醸造の解析のテスト（scripts/fixtures/の実物の抜粋を使う）
-│   ├── update_sources.json    # 巡回対象サイトの一覧（ここに1件足すと週次で自動巡回される）
+│   ├── update_sources.json    # 巡回対象サイトの一覧（ここに1件足すと毎日自動巡回される）
 │   └── hops_aroma_data.js     # ホップアロマデータ（旧バージョン・参考用）
 ├── .github/workflows/
-│   ├── weekly-update.yml      # 毎週火曜9時(JST)自動実行ワークフロー
+│   ├── weekly-update.yml      # 毎日12:43(JST)自動実行ワークフロー+直後の総チェック(2026-12-17から毎日。ファイル名は参照が多いのでweeklyのまま)
 │   ├── monthly-audit.yml      # 毎月1日の監査
-│   ├── coverage-check.yml     # 総チェック(2週間に1回の定期実行+手動。人が見るべきものがあると失敗=通知メール)
+│   ├── coverage-check.yml     # 総チェック(更新の直後に呼ばれる: 火曜=full、他の日=light。手動も可。人が見るべきものがあると失敗=通知メール)
 │   └── probe-shopify.yml      # 新しいShopify系の収集先の下見(手動)
 ├── requirements.txt           # Python依存パッケージ
 └── README.md                  # 元のセットアップガイド
@@ -41,7 +43,7 @@ hop-automation/
 ## 自動更新のセットアップ
 
 1. （任意）https://console.anthropic.com でAPIキーを発行し、GitHubリポジトリの Settings → Secrets → Actions に `ANTHROPIC_API_KEY` を登録。未設定でも収集本体は問題なく動作する(説明文からの追加ホップ抽出機能のみ使われない)
-2. Actions タブ → `Weekly Hop Product Update (all sources)`（毎週火曜9:00 JST。実際の開始はGitHub混雑で2〜4時間遅れることがある）/ `Monthly Full Catalog Audit`（毎月1日9:00 JST）→ Run workflow で動作確認
+2. Actions タブ → `Hop Product Update (daily, all sources)`（毎日12:43 JST。実際の開始はGitHub混雑で数時間遅れることがある）/ `Monthly Full Catalog Audit`（毎月1日12:23 JST）→ Run workflow で動作確認
 
 ## 手動でHTMLを再ビルドする方法
 
@@ -54,8 +56,8 @@ python3 scripts/build_html.py
 
 ## 巡回対象サイト
 
-**巡回対象は `scripts/update_sources.json` の `sources` に載っている全サイト**で、週次ワークフロー(`weekly-update.yml`)が
-全てを順に巡回する。収集先を足すときはこのファイルに1件足すだけで、週次の定期巡回・月次監査・画面の絞り込み/バッジ/注記に
+**巡回対象は `scripts/update_sources.json` の `sources` に載っている全サイト**で、更新ワークフロー(`weekly-update.yml`。毎日)が
+全てを順に巡回する。収集先を足すときはこのファイルに1件足すだけで、毎日の定期巡回・月次監査・画面の絞り込み/バッジ/注記に
 自動で反映される(手順は下の「新しい収集先の追加チェックリスト」)。1つの収集先が失敗しても他の収集先の更新は止まらず、
 失敗は `data/last_run_summary.json` の `source_errors` に記録され、ワークフローは最後に失敗扱いになる(GitHubの通知メールで気づける)。
 `last_run_summary.json` の `sources` に、収集元ごとの結果(ok/error・追加件数)が毎回残る。
@@ -119,7 +121,9 @@ Shopify系(Antenna America / Southbound)は、各サイトが公開しているS
 
 ## 新しい収集先の追加チェックリスト
 
-「今後追加する収集先も同様に定期巡回する」ための手順。**登録した時点で週次の自動巡回の対象になる**(別途ワークフローを足す必要は無い)。
+「今後追加する収集先も同様に定期巡回する」ための手順。**登録した時点で毎日の自動巡回の対象になる**(別途ワークフローを足す必要は無い。
+総チェックも、Shopify系なら`coverage_check.check_shopify`が自動で対象にする。公式サイト系は`check_xxx`が要る)。
+ユーザーが追加するブルワリーは今後も増える見込み(2026-12-17)。名前とURLを聞いたら、まず`gh workflow run probe-shopify.yml -f base_url=...`で構造を下見する
 
 1. **利用可否の確認**: `robots.txt`と利用規約を読み、巡回が禁止されていないことを確認する(WAFの429等を回避するなりすましはしない)。
    小規模サイトは1ページ/1.2秒以上の間隔(`REQUEST_DELAY`)を守り、一覧+新規の個別ページだけに絞る
@@ -147,7 +151,8 @@ Shopify系(Antenna America / Southbound)は、各サイトが公開しているS
 7. **初回取り込み**: 通常実行は「一覧に載っている最新分」だけ。過去分を入れるかはユーザーに確認し、入れるなら `BACKFILL_SOURCES=<source_key>`
    (公式サイトの全件取り込み時は`added`を公開日にしてNEWバッジの洪水を避ける)
 8. **画面と本番の確認**: `python scripts/build_html.py` → 絞り込み・バッジ・リンク・見出し/注記・モーダルをブラウザで確認 → コミット/push →
-   Actionsの`Weekly Hop Product Update (all sources)`を手動実行し、`data/last_run_summary.json`の`sources`に新しい収集先が`ok`で載ることを確認
+   Actionsの`Hop Product Update (daily, all sources)`を手動実行(`gh workflow run weekly-update.yml`)し、`data/last_run_summary.json`の`sources`に新しい収集先が`ok`で載ることを確認。
+   続けて総チェックのfullの結果(成果物`coverage-report`の`attention`)も読み、`python scripts/recent_additions.py --days 3`で取り込まれた商品の旗(ホップ空・チャートに無いホップ・非ビール等)を見る
 9. **記録**: このREADMEの「巡回対象サイト」に1項目足し、運用メモリ/月次タスクの説明にも追記する
 
 ## データの仕様（products.json）
@@ -302,7 +307,8 @@ Shopify系(Antenna America / Southbound)は、各サイトが公開しているS
   `hop_text.py`の`EN_COMMON`にAnchovyを追加(食べ物のアンチョビと同形のため、説明文からは「hop」が近くにあるときだけ採用)。
   スタイル分類にGrodziskie(ポーランドの燻製小麦ビール)を追加。残る「その他のビール」7件はFruited Ale/Fruit/Blueberry Ale/Milkshake/Winter Ale/Low ABV Brews(0.5%)
 - **画面の確認(1486件)**: 検索の再描画は約20〜40ミリ秒、DOMは約1.9万ノード、ページは1.9MB。ブラウザのコンソールエラーなし
-- **総チェックは毎週、週次更新の直後にGitHub上で自動実行する**(2026-12-15、ユーザー提案「取りこぼしがあるなら週1回」。それまでは2026-11-26の
+- **総チェックは毎週、週次更新の直後にGitHub上で自動実行する**(2026-12-15、ユーザー提案「取りこぼしがあるなら週1回」。**2026-12-17に更新が毎日になり、
+  総チェックも毎日(火曜=full、他=light)へ発展した。下の「更新を毎日にした」を参照。以下はその導入時点の記録**。それまでは2026-11-26の
   ユーザー提案「月次だと、在庫が無くなるとWEB表示が消える。2週間に1回はどうか」で、偶数週の水曜に単独で起動していた):
   `coverage-check.yml`は`workflow_call`+手動実行になり、`weekly-update.yml`の最後のジョブ`coverage-check`として呼ばれる(`needs: update-products`、
   更新が一部失敗しても`!cancelled()`で走る)。最新のmain(週次のボットのコミットを含む)を点検するので、「更新の後に公開された遅れ分」は出ない。
@@ -320,7 +326,7 @@ Shopify系(Antenna America / Southbound)は、各サイトが公開しているS
   売り切れ2,693件がフィードに残り、うち1年超が2,105件。京都醸造は売り切れ103件)。表示から消えるのは店頭の一覧だけで、フィードからは消えない。
   フィードから消えるのは廃盤(Antenna42件・Southbound62件)だけで、これらは削除せず残す。取りこぼすのは「公開されて週次の前に完全に消えた商品」だけなので、
   確認の頻度を上げるより、週次の巡回(売り切れでも公開14日以内なら登録)で足りている。月次の監査(`audit_catalog.py`)は従来どおり月1回
-- **週次の修正タスク(2026-12-15新設、このPCのClaude Code scheduled task `hop-tracker-weekly-fix`、毎週水曜10:20 JST、アプリ起動中のみ)**:
+- **週次の修正タスク(2026-12-15新設、このPCのClaude Code scheduled task `hop-tracker-weekly-fix`、毎週水曜10:20 JST、アプリ起動中のみ。2026-12-17に毎日へ変更、下の「更新を毎日にした」を参照)**:
   総チェックが挙げた`attention`を、翌日に実在確認して直す役割(月次タスク`hop-tracker-monthly-audit`と同じ判断基準。月次は重複統合・説明文からのホップ抽出の確認・WCBの取りこぼし等、総チェックに無い項目を毎月2日に担当)。
   指示書の正は`~/.claude/scheduled-tasks/hop-tracker-weekly-fix/SKILL.md`。手順は「最新の総チェックの成果物`coverage-report`を`gh run download`で取る→`attention`を項目ごとに解決→**1項目ごとに検証・コミット・push**」。
   **各項目は、直す前に現在のコードでまだ当てはまるか確認する**(同日にユーザー承認で追記)。成果物はその週の火曜時点のスナップショットなので、手動で直したあと・前回の実行で直したあとも古い報告が残る
@@ -345,6 +351,47 @@ Shopify系(Antenna America / Southbound)は、各サイトが公開しているS
   代わりにCIの結果(`gh run list`・`data/last_run_summary.json`・`gh workflow run weekly-update.yml`)で見る。
   見立て: 11/16に全カタログ(各約12リクエスト)を手元から何度も取った(総チェック3回・調査・試走)ことが引き金の可能性が高い。
   **全カタログを手元から短時間に繰り返し取らない**(調べ物は一度取ってキャッシュして使う)
+- **更新を毎日にした(2026-12-17、ユーザー「更新漏れがなくなるのであればどんどん改善して。その他のブルワリーも追加予定なので宜しく！」)**:
+  - **なぜ**: 週1回(火曜)では、更新の直後に公開された商品が次の週まで入らず、公開後すぐ売り切れて消える限定品も取りこぼしやすい。さらにGitHubの定期実行の
+    開始遅れが年々伸びていた(火曜00:00 UTCの名目時刻からの遅れ: 8月0.4時間、9月1.5〜2.1時間、10月2〜4時間、11月4〜7時間、12/1は12.4時間、12/8は8.7時間、12/15は19.2時間。
+    分を17にずらしても効かなかった)。翌日(水曜10:20 JST)の修正タスクの余裕は約6時間まで縮んでいた。毎日なら遅れが最大1日で済み、1回落ちても翌日に入る
+  - **ワークフロー**(`weekly-update.yml`。ファイル名は参照が多いので変えない。表示名は"Hop Product Update (daily, all sources)"、ボットのコミットは"Daily update: 日付"):
+    cronは`43 3 * * 2`(火曜)と`43 3 * * 0,1,3,4,5,6`(それ以外)の2本。03:43 UTC(12:43 JST)は、世界中のcronが集中する毎時0分と00:00 UTCを避けた時刻。
+    **開始の実測(`gh run list`)を見て、遅れが残るなら時刻を動かす**(2026-12-17時点で、新しい時刻での実測はまだ無い)。
+    2本に分けたのは、火曜の実行だけを`github.event.schedule`(cron式の文字列そのもの)で見分けて総チェックをfullにするため(日付や時刻で判定すると、開始が日をまたいで遅れた週にfullが飛ぶ)。
+    **cron式を変えるときは、`run-name:`と`coverage-check`ジョブの`mode:`の中の`'43 3 * * 2'`も同じ文字列に直す**(書き写しなので、`mode`が常にlightになる事故を防ぐ印としてコメントを付けてある)。
+    実行の題名(`run-name`)は`scheduled (full check)`/`scheduled (light check)`/`manual (full check)`/`manual (light check)`。手元の確認タスクが「直近8日にfullが走ったか」を、成果物を開かずに判断できる。
+    手動実行は`gh workflow run weekly-update.yml [-f check_mode=light]`(既定はfull)。2026-12-17に手動で、full・light・(アクションを新版にしたあとの)fullの3回を実行して確認済み
+  - **総チェックは2種類**(`coverage_check.py --light`、`coverage-check.yml`の`mode`入力): **full**=従来どおり全項目(収集元のサイトを全件取って突き合わせる。約3分。火曜と手動の既定)、
+    **light**=登録済みのデータと公開ページだけ(B4・B5・B6・B7。収集元のサイトには1回もアクセスしない。約15秒)。毎日fullにしないのは、収集元のサイトへのアクセスを増やさないため
+    (特にWCBは全アーカイブ約45ページ、Antenna/Southboundは各カタログ約12ページ)。**lightの報告にA*・B1〜B3が無いのは「点検していない」の意味で、0件ではない**。報告JSONの`mode`で区別する。
+    テストは`test_coverage_light.py`(収集元を取りに行く関数が呼ばれたら失敗にする。混入・未知ホップを入れた偽データで`--strict`が終了コード1になることも見る)
+  - **直列化**: `concurrency: hop-data-writes`(`cancel-in-progress: false`)を更新と月次監査の両方に付けた。どちらも`data/`と`docs/`を書き換えてコミットするので、同時には走らせない
+    (待機は1件まで。古い待ちは取り消されるが、更新は冪等なので翌日に入る)。月次監査のcronも`23 3 1 * *`(00:00 UTCは12/1に15時間遅れた)にし、pushの前に
+    `git pull --rebase --autostash origin main`を足した(毎日のボットのコミットと重なりやすくなったため)
+  - **収集元への負荷**: 1日あたりのアクセスは、Shopify系のカタログ全ページ(Antennaは約12、他は1〜数ページ)+Vertere・WCBの一覧+新規・更新された個別ページだけ。
+    京都醸造の「空の項目を埋める再読込」(`PAGE_REFRESH_MAX`=40)は、2026-12-17時点の対象が7件
+  - **修正タスクも毎日**(`hop-tracker-weekly-fix`。IDは歴史的経緯でweeklyのまま、表示名は「【毎日】ホップトラッカー 更新・点検の要確認を解決」、毎日10:20 JST頃。
+    指示書は2026-12-17にユーザー承認(「どんどん改善して」)で直接書き換えた):
+    ①**`attention`が空でも、直近に登録された商品を必ず読む**(前は空だと即終了して、機械の点検が拾えない誤り=ホップの誤抽出や新しい種類の非ビールを見る機会が無かった)。
+    読むのは`python scripts/recent_additions.py --days 3`(gitの履歴から「N日前のproducts.jsonに無かったid」を取り出し、ホップ空・チャートに無いホップ・非ビール・その他のビール・ホップ8品種以上の旗を付ける。
+    `last_run_summary.json`は最後の1回分しか残らず、タスクが数日止まったあとの回で途中の日の新商品が見えなくなるため。`added`の日付は京都醸造のように公開日で登録する収集元ではずれるので使わない)。
+    ②**心拍**: 最新の完了した実行が3日より古い(定期実行が止まった)ときは`gh workflow run weekly-update.yml`で手動起動する。
+    ③**fullの鮮度**: 直近8日の完了した実行に題名`full`が1つも無い(火曜の実行が落ちた)ときも手動起動する。
+    ④pushの前に`git pull --rebase --autostash origin main`(ボットが毎日コミットするので、手元が古いとpushが拒否される)。
+    **この毎日のタスクは、PCのClaudeアプリが起動していて眠っていないときだけ動く**(止まっていた分は次の起動時に1回だけ実行される)。止まっても更新・総チェック(GitHub上)は動き続け、
+    失敗すれば通知メールが届く。タスクが止まって困るのは「修正が溜まる」ことだけで、データが古くなることではない
+  - **B7の既読印**: `coverage_check.REVIEWED_OTHER_BEER`(id→理由)。「その他のビール」が妥当と判断した商品(Smog City Winter Ale。季節の限定ビールは強さも作りも幅広く合う細分類が無い)を、
+    毎日判断し直さないための印。`style_class.py`にはウィートワイン・グロジスキー(京都醸造の日本語表記)を足した
+  - **説明文からのホップ抽出の取りこぼし**: Revision What Whatの説明文「Equinoxホップも加え」を拾えていなかった(Equinox=Ekuanotの旧称。2016年に改称)。
+    `hop_text.EN_NEEDS_SUFFIX`(名前の直後に「ホップ」「hop(s)」が付くときだけ採用。「Spring Equinox」「Equinox Brewing」を品種にしない)と`HOP_NAME_FIXES`を足した。
+    全1746件の説明文の前後比較で、抽出が変わったのはこの1件だけ。直後の更新が通常の更新点検でホップを埋めた(`refreshed`に`[] → [Ekuanot]`)。この商品は、
+    新しい`recent_additions.py`が「旗: NO_HOPS」で見つけた(旗つきの一覧が実際に取りこぼしを拾った最初の例)
+  - **GitHub Actionsのバージョン**: checkout v4→v7、setup-python v5→v7、upload-artifact v4→v7(Node 24対応。それまではNode 20のアクションがNode 24へ強制実行され、警告が出ていた)。
+    新版での手動実行は成功し、警告は消えた
+  - **新しいブルワリーを足すとき**: `update_sources.json`に1件足すだけで、更新も総チェック(Shopify系なら`check_shopify`が自動で対応)も対象になる。構造が新しいサイトだけ、
+    収集関数と`coverage_check`の点検関数が要る(「新しい収集先の追加チェックリスト」)。下見は`gh workflow run probe-shopify.yml -f base_url=...`(手元からカタログを取らない)。
+    初回の取り込みは`BACKFILL_SOURCES=<source_key>`。取り込み直後は`recent_additions.py --days 3`で、一括で入った商品の旗(ホップ空・未知ホップ・非ビール)を見る
 
 ## 月次監査（scripts/audit_catalog.py）
 

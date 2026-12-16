@@ -1,8 +1,9 @@
 # Antenna America ホップ製品 自動更新システム
 
-毎週火曜日に Antenna America の在庫ありページを確認し、新商品が追加されていれば
-Claude API でホップ・スタイル・ABV を自動抽出して `data/products.json` に追記、
-`docs/index.html`（ホップアロマ比較 + 製品成分表の2タブページ）を再生成します。
+毎日(2026-12-17から。それまでは毎週火曜日)、`scripts/update_sources.json` に載っている全収集元
+(Antenna America ほか)を確認し、新商品が追加されていればホップ・スタイル・ABV を自動抽出して
+`data/products.json` に追記、`docs/index.html`（ホップアロマ比較 + 製品成分表の2タブページ）を再生成します。
+**このファイルは最初のセットアップ手順の記録で、現在の運用・仕様の正は `README_MIGRATION.md`** です。
 
 既存の商品データは削除されず、常に追記のみ行われます。
 
@@ -18,8 +19,9 @@ Claude API でホップ・スタイル・ABV を自動抽出して `data/product
 - 許可されていない場合: このスクリプトをそのまま使うことはできません。
   Antenna America に問い合わせて公式フィード（RSS/API等）の提供がないか確認するか、
   許可された範囲内に対象を絞ってください。
-- 許可されている場合: 念のためアクセス頻度を週1回に抑え、サーバー負荷をかけない
-  よう本スクリプトの `time.sleep(1)` 等のマナー設定を変更しないでください。
+- 許可されている場合: サーバー負荷をかけないよう、本スクリプトの `REQUEST_DELAY`(リクエスト間隔)等の
+  マナー設定を変更しないでください(毎日の実行でも、1日のアクセスはカタログの全ページ+新規の個別ページだけです。
+  収集元のサイトを全件取り直す総チェックは週1回だけ)。
 
 ---
 
@@ -58,12 +60,12 @@ Claude API でホップ・スタイル・ABV を自動抽出して `data/product
 ### 4. 動作確認（手動実行）
 
 1. リポジトリの `Actions` タブを開く
-2. 左メニューの `Weekly Hop Product Update (all sources)` を選択（`scripts/update_sources.json` に載っている全収集元を巡回します）
-3. 右側の `Run workflow` ボタンを押して手動実行
+2. 左メニューの `Hop Product Update (daily, all sources)` を選択（`scripts/update_sources.json` に載っている全収集元を巡回します）
+3. 右側の `Run workflow` ボタンを押して手動実行（`check_mode` は、更新の直後に走る総チェックの種類。既定の full が全項目、light は登録済みのデータと公開ページだけ）
 4. 数分後、緑のチェックマークが出れば成功
 5. `data/products.json` に新商品が追記されているか確認
 
-これ以降は、設定済みの cron（毎週火曜 9:00 JST）に従って自動実行されます。
+これ以降は、設定済みの cron（毎日 12:43 JST = 03:43 UTC。GitHubの混雑で開始が遅れることがある）に従って自動実行されます。
 
 ---
 
@@ -89,7 +91,9 @@ hop-automation/
 ## カスタマイズ
 
 - **実行曜日・時刻を変える**: `.github/workflows/weekly-update.yml` の
-  `cron: '0 0 * * 2'` を編集（UTC基準。現在は火曜9:00 JST = 火曜0:00 UTC）
+  `cron:` を編集（UTC基準。現在は毎日 03:43 UTC = 12:43 JST の2本: 火曜 `43 3 * * 2` と、それ以外の曜日 `43 3 * * 0,1,3,4,5,6`。
+  火曜の実行だけ総チェックが全項目(full)になる。**cron式を変えるときは、同じファイルの `run-name:` と
+  `coverage-check` ジョブの `mode:` の中の `'43 3 * * 2'` も同じ文字列に直すこと**。詳細は `README_MIGRATION.md`）
 - **通知を追加したい**: ワークフローの最後に Slack Webhook や
   メール送信ステップを追加できます（`data/last_run_summary.json` の内容を使用）
 - **HTML自動再生成を組み込みたい**: `weekly-update.yml` の
