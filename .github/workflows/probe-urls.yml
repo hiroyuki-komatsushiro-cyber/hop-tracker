@@ -1,0 +1,41 @@
+name: Probe URLs of a new brewery site (manual, read-only)
+
+# Shopify以外の新しいブルワリー(WordPress等)の収集先の下見。指定したURLを1.5秒間隔で取得し、状態をログに出し、本文をartifactに保存する。
+# 何も登録しない・コミットしない。GitHubのIPから取れるか(WAFに403/429で止められないか)も、ここで分かる(scripts/probe_urls.py参照)。
+# 実行: gh workflow run probe-urls.yml -f urls="https://example.com/beers/ https://example.com/wp-json/wp/v2/types"
+on:
+  workflow_dispatch:
+    inputs:
+      urls:
+        description: 'https URLs to fetch (space / newline / comma separated, max 400, 1.5 s apart)'
+        required: true
+        default: ''
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.11'
+
+      - name: Fetch the URLs
+        env:
+          PYTHONUTF8: '1'
+          URLS: ${{ inputs.urls }}
+        run: python scripts/probe_urls.py
+
+      - name: Upload the bodies
+        uses: actions/upload-artifact@v7
+        with:
+          name: probe-urls
+          path: probe_out
+          retention-days: 7
