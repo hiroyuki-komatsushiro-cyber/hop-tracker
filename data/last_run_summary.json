@@ -1,13 +1,41 @@
 {
-  "date": "2026-12-19",
-  "new_products": [],
+  "date": "2026-12-20",
+  "new_products": [
+    {
+      "id": "kyoto-light-and-dark",
+      "name": "白黒つけがたい (Darkness in the light)",
+      "brewery": "Kyoto Brewing",
+      "style": "コーヒーへレス",
+      "abv": "5%",
+      "hops": [
+        "Saphir",
+        "Hallertauer Mittelfruher"
+      ],
+      "url": "https://kyotobrewing.com/products/light-and-dark",
+      "image": "https://cdn.shopify.com/s/files/1/0259/1080/4560/files/1400_1700_d4d1dfa9-cd21-422b-a011-7833886092a3.png?width=400",
+      "description": "一見淡い色合いのラガーでありながら、しっかりと焙煎されたコーヒーの香ばしさが感じられるへレス。シンプルさに磨きのかかったラガーに低温でコーヒー豆を漬け込むことで、ラガーらしいクリーンな味わいに、豊かなコーヒーの風味、香りを乗せることができました。",
+      "source": "kyoto",
+      "added": "2026-12-20"
+    }
+  ],
   "recycled_handles": [],
-  "hops_needing_aroma_review": [],
+  "hops_needing_aroma_review": [
+    "El Dorado # El Dorado CGX"
+  ],
   "hops_from_description": [],
   "new_products_without_hops": [],
   "new_products_sold_out": [],
   "refreshed": [],
-  "refresh_review": [],
+  "refresh_review": [
+    {
+      "id": "westcoast-slow-motion",
+      "name": "Slow Motion",
+      "source": "westcoast",
+      "reasons": [
+        "サイトの記載に未知の名前 ['El Dorado # El Dorado CGX'](保存=['El Dorado', 'Idaho 7 CGX', 'Idaho 7']、サイト=['Idaho 7', 'El Dorado # El Dorado CGX'])"
+      ]
+    }
+  ],
   "refresh_errors": {},
   "parse_errors": [],
   "page_fetch_failed": [],
@@ -23,23 +51,20 @@
       "refreshed": 0
     },
     "vertere": {
-      "status": "error",
+      "status": "ok",
       "added": 0,
       "refreshed": 0
     },
     "westcoast": {
-      "status": "error",
+      "status": "ok",
       "added": 0,
       "refreshed": 0
     },
     "kyoto": {
       "status": "ok",
-      "added": 0,
+      "added": 1,
       "refreshed": 0
     }
   },
-  "source_errors": {
-    "vertere": "RuntimeError: REST list returned no posts (https://verterebrew.com); site down or API changed",
-    "westcoast": "RuntimeError: no beers found on https://www.westcoastbrewing.jp/ourbeers/; site down or page layout changed"
-  }
+  "source_errors": {}
 }
