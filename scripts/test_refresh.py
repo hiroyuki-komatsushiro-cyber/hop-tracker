@@ -172,6 +172,8 @@ check("normalize Nectaron2026 (harvest year glued on)", up.split_hops("Citra, Ne
 # 2026-12-15: 総チェックで出た未知名の解決(実データの例)
 check("Samba is the old name of Zamba", up.split_hops("Samba"), ["Zamba"])
 check("Wet Centennial is Centennial", up.split_hops("Wet Centennial"), ["Centennial"])
+# 2026-12-21 Antenna Pizza Port Mountain Guide IPA: "Simcoe Hyperboost" = YCH HyperBoost extract of Simcoe (chart spelling HyperBoost)
+check("Simcoe Hyperboost takes the chart spelling", up.split_hops("Simcoe, Simcoe Hyperboost"), ["Simcoe", "Simcoe HyperBoost"])
 check("bare LUPOMAX fills the Citra slot (WCB Starwatcher Xmas)", up.split_hops("LUPOMAX, Mosaic, Simcoe"), ["Citra Lupomax", "Mosaic", "Simcoe"])
 check("pumpkin is an adjunct, not a hop (WCB Spiced Solstice)", up.split_hops("Pumpkin"), [])
 check("Riwaka Amplifire Fresh Hop Oil", up.split_hops("Citra, Riwaka Amplifire Fresh Hop Oil"), ["Citra", "Riwaka Amplifire"])
