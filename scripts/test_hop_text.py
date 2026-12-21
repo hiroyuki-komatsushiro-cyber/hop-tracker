@@ -60,6 +60,8 @@ POSITIVE = [
     ("テトナングホップのスパイシーな香りと、スタイリアンゴールディングホップ由来の穏やかな苦味", ["Tettnanger", "Savinjski Golding"]),
     ("エクイノックスホップを使用したIPA", ["Ekuanot"]),
     ("ペッコ、アデーナ、マニリタホップを使用", ["Pekko", "Adeena", "Manilita"]),
+    # 2026-12-21 Antenna Green Cheek Member Manalita West Coast IPA(「マニリータ」の長音つき表記)
+    ("Coleman Ag社の厳選されたモザイクホップと、Freestyle Hops社のマニリータホップを使用しています。", ["Mosaic", "Manilita"]),
     ("リバティホップとオパールホップを使用", ["Liberty", "Opal"]),  # 日常語と同形の名前は「…ホップ」と続くときだけ
     ("Dry Hopped with Anchovy hops and Strata", ["Anchovy", "Strata"]),  # 実在のホップ(Segal Ranchの実験品種)
     # --- 旧称のEquinox(=Ekuanot)。名前の直後に「ホップ」「hops」が付くときだけ拾う(2026-12-17) ---

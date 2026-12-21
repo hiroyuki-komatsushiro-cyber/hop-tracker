@@ -46,7 +46,7 @@ JP_DISTINCT = {
     "ワカトゥ": "Wakatu", "エクアノット": "Ekuanot", "マンダリーナバヴァリア": "Mandarina Bavaria",
     "マンダリーナ・バヴァリア": "Mandarina Bavaria", "ヒュルメロン": "Huell Melon", "レモンドロップ": "Lemondrop",
     "ルミノーサ": "Luminosa", "ドルシータ": "Dolcita", "ドルチータ": "Dolcita", "ドルチタ": "Dolcita",
-    "モウテレ": "Moutere", "ムーテレ": "Moutere", "マニリタ": "Manilita", "ピーチャリン": "Peacharine",
+    "モウテレ": "Moutere", "ムーテレ": "Moutere", "マニリタ": "Manilita", "マニリータ": "Manilita", "ピーチャリン": "Peacharine",
     "ストリッセルシュパルト": "Strisselspalt", "パシフィカ": "Pacifica", "ワイイティ": "Wai Iti",
     "ファルコナーズフライト": "Falconer's Flight",
     # --- 2026-10-28 追加: チャートにあるが日本語表記が未登録だった品種(欧州ノーブル系・英国系・NZ/豪の新品種等)---
