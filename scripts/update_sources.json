@@ -84,6 +84,45 @@
         "link": "🍺 京都醸造の商品ページへ"
       },
       "notes": "京都醸造(Kyoto Brewing Co.)のオンラインショップ(Shopify)。2026-11-26追加(ユーザー依頼)。products.jsonフィードで商品を一覧し(product_typeがBeerのうちセット・パックを除く。題名の除外語「コース」は「ウェストコースト」を巻き込むので、後ろにトが続くものは除外しない。2026-12-17に「西の酉 ウェストコーストダブルIPA編」が12/8から登録されていなかったのを総チェックで発見して修正。ブルワリーのラインナップが目的なので売り切れも対象)、未登録の商品の商品ページ(HTML)を1ページずつ読む(1.2秒間隔)。ホップ・度数・スタイルは商品ページの「スペック」タブ(ホップ:/スタイル:/度数:の行)にだけあり、feedの本文には紹介文(<h4>)しか無い。日本語のスタイル表記はkyoto_style_enで英語にする。addedは商品の公開日(published_at)にして、初回の一括登録でNEWバッジが全件に付くのを避ける。GitHubのIPからは取得できるが、手元のPCからは全カタログを繰り返し取るとShopifyのレート制限(HTTP 429)で止められる(2026-11-26に確認)ので、確認はGitHub上(probe-shopify.yml等)で行う。"
+    },
+    {
+      "name": "Nara Brewing",
+      "type": "nara_list",
+      "base_url": "https://narabrewing.com",
+      "list_path": "/beer",
+      "sitemap_path": "/wp-sitemap-posts-beer-1.xml",
+      "beer_path": "/beer/",
+      "image_sizes": ["300x300", "150x150"],
+      "source_key": "nara",
+      "brewery": "Nara Brewing",
+      "kind": "brewery",
+      "ui": {
+        "filter": "Nara Brewing",
+        "badge": "NARA",
+        "badge_bg": "#fce7f3",
+        "badge_fg": "#9d174d",
+        "link": "🍺 奈良醸造公式ページへ"
+      },
+      "notes": "奈良醸造(Nara Brewing)の公式サイト(WordPress)。2026-12-21追加(ユーザー依頼)。サイトマップ(/wp-sitemap-posts-beer-1.xml。全銘柄のURLと更新日が1リクエストで取れる。2026-12-18時点で222銘柄=販売中38+出荷終了184)で銘柄を列挙し、未登録の銘柄の個別ページ(/beer/<slug>)を1.2秒間隔で読む。スタイル(beerstyle)・度数(ABV)・ホップ(HOPS)・日本語の説明は個別ページのクラス(beername/beerstyle/beer-stat-label+beer-stat-value/beercopyjp)から取る。蔵元のホップ欄の書き方(括弧つきの加工品・行替え・ゼロ幅文字・N/A)は update_products.normalize_hop_row で整える。ホップ欄に麦芽名しか無いページ(Faust: HOPS欄に麦芽名、MALTS欄にLiberty。蔵元の入力ミスと思われる)は、同じページの他の欄(MALTS/OTHERS)にあるアロマチャート収録のホップ名を拾う。スタイルが「UNDER REVIEW」(Quo Vadisのワイン酵母ビール5件)は空のまま登録し、推測で埋めない。スタイルは全部大文字の行だけ単語の頭を大文字にそろえる(「w/ 副原料」は蔵元の記載のまま)。画像はog:image(Instagram用の正方形PNG。原本は14〜440KB)で、サイトが作っている300x300(55〜123KB)に差し替える(無ければ150x150、それも無ければ原本。update_products.thumbnail_if_exists、image_sizesで指定)。og:imageが無いページ(スイカ系3件。twitter:imageは2.7〜5.1MBのGIFなので使わない)は画像なし。addedは個別ページの公開日(JSON-LD datePublished)にして、初回の一括取り込みでNEWバッジが全件に付くのを避ける。登録商品が0件の収集先は、通常実行でも自動で初回の一括取り込みになる(BACKFILL_SOURCES=nara で明示もできる)。更新点検は、サイトマップの更新日が直近14日以内の登録済み銘柄だけ読み直す。ビール以外(NON_BEER_STYLE_RXに当たるスタイル)は登録しない(現時点で該当なし)。小規模サイトなので1ページ/1.2秒以上の間隔を守る。出荷終了の銘柄も掲載が残る(在庫の概念が無い)ので、載っている銘柄を全て対象にする。"
+    },
+    {
+      "name": "Blacktide Brewing",
+      "type": "blacktide_rest",
+      "base_url": "https://blacktidebrewing.com",
+      "post_type": "beers",
+      "taxonomy": "style",
+      "image_sizes": ["150x150"],
+      "source_key": "blacktide",
+      "brewery": "Blacktide Brewing",
+      "kind": "brewery",
+      "ui": {
+        "filter": "Blacktide Brewing",
+        "badge": "BTB",
+        "badge_bg": "#ccfbf1",
+        "badge_fg": "#115e59",
+        "link": "🍺 Blacktide Brewing公式ページへ"
+      },
+      "notes": "Blacktide Brewingの公式サイト(WordPress)。2026-12-21追加(ユーザー依頼)。投稿タイプ beers(2026-12-18時点で330件)をWP REST API(/wp-json/wp/v2/beers。id・公開日・更新日・スタイルの分類語が取れる。100件/ページ)で列挙し、未登録の投稿の個別ページ(/beers/<slug>/)を1.2秒間隔で読む。ページから度数(ABV行)・ホップ(《HOP》段落。カンマと行替えが混在し、『NAME(Cryo)』形式の加工品や綴りミスがあるので normalize_hop_row で整える)・説明文・先頭画像(ラベル)を取る。スタイルはページに書かれておらず、REST APIの分類語(style)だけが情報源。分類語が無い古い投稿14件はスタイル空のまま登録する(説明文から推測しない)。ビール以外(分類語がHard Tea/Hard Seltzer/Michelada: TEA TIME×4・CORAL SPARK・CERVEZA AMIGO・DONCHELA の7件)は登録しない。ただし分類語がHard Teaでもホップ品種を実際に書いている投稿(KESENNUMA PRIDE SPECTRUM。Mosaic/Citra/Simcoe等)は札の付け間違いとみてスタイル空で登録する。ホップ欄が品種ではない製品名Hopflowだけの投稿はホップ空。ホップ欄に副原料しか無い投稿(gift-2のRice、albusのRice Powder)は、同じ投稿のSPECIAL/MALT段落にあるアロマチャート収録のホップ名を拾う。画像はWPが作る150x150の縮小版(<名前>-150x150.<拡張子>)があればそれを使う(原本は20KB〜13MBのPNG/JPG。縮小版は2〜52KB。300x300はラベルが縦長で作られていない)。addedはREST APIの公開日にして、初回の一括取り込みでNEWバッジが全件に付くのを避ける。登録商品が0件の収集先は、通常実行でも自動で初回の一括取り込みになる(BACKFILL_SOURCES=blacktide で明示もできる)。更新点検は、REST APIのmodifiedが直近14日以内の登録済み投稿だけ読み直す。同じ名前の別投稿がある(TOHOKU PRIDE×8・GIFT×6など)ので、idは投稿ID(blacktide-<投稿ID>)で区別する。小規模サイトなので1ページ/1.2秒以上の間隔を守る。在庫の概念が無いため、載っている銘柄を全て対象にする。"
     }
   ],
   "update_rules": [
@@ -92,7 +131,7 @@
     "説明文は日本語で登録（products.jsonのbody_htmlに既に日本語の紹介文が含まれているため、通常は追加の翻訳処理は不要）",
     "画像URLはproducts.jsonのimages[0].srcから取得（?width=400を付与）",
     "ホップはアロマチャートに未収録のものがあれば hops_tab.js にも追加（実在の情報源で裏付けが取れたものだけ。取れなければ追加せず last_run_summary.json の hops_needing_aroma_review に残す）",
-    "source フィールドで収集元(antenna / southbound / vertere / westcoast)を区別",
+    "source フィールドで収集元(antenna / southbound / vertere / westcoast / kyoto / nara / blacktide)を区別",
     "last_updated を更新日に設定",
     "2026-09: コレクションページのHTMLスクレイピング方式は廃止。各サイト公開のproducts.jsonフィードを直接使う(誤検出が無く、個別ページの再取得も不要なため)",
     "新しい収集先の追加 = このファイルに1件足す。定期ワークフロー(weekly-update.yml。2026-12-17から毎日実行)はここの全ソースを順に処理するので、登録すれば自動的に定期巡回の対象になる(総チェックcoverage_check.pyも、typeがshopifyなら自動で点検する。shopify以外のtypeは点検関数が要る)。画面の絞り込み・バッジ・リンク文言は ui から、見出しと注記は kind(retailer=販売中の商品 / brewery=公式サイト掲載銘柄)から自動生成される。サイトの構造が新しい場合だけ update_products.py の COLLECTORS に収集関数を足す。手順の全体は README_MIGRATION.md「新しい収集先の追加チェックリスト」"

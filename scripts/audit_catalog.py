@@ -73,6 +73,21 @@ KNOWN_UNRESOLVED_HOPS |= {"Noble", "Blanc Hops"}
 #   単一品種ではないので1つの元品種のベクトルを当てられない(上の"Tropical Fusion"と同じ扱い。WCB Tropical Punch、Hop Butcher Consomme Hazy DIPAの
 #   "Tropical Fusion SubZero Kief"は HOP_NAME_FIXES でこの名前に寄せる)
 KNOWN_UNRESOLVED_HOPS |= {"CO2 EXTRACT", "Eggers Special", "Tropical Fusion Kief"}
+# (2026-12-21) 奈良醸造・Blacktide Brewingの全銘柄(222+330件)の取り込みで出た、蔵元の記載どおり保存している名前。実物の全ページで確認した。
+# どれも香りの数値の根拠(単一品種としての出典)が無いのでチャート化しない。出典が見つかったら外してチャートへ(hops_tab.js)。
+# ・チャートにある品種の「加工品の表記」で、その加工品の香りの出典が無いもの: Loral Cryo(9件) / Sabro Incognito(5) / Pacific Sunrise CGX(4) / Centennial CGX(3) /
+#   Columbus CGX / Cashmere Lupomax / Ekuanot Cryo(2) / Mosaic Spectrum。Citra Terpene・Galaxy Terpene=ホップのテルペン添加(蔵元の「Citra(Terpene)」表記)。
+#   同じ加工品の表記はチャートの他の品種(Citra Cryo・Citra CGX・Citra Lupomax・Simcoe Cryo等)にもあるが、品種ごとに香りの数値が違うので、
+#   チャートに足すには製品ごとの出典が要る(他の品種の値を流用しない・捏造しない)
+# ・品種として出典を確認できていない名前(蔵元の綴りのまま): Bru-1・Bru-1 Lupomax(計14件) / Ibuki(7) / Zumo(4) / Trident(2) / ADHA 218 / US Goldings / Maui Nelson。
+#   Idaho=「Idaho 7」の略記の可能性があるが蔵元が書いていないので寄せない(Monster Gold)。Kohia=「Kohia Nelson」の略記の可能性があるが同様(Summer Loop)
+# ・Ishinomaki Cascade=石巻ホップワークスが石巻市で栽培したホップ(ALL DAY PROST!の説明文)。蔵元の「Ishinomai Cascade」の綴りを直した。地元産の栽培品で、チャートのCascadeの値がそのまま当てはまる根拠が無いので寄せない
+# ・Shinshu Wase=信州早生。日本の品種でチャートに無い(奈良醸造Eighty-Eight)
+# ・Hopflow=品種ではなく製品名(蔵元がホップ欄に書いている。Gose・Stout等の副原料の多い6銘柄では、これだけがホップ欄に入っている)
+KNOWN_UNRESOLVED_HOPS |= {"Loral Cryo", "Sabro Incognito", "Pacific Sunrise CGX", "Centennial CGX", "Columbus CGX", "Cashmere Lupomax",
+                          "Ekuanot Cryo", "Mosaic Spectrum", "Citra Terpene", "Galaxy Terpene",
+                          "Bru-1", "Bru-1 Lupomax", "Ibuki", "Zumo", "Trident", "ADHA 218", "US Goldings", "Maui Nelson", "Idaho", "Kohia",
+                          "Ishinomaki Cascade", "Shinshu Wase", "Hopflow"}
 
 
 # 「同一商品か」の判定ロジックは週次スクリプトと共通なので、update_products.pyの定義を使う
@@ -223,9 +238,31 @@ def unregistered_wcb_items(source: dict, known_ids: set) -> tuple[list[dict], st
     return missing, f"checked all {len(dates)} beers (WP REST API, or the archive pages when the API is blocked)"
 
 
+def unregistered_nara_items(source: dict, known_ids: set) -> tuple[list[dict], str]:
+    """奈良醸造(nara_list)。サイトマップ(全銘柄のURL+更新日。1リクエスト)と照合する。全銘柄が収集対象なので、未登録はすべて取りこぼし
+    (ビール以外のスタイルで意図して除外した銘柄は update_products.nara_in_scope で外す)。
+    補充は BACKFILL_SOURCES=nara BACKFILL_ONLY=<このidのslug,...> で(addedは個別ページの公開日になる)。"""
+    key = source["source_key"]
+    entries, missing = up.nara_unregistered(source, known_ids)
+    rows = [{"source": key, "id": m["slug"], "link": up.nara_page_url(source, m["slug"]), "title": m["slug"], "date": m["modified"]}
+            for m in missing]
+    return rows, f"checked all {len(entries)} beers (sitemap)"
+
+
+def unregistered_blacktide_posts(source: dict, known_ids: set) -> tuple[list[dict], str]:
+    """Blacktide Brewing(blacktide_rest)。WP REST APIの全投稿(4リクエスト)と照合する。全投稿が収集対象なので、未登録はすべて取りこぼし
+    (ビール以外=Hard Tea/Michelada等で意図して除外した投稿は update_products.blacktide_unregistered が外す)。
+    補充は BACKFILL_SOURCES=blacktide BACKFILL_ONLY=<このidか、slug,...> で(addedはREST公開日になる)。"""
+    key = source["source_key"]
+    posts, missing = up.blacktide_unregistered(source, known_ids)
+    rows = [{"source": key, "id": p["id"], "link": p["link"], "title": p["title"], "date": p["date"]} for p in missing]
+    return rows, f"checked all {len(posts)} posts (WP REST API)"
+
+
 # source.type -> 「サイトに載っているのに未登録の銘柄」の検査。新しい収集先(COLLECTORS)を足したら、
 # ここにも検査関数を足す(未登録のtypeは find_unregistered_items が sources_without_completeness_check に列挙する)
-UNREGISTERED_CHECKS = {"wp_brewlog": unregistered_wp_posts, "wcb_list": unregistered_wcb_items}
+UNREGISTERED_CHECKS = {"wp_brewlog": unregistered_wp_posts, "wcb_list": unregistered_wcb_items,
+                       "nara_list": unregistered_nara_items, "blacktide_rest": unregistered_blacktide_posts}
 
 
 def find_unregistered_items(known_ids: set) -> tuple[list[dict], list[str], dict[str, str]]:

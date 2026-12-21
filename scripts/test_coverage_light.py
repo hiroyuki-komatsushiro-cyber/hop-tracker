@@ -71,7 +71,7 @@ def run_light(argv_extra=()):
 # ---- 実データ(いまのproducts.json)で軽い点検を走らせる ----
 code, rep = run_light()
 check("mode is light", rep.get("mode"), "light")
-check("no per-source section (no site was touched)", [k for k in ("antenna", "southbound", "vertere", "westcoast", "kyoto") if k in rep], [])
+check("no per-source section (no site was touched)", [k for k in ("antenna", "southbound", "vertere", "westcoast", "kyoto", "nara", "blacktide") if k in rep], [])
 check("offline checks present", all(k in rep for k in ("B4", "B5", "B6", "B7", "attention", "errors")), True)
 check("errors empty", rep["errors"], {})
 # 実データは総チェックで要確認0になっているはず(1件でもあれば、混入・チャートに無いホップ名のどちらか)

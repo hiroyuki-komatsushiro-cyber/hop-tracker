@@ -28,9 +28,10 @@ OUT_DIR = Path(__file__).parent.parent / "probe_out"
 
 
 def parse_urls(text: str) -> list[str]:
-    """空白・改行・カンマ区切りのURLを、重複を除いて出現順に返す。"""
+    """空白・改行区切りのURLを、重複を除いて出現順に返す。カンマでは区切らない(WordPress REST の `_fields=id,slug,date` のように、
+    URLの中にカンマが入る。2026-12-17、カンマで割って REST のURLが壊れた実例)。"""
     seen, out = set(), []
-    for u in re.split(r"[\s,]+", text or ""):
+    for u in re.split(r"\s+", text or ""):
         u = u.strip()
         if u and u not in seen:
             seen.add(u)

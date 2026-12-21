@@ -31,6 +31,16 @@ on:
           - full
           - light
         default: full
+      # 2026-12-21追加。過去分の取り込み・取りこぼしの補充をGitHub上で行うための入力(通常は空のまま。サイトへの大量アクセスは手元のPCでなくここで行う)。
+      # 登録商品が1件も無い収集先(update_sources.jsonに足した直後)は、空のままでも初回の一括取り込みになる
+      backfill_sources:
+        description: 'Optional. Source keys to import in full (past items too), comma separated, e.g. nara,blacktide - or all. Leave empty for a normal run'
+        required: false
+        default: ''
+      backfill_only:
+        description: 'Optional. With backfill_sources: only these items (ids/slugs the coverage check reported as unregistered), comma separated'
+        required: false
+        default: ''
 
 permissions:
   contents: write
@@ -61,6 +71,9 @@ jobs:
       - name: Run update script
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          # 手動実行の入力(定期実行では空)。シェルに直接埋め込まず環境変数で渡す
+          BACKFILL_SOURCES: ${{ inputs.backfill_sources }}
+          BACKFILL_ONLY: ${{ inputs.backfill_only }}
         run: python scripts/update_products.py
 
       - name: Rebuild public HTML page

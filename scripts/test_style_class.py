@@ -59,6 +59,8 @@ CASES = [
     ("Hefeweizen", "", "wheat"), ("Hoppy Wheat", "", "wheat"), ("Fruited Wheat", "", "wheat"), ("Wheat Lager", "", "wheat"),
     ("Belgian Wit", "", "bel_wit"), ("White Ale", "", "bel_wit"), ("Belgian style Wheat", "", "bel_wit"),
     ("Belgian Pale Ale", "", "bel_ale"), ("Belgian Blonde", "", "bel_ale"), ("Belgian-Style Golden Ale", "", "bel_ale"),
+    ("American-Belgo-Style Ale", "", "bel_ale"),  # 奈良醸造の看板スタイル(FUNCTION等13銘柄、2026-12-21)
+    ("Dortmunder", "", "lager_light"),            # 奈良醸造BIFUR(2026-12-21)
     ("Belgian Tripel", "", "bel_strong"), ("Belgian Quad", "", "bel_strong"), ("Belgian Golden Strong Ale", "", "bel_strong"),
     ("Bourbon Barrel Aged Belgian-Style Quadrupel", "", "bel_strong"),
     ("Saison", "", "sai_farm"), ("Hoppy Farmhouse Ale with New Zealand Hops", "", "sai_farm"), ("Grisette", "", "sai_farm"),

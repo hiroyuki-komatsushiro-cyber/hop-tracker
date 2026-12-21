@@ -10,14 +10,16 @@ A. 登録漏れ
   A2 [Shopify] 除外条件(vendor/タグ/product_type)で外れている在庫ありの商品 → ビールを誤って除外していないかの目視確認用
   A3 [Shopify] 売り切れだが最近公開された収集対象の商品 → 週次の合間に売り切れた限定品。週次は直近update_products.RECENT_SOLDOUT_DAYS日
      (既定14日)の公開分を売り切れでも登録する。それより古く、一度も登録されなかった分がここに出る
-  A4 [公式サイト系] サイトに載っているのに未登録の銘柄(Vertere=全記事、WCB=WP REST APIの全銘柄。2026-11-16に過去分を全件取り込んだので0が正常)
+  A4 [公式サイト系] サイトに載っているのに未登録の銘柄(Vertere=全記事、WCB=WP REST APIの全銘柄。2026-11-16に過去分を全件取り込んだので0が正常。
+     奈良醸造=サイトマップの全銘柄、Blacktide=REST APIの全投稿。2026-12-21追加。ビール以外で意図して除外したものは数えない)
   A5 [Shopify、scope設定のあるソース=京都醸造] product_typeは対象(Beer)でタグ除外にも当たらないのに、題名の除外語(セット/パック/コース)だけで外れた商品。
      在庫ありか、売り切れも集めるソースのとき。本当にセットなら REVIEWED_TITLE_EXCLUDED にhandleを足し、題名の語が別の語に当たっただけなら
      update_sources.jsonの scope.exclude_title_regex を直す。2026-12-17新設: 「ウェストコースト」の「コース」に当たって、京都醸造の
      「西の酉 ウェストコーストダブルIPA編」が公開(12/8)から9日間、登録されていなかった(A1にもA2にも出ない種類の取りこぼし)
 B. 更新漏れ(判定は週次と同じ update_products.refresh_changes。ここに出る=次回の週次が自動で直す、またはreviewは人の確認が要る)
   B1 [Shopify] 登録済み商品のうち、サイトの現在の記載とスタイル・度数・ホップが食い違うもの(商品名・説明文・画像の差は仕様上更新しない)
-  B2 [公式サイト系] 登録後にサイト側で更新された銘柄(Vertere=WP記事のmodifiedから再取得して比較、WCB=先頭72銘柄)
+  B2 [公式サイト系] 登録後にサイト側で更新された銘柄(Vertere=WP記事のmodifiedから再取得して比較、WCB=先頭72銘柄、
+     奈良醸造=サイトマップの更新日、Blacktide=REST APIのmodifiedから再取得して比較)
   B3 [Shopify] 現在のサイトに見つからない登録済み商品(ハンドル失効=廃盤または移転)。別ハンドルで再掲載されていないかも照合する
   B4 アロマチャートに無いホップ名
   B5 公開ページ(docs/index.html と GitHub Pages)が products.json と一致しているか。公開反映(Pages)が遅れているだけの可能性があるので、数分待って再確認する
@@ -53,6 +55,8 @@ DOCS_PATH = ROOT / "docs" / "index.html"
 LIVE_SITE = "https://hiroyuki-komatsushiro-cyber.github.io/hop-tracker/"
 RECENT_DAYS = 45                  # A3: 「最近公開された」とみなす日数
 VERTERE_IMPORT_DATE = "2026-10-16"  # Vertereの全件取り込み日。これ以降にサイト側で更新された記事を「登録後の更新」とみなす
+NARA_IMPORT_DATE = "2026-12-21"     # 奈良醸造の全件取り込み日(同上。サイトマップの更新日がこれより後の銘柄を読み直す)。取り込み日がずれたら直す
+BLACKTIDE_IMPORT_DATE = "2026-12-21"  # Blacktide Brewingの全件取り込み日(同上。REST APIのmodifiedがこれより後の投稿を読み直す)
 DETAIL_LIMIT = 12                 # 各項目の詳細表示の上限
 # B3で「別ハンドルで再掲載(二重登録の疑い)」と出たが、目で確かめて別の銘柄だったもの(偽陽性)。毎回の失敗通知を避けるため除外する。
 # Wormtown Be Juicy Hazy IPAは、候補のBe Wild/Be Smoothが別のビール(2026-11-26確認)。確認したら理由つきで足す
@@ -246,6 +250,66 @@ def check_wcb(source: dict, products: list, report: dict, known: set):
     report[key] = r
 
 
+def check_nara(source: dict, products: list, report: dict, known: set):
+    """奈良醸造。A4=サイトマップの全銘柄と照合(ビール以外で除外した銘柄は外す。nara_unregistered)。
+    B2=サイトマップの更新日が登録(または取り込み日)より後の銘柄の個別ページを読み直して比べる(Vertereと同じ考え方)"""
+    key = source["source_key"]
+    stored = {p["id"]: p for p in products if p["source"] == key}
+    entries, missing = up.nara_unregistered(source, set(stored))
+    r = {"live_total": len(entries), "registered": len(stored), "A4": [], "B2": [], "refetched": 0}
+    for m in missing:
+        r["A4"].append({"id": f"{key}-{m['slug']}", "title": m["slug"], "date": m["modified"]})
+    for slug, modified in sorted(entries.items(), key=lambda kv: kv[1], reverse=True):
+        rec = stored.get(f"{key}-{slug}")
+        if rec is None or not modified or modified <= max(rec.get("added", ""), NARA_IMPORT_DATE):
+            continue
+        r["refetched"] += 1
+        url = up.nara_page_url(source, slug)
+        page = up.fetch_url_retry(url)
+        time.sleep(up.REQUEST_DELAY)
+        live = up.parse_nara_page(page, url, key, source["brewery"]) if page else None
+        if live is None:
+            r["B2"].append({"id": rec["id"], "name": rec["name"][:40], "changes": {}, "review": ["could not parse the live page"],
+                            "modified": modified})
+            continue
+        row = pending(rec, live, up.hops_from_description(live.get("description", ""), known), known)
+        if row:
+            row["modified"] = modified
+            r["B2"].append(row)
+    report[key] = r
+
+
+def check_blacktide(source: dict, products: list, report: dict, known: set):
+    """Blacktide Brewing。A4=REST APIの全投稿と照合(ビール以外で除外した投稿は外す。blacktide_unregistered)。
+    B2=REST APIのmodifiedが登録(または取り込み日)より後の投稿の個別ページを読み直して比べる"""
+    key = source["source_key"]
+    stored = {p["id"]: p for p in products if p["source"] == key}
+    posts = up.blacktide_rest_posts(source, full=True)
+    posts, missing = up.blacktide_unregistered(source, set(stored), posts)
+    r = {"live_total": len(posts), "registered": len(stored), "A4": [], "B2": [], "refetched": 0}
+    for m in missing:
+        r["A4"].append({"id": f"{key}-{m['id']}", "title": f"{m['slug']} ({m['date']})", "date": m["date"]})
+    terms = None
+    for post in sorted(posts, key=lambda p: p["modified"], reverse=True):
+        rec = stored.get(f"{key}-{post['id']}")
+        if rec is None or not post["modified"] or post["modified"] <= max(rec.get("added", ""), BLACKTIDE_IMPORT_DATE):
+            continue
+        r["refetched"] += 1
+        terms = terms or up.blacktide_style_terms(source)
+        page = up.fetch_url_retry(post["link"])
+        time.sleep(up.REQUEST_DELAY)
+        live, why = up.blacktide_record(source, post, terms, page) if page else (None, "page not readable")
+        if live is None:
+            r["B2"].append({"id": rec["id"], "name": rec["name"][:40], "changes": {},
+                            "review": [f"could not read the live page ({why})"], "modified": post["modified"]})
+            continue
+        row = pending(rec, live, up.hops_from_description(live.get("description", ""), known), known)
+        if row:
+            row["modified"] = post["modified"]
+            r["B2"].append(row)
+    report[key] = r
+
+
 def check_chart(products: list, report: dict):
     known = up.known_hop_names()
     unk = {}
@@ -411,6 +475,10 @@ def main():
                 check_vertere(source, products, report, known)
             elif stype == "wcb_list":
                 check_wcb(source, products, report, known)
+            elif stype == "nara_list":
+                check_nara(source, products, report, known)
+            elif stype == "blacktide_rest":
+                check_blacktide(source, products, report, known)
             else:
                 errors[key] = f"no coverage check for type {stype!r}"
         except Exception as e:

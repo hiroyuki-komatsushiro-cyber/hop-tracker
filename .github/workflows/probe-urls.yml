@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
     inputs:
       urls:
-        description: 'https URLs to fetch (space / newline / comma separated, max 400, 1.5 s apart)'
+        description: 'https URLs to fetch (space / newline separated; a comma stays inside the URL; max 400, 1.5 s apart)'
         required: true
         default: ''
 

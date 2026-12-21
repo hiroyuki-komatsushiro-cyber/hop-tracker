@@ -120,7 +120,8 @@ RULES = [
     # --- ベルジャン・小麦・セゾン
     ("bel_wit", r"\bwit\b|witbier|white ale|belgian.*wheat"),
     ("bel_strong", r"tripel|quad|dubbel|belgian.*strong|strong dark|abbey"),
-    ("bel_ale", r"belgian"),
+    # 「American-Belgo-Style Ale」=奈良醸造の看板スタイル(FUNCTION等13銘柄。2026-12-21)。Belgoはベルギー(酵母)風の意味
+    ("bel_ale", r"belgian|belgo"),
     ("sai_farm", r"saison|saizon|saiosn|farmhouse|grisette|biere de garde"),
     # Grodziskie/Grätzer=ポーランドの燻製小麦ビール(WCB、2026-11-16)。京都醸造は「グロジスキー」と書く(2026-12-17)
     ("wheat", r"wheat|weizen|hefe|weiss|grodziskie|gratzer|グロジスキー|グロジスキ"),
@@ -130,7 +131,8 @@ RULES = [
     ("lager_special", r"smoked|rauch|\brice\b|japanese|hojicha|pseudo"),
     ("lager_dark_amber", r"\bdark lager\b|schwarz|\bvienna\b|\bamber lager\b|\bred lager\b|m[ae]rzen|festbier|oktoberfest|\bbock\b|doppelbock|dunkel"),  # "Merzen"=WCBのMärzenの綴り(2026-11-24)
     # 日本語表記: 京都醸造の「コーヒーへレス」(2026-12-21。「へ」がひらがなの表記も拾う)
-    ("lager_light", r"lager|helles|american beer|ヘレス|へレス"),
+    # Dortmunder=ドルトムント発祥の淡色ラガー(ヘレスとピルスナーの中間。奈良醸造BIFUR、2026-12-21)
+    ("lager_light", r"lager|helles|dortmunder|american beer|ヘレス|へレス"),
     # --- ペールエール・エール系
     ("pale_hazy_nz", r"hazy pale|nz pale|new zealand pale|nz hazy|tdh"),
     ("ale_brown_english", r"english|british|bitter|\besb\b|\bmild\b|brown ale|german pale ale|norwegian pale|dark ale"),

@@ -1,0 +1,131 @@
+{
+ "posts": [
+  {
+   "id": 1609,
+   "slug": "miyate-spirit-2",
+   "link": "https://blacktidebrewing.com/beers/miyate-spirit-2/",
+   "title": "MIYATE SPIRIT",
+   "date": "2025-08-21",
+   "modified": "2025-08-21",
+   "style_ids": [
+    28
+   ]
+  },
+  {
+   "id": 990,
+   "slug": "gift-2",
+   "link": "https://blacktidebrewing.com/beers/gift-2/",
+   "title": "GIFT",
+   "date": "2023-12-14",
+   "modified": "2023-12-14",
+   "style_ids": [
+    28
+   ]
+  },
+  {
+   "id": 1641,
+   "slug": "albus",
+   "link": "https://blacktidebrewing.com/beers/albus/",
+   "title": "ALBUS",
+   "date": "2025-09-11",
+   "modified": "2025-09-11",
+   "style_ids": [
+    32
+   ]
+  },
+  {
+   "id": 1982,
+   "slug": "kesennuma-pride-spectrum",
+   "link": "https://blacktidebrewing.com/beers/kesennuma-pride-spectrum/",
+   "title": "KESENNUMA PRIDE SPECTRUM",
+   "date": "2026-09-10",
+   "modified": "2026-09-10",
+   "style_ids": [
+    50
+   ]
+  },
+  {
+   "id": 1825,
+   "slug": "tea-time",
+   "link": "https://blacktidebrewing.com/beers/tea-time/",
+   "title": "TEA TIME",
+   "date": "2026-01-21",
+   "modified": "2026-01-21",
+   "style_ids": [
+    50
+   ]
+  },
+  {
+   "id": 539,
+   "slug": "little-lychee",
+   "link": "https://blacktidebrewing.com/beers/little-lychee/",
+   "title": "LITTLE LYCHEE",
+   "date": "2022-05-05",
+   "modified": "2025-07-07",
+   "style_ids": [
+    36
+   ]
+  },
+  {
+   "id": 2096,
+   "slug": "gift-6",
+   "link": "https://blacktidebrewing.com/beers/gift-6/",
+   "title": "HOYA BOYA INFINITY",
+   "date": "2026-12-15",
+   "modified": "2026-12-17",
+   "style_ids": [
+    29
+   ]
+  },
+  {
+   "id": 908,
+   "slug": "birthdayweizen",
+   "link": "https://blacktidebrewing.com/beers/birthdayweizen/",
+   "title": "BIRTHDAY WEIZEN",
+   "date": "2023-11-01",
+   "modified": "2023-11-02",
+   "style_ids": []
+  },
+  {
+   "id": 1767,
+   "slug": "kuroshio",
+   "link": "https://blacktidebrewing.com/beers/kuroshio/",
+   "title": "KUROSHIO",
+   "date": "2025-12-25",
+   "modified": "2026-01-21",
+   "style_ids": [
+    32
+   ]
+  },
+  {
+   "id": 1071,
+   "slug": "kamoshika-cape",
+   "link": "https://blacktidebrewing.com/beers/kamoshika-cape/",
+   "title": "KAMOSHIKA CAPE",
+   "date": "2024-03-28",
+   "modified": "2024-04-04",
+   "style_ids": [
+    28
+   ]
+  },
+  {
+   "id": 901,
+   "slug": "kesennuma-hitotoki",
+   "link": "https://blacktidebrewing.com/beers/kesennuma-hitotoki/",
+   "title": "KESENNUMA HITOTOKI",
+   "date": "2023-11-01",
+   "modified": "2023-11-02",
+   "style_ids": [
+    33
+   ]
+  }
+ ],
+ "terms": {
+  "36": "Gose",
+  "50": "Hard Tea",
+  "29": "Hazy IPA",
+  "28": "IPA",
+  "32": "Lager",
+  "33": "Stout"
+ }
+}

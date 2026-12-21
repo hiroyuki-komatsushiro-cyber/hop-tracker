@@ -21,13 +21,16 @@ hop-automation/
 │   ├── probe_shopify.py       # 新しいShopify系の収集先の下見（GitHub上のprobe-shopify.ymlで実行。products.jsonを1回だけ取って構造を要約）
 │   ├── test_wcb.py            # West Coast Brewingの「w/」行(ホップ欄)の解析のテスト（wcb_hops）
 │   ├── test_kyoto.py          # 京都醸造の解析のテスト（scripts/fixtures/の実物の抜粋を使う）
+│   ├── test_nara_blacktide.py # 奈良醸造・Blacktide Brewingの解析・収集・点検のテスト（実物の抜粋はscripts/fixtures/。ネットワークに出ない）
+│   ├── probe_urls.py          # Shopify以外の新しい収集先の下見（GitHub上のprobe-urls.ymlで実行。指定URLを1.5秒間隔で取り、本文を成果物に保存）
 │   ├── update_sources.json    # 巡回対象サイトの一覧（ここに1件足すと毎日自動巡回される）
 │   └── hops_aroma_data.js     # ホップアロマデータ（旧バージョン・参考用）
 ├── .github/workflows/
 │   ├── weekly-update.yml      # 毎日12:43(JST)自動実行ワークフロー+直後の総チェック(2026-12-17から毎日。ファイル名は参照が多いのでweeklyのまま)
 │   ├── monthly-audit.yml      # 毎月1日の監査
 │   ├── coverage-check.yml     # 総チェック(更新の直後に呼ばれる: 火曜=full、他の日=light。手動も可。人が見るべきものがあると失敗=通知メール)
-│   └── probe-shopify.yml      # 新しいShopify系の収集先の下見(手動)
+│   ├── probe-shopify.yml      # 新しいShopify系の収集先の下見(手動)
+│   └── probe-urls.yml         # Shopify以外の新しい収集先の下見(手動。指定URLをGitHubのIPから取る)
 ├── requirements.txt           # Python依存パッケージ
 └── README.md                  # 元のセットアップガイド
 
@@ -118,6 +121,43 @@ Shopify系(Antenna America / Southbound)は、各サイトが公開しているS
   **日本語のハンドルを持つ商品がある**ので、`fetch_url_with_headers`は非ASCIIをパーセントエンコードする(しないと`UnicodeEncodeError`で収集が途中で止まる)。
   結果: 131件(度数不明1・スタイル空1・ホップ空7=サワー等でホップの記載なし)。**GitHubのIPからは読めるが、手元のPCからはShopifyのレート制限(HTTP 429)で止められる**
   ので、調べ物はGitHub上(`probe-shopify.yml`)で1回だけ取って手元で解析する。テストは`scripts/test_kyoto.py`(実物の抜粋は`scripts/fixtures/`)
+- **Nara Brewing（奈良醸造、WordPress製の公式サイト）**: https://narabrewing.com/beer （2026-12-21追加、ユーザー依頼）。`nara_list`。
+  **全銘柄が対象**(2026-12-18時点で222銘柄=販売中38+出荷終了184。出荷終了の銘柄もサイトに残る=ブルワリーのラインナップが目的)。
+  サイトマップ(`/wp-sitemap-posts-beer-1.xml`)が全銘柄のURLと更新日を1リクエストで返すので、これで列挙し、**未登録の銘柄の個別ページ(`/beer/<slug>`)だけ**1.2秒間隔で読む。
+  ページのクラス(`beername`/`beerstyle`/`beer-stat-label`+`beer-stat-value`/`beercopyjp`)から名前・スタイル・度数(ABV)・ホップ(HOPS)・日本語の説明を取る
+  (`parse_nara_page`)。公開日はJSON-LDの`datePublished`で、初回の一括取り込みの`added`にする(NEWバッジの洪水を避ける)。**GitHubのIPからも手元のPCからも読める**
+  (2026-12-18にGitHub上で222ページ全部が200で返ることを確認。ボット確認なし)。`robots.txt`は`wp-admin`以外を許可。
+  **ホップ欄の整え方は`normalize_hop_row`/`hop_row_names`(Blacktideと共通)**: 括弧つきの加工品(`Citra(Cryo)`→Citra Cryo)・全角空白・ゼロ幅文字・`N/A`/`ー`(=ホップの記載なし→空)を整える。
+  **HOPS欄に麦芽名しか無いページは、同じページの他の欄(MALTS/OTHERS)にあるアロマチャート収録のホップ名を拾う**(Faust: HOPS欄に麦芽名、MALTS欄にLiberty。蔵元の入力ミスと思われる。Crystalは麦芽なので拾わない)。
+  **スタイルは推測しない**: 「UNDER REVIEW」(Quo Vadisのワイン酵母ビール5件)は空のまま登録する。全部大文字の行だけ単語の頭を大文字にそろえる(`nara_style`。「w/ 副原料」は蔵元の記載のまま)。
+  **画像**はog:image(Instagram用の正方形PNG。原本は14〜440KB)で、サイトが作っている300x300(55〜123KB)に差し替える(無ければ150x150、それも無ければ原本。`thumbnail_if_exists`・`image_sizes`)。
+  og:imageが無いスイカ系3件は画像なし(twitter:imageは2.7〜5.1MBのGIFなので使わない。画面側は画像なしを枠で表示する)。
+  更新点検は、サイトマップの更新日が直近14日以内の登録済み銘柄だけ読み直す(1回20件まで)。総チェックは`check_nara`(A4=未登録、B2=取り込み日`NARA_IMPORT_DATE`より後に更新日が動いた銘柄を読み直して比べる)。
+  **2026-12-21に全222ページを実解析した結果**: 失敗0・全件に度数と日本語説明と公開日。スタイル空5件(UNDER REVIEW)、ホップ空8件(UNDERWATER 7件=初代はHOPS欄そのものが無く、残り6件は`N/A`。FROM DUSKは`ー`。
+  蔵元がホップを書いておらず、説明文にも品種名が無いので補えない)、画像なし3件。アロマチャートに無いホップ名は`Shinshu Wase`(信州早生。eighty-eight)だけで、`KNOWN_UNRESOLVED_HOPS`に入れた(蔵元の記載どおり保存)
+- **Blacktide Brewing（公式サイト、WordPress製）**: https://blacktidebrewing.com/beers/ （2026-12-21追加、ユーザー依頼）。`blacktide_rest`。
+  **全銘柄が対象**(2026-12-18時点で330件)。投稿タイプ`beers`をWP REST API(`/wp-json/wp/v2/beers`。100件/ページ)で列挙する。id・slug・公開日・更新日・スタイルの分類語(`style`)が全件取れる。
+  **一覧ページ(`/beers/page/N/`)は並びが日付順でなく、`/beers/feed/`は更新が止まっているので、列挙には使わない**。**スタイルの情報源はREST APIの分類語だけ**(個別ページ本文に記載が無い。
+  分類語は24種類。`/wp-json/wp/v2/style`)。REST本文(`content.rendered`)は空なので、未登録の投稿の個別ページ(`/beers/<slug>/`)を1.2秒間隔で読む(`parse_blacktide_page`):
+  `<div class="content">`の見出し+説明文、`ABV :`の行、`《MALT》`/`《HOP》`/`《SPECIAL》`の段落、swiperの先頭画像(ラベル)。`added`は初回の一括取り込みではREST APIの公開日。
+  **GitHubのIPからも手元のPCからも読める**(2026-12-21に、GitHub上で個別ページ330ページ全部が200で返ることを確認。ボット確認なし)。`robots.txt`は`wp-admin`以外を許可。
+  **ホップ欄の癖(330件全部を実物で調べた)**: ①カンマと行替えが混在する。**蔵元は長い行をカンマ無しで折り返す**ので、名前の途中で折れる場合(`Kohia⏎Nelson`、`Pacific⏎Sunrise(CGX)`、`Nelson⏎Sauvin(CGX)`)と、
+  カンマが抜けて別のホップが続く場合(`Motueka(CGX)⏎Galaxy(Terpenes)`、`Centennial⏎Amarillo`、`Mosaic⏎Kohia Nelson`)の両方がある。**行末がカンマなら区切り。そうでなければ、前の行の最後の語と次の行の最初の語をつないだ名前が
+  チャートの品種名のときだけ1語にする**(`_join_hop_row_lines`。「行替え=区切り」にすると`Kohia`・`Sauvin CGX`に割れて新しい名前に化けた実害が出たため)。②`Nelson(CGX)`→Nelson Sauvin CGX、`Pink(ID-158)`→ID158など、
+  括弧つきの加工品や略記は`normalize_hop_row`で直す(Blacktide以外の収集先と共通)。③**HOP欄が副原料で、本物のホップが他の欄にある誤記**が4ページ(KUROSHIO=MALT欄、ALBUS=MALT欄、KAMOSHIKA CAPE・GIFT=SPECIAL欄)あり、
+  他の欄にあるチャート収録のホップ名を拾う(奈良と同じ規則。Crystal麦芽は拾わない)。④**`Hopflow`(品種ではなく製品名)だけがホップ欄に書かれた6銘柄**(ゴーゼ・スタウトの副原料の多い銘柄)は、蔵元の記載どおり`Hopflow`で保存する(`KNOWN_UNRESOLVED_HOPS`)。
+  **ビール以外は登録しない**: 分類語が`Hard Tea`/`Hard Seltzer`/`Michelada`の7件(TEA TIME×4・CORAL SPARK・CERVEZA AMIGO・DONCHELA)。**ただしホップ品種を実際に書いている投稿は札の付け間違いとして登録し、スタイルは空にする**
+  (KESENNUMA PRIDE SPECTRUM=Hard Tea札だがMosaic Spectrum・Citra等。`blacktide_scope`)。分類語の無い古い14投稿(KAMOSHIKA HIGHWAY・BIRTHDAY WEIZEN・THREE等)はスタイル空のまま登録する
+  (説明文から推測で埋めない)。**画像**は原本が20KB〜13MBのPNG/JPG(330件のうち1.9MB・13MBのものがある)なので、WPが作る150x150の縮小版(2〜52KB)があればそれを使う
+  (300x300はラベルが縦長で作られていない。`image_sizes`)。更新点検は、REST APIの更新日が直近14日以内の登録済み投稿だけ読み直す(1回20件まで)。総チェックは`check_blacktide`(A4・B2。取り込み日`BLACKTIDE_IMPORT_DATE`)。
+  **2026-12-21に全330ページを実解析した結果**: 323件を登録・7件を非ビールとして除外・失敗0。全件に度数・ホップ・画像・説明文。スタイル空15件(分類語なし14+KESENNUMA PRIDE SPECTRUM)。
+  アロマチャートに無いホップ名は、加工品の表記(`Loral Cryo`・`Sabro Incognito`・`Pacific Sunrise CGX`・`Centennial CGX`等)と、品種として出典を確認できていない名前(`Bru-1`・`Ibuki`・`Zumo`・`Trident`等)と`Hopflow`で、
+  `KNOWN_UNRESOLVED_HOPS`に理由つきで入れた(蔵元の記載どおり保存。他の品種の値を流用せず、出典が見つかったらチャートへ)。
+  **新しく登録する銘柄ごとに、縮小画像の確認(HEAD)が1〜2リクエスト追加で入る**(初回の一括取り込みの所要時間は、奈良≒222ページ×1.2秒+HEAD、Blacktide≒330ページ×1.2秒+HEAD)
+
+**新しい収集先の公式サイトを調べるときの共通の注意(2026-12-21、この2つで確立)**: ①最初に`probe-urls.yml`で一覧・サイトマップ/REST・個別ページ数件を取り、構造を見る →
+②構造が分かったら**個別ページ全件を1回だけGitHub上で取り**(`gh run download`で手元へ)、手元ではその保存ページだけを解析して**全件に当てて**失敗・空欄・新しいホップ名を数える(サイトに繰り返し触らない)→
+③テストの実物の抜粋(`scripts/fixtures/`)は、全件解析で見つけた癖のあるページから作る。**「数件で動いた」で止めない**: Blacktideのホップ欄の折り返し(`Kohia⏎Nelson`)は、数件の下見では見つからず、全330件の解析で初めて出た。
 
 ## 新しい収集先の追加チェックリスト
 
@@ -129,7 +169,9 @@ Shopify系(Antenna America / Southbound)は、各サイトが公開しているS
    小規模サイトは1ページ/1.2秒以上の間隔(`REQUEST_DELAY`)を守り、一覧+新規の個別ページだけに絞る
 2. **データの所在を確認**: Shopifyなら `{base_url}/products.json` があるか。無ければ、一覧/個別ページのHTMLかWP REST API(`/wp-json/wp/v2/...`)のどれで
    名前・スタイル・ABV・ホップ・画像・説明が取れるかを実ページで確かめる。**ホップを書いている場所はサイトごとに違う**
-   (例: WCBは「w/」の行、Vertereは個別ページのHop欄、Antennaはスペック欄)ので、ユーザーに場所を確認する
+   (例: WCBは「w/」の行、Vertereは個別ページのHop欄、Antennaはスペック欄)ので、ユーザーに場所を確認する。
+   **Shopify以外は、GitHub上の`probe-urls.yml`で一覧・サイトマップ/REST・個別ページを取る**(`gh workflow run probe-urls.yml -f urls="URL URL ..."`、1.5秒間隔・上限400件。
+   `gh run download <id> -n probe-urls -D <出力先>`で本文を手元に取り、手元ではサイトに触れずに解析する。GitHubのIPから読めるかも、ここで分かる)。奈良醸造・Blacktideはこの方法で全ページを調べた
 3. **`scripts/update_sources.json` に1件足す**: `name` / `base_url` / `source_key`(idの接頭辞、重複不可) / `kind`(`retailer`=販売中の商品 /
    `brewery`=公式サイト掲載銘柄、見出しと注記の文言が変わる) / `ui`(`filter`=絞り込み名、`badge`/`badge_bg`/`badge_fg`=バッジ、`link`=詳細リンクの文言) / `notes`。
    Shopifyなら`type`省略。解析器は`parser`(`antenna`/`kyoto`、無ければsource_key。それ以外はSouthbound形式)、収集対象は`scope`
@@ -150,7 +192,10 @@ Shopify系(Antenna America / Southbound)は、各サイトが公開しているS
    チャートの構造確認(`hops`と`hopDesc`の整列・アルファベット順・ベクトル6要素)を忘れずに。
    スペック欄が空の商品は説明文から自動で補われる(新しい収集先の日本語表記が辞書に無ければ`hop_text.py`に足し、`test_hop_text.py`にも例を追加)
 7. **初回取り込み**: 通常実行は「一覧に載っている最新分」だけ。過去分を入れるかはユーザーに確認し、入れるなら `BACKFILL_SOURCES=<source_key>`
-   (公式サイトの全件取り込み時は`added`を公開日にしてNEWバッジの洪水を避ける)
+   (公式サイトの全件取り込み時は`added`を公開日にしてNEWバッジの洪水を避ける)。手動実行は
+   `gh workflow run weekly-update.yml -f check_mode=full -f backfill_sources=<source_key>`(複数はカンマ区切り。`backfill_only=<idかslug,...>`で絞る補充も可)。
+   **登録商品が1件も無い収集先は、通常実行でも自動で初回の一括取り込みとして扱う**(2026-12-21、`main()`。コードを先にpushして定期実行が先に新しい収集先へ着いても、
+   NEWバッジが全件に付かないための保険。ログに`no registered products yet - treating this run as the initial full import`と出る)
 8. **画面と本番の確認**: `python scripts/build_html.py` → 絞り込み・バッジ・リンク・見出し/注記・モーダルをブラウザで確認 → コミット/push →
    Actionsの`Hop Product Update (daily, all sources)`を手動実行(`gh workflow run weekly-update.yml`)し、`data/last_run_summary.json`の`sources`に新しい収集先が`ok`で載ることを確認。
    続けて総チェックのfullの結果(成果物`coverage-report`の`attention`)も読み、`python scripts/recent_additions.py --days 3`で取り込まれた商品の旗(ホップ空・チャートに無いホップ・非ビール等)を見る
@@ -167,9 +212,9 @@ Shopify系(Antenna America / Southbound)は、各サイトが公開しているS
 | abv | アルコール度数 |
 | hops | 使用ホップ一覧（アロマチャートと連動） |
 | url | 商品ページURL |
-| image | 缶画像URL（?width=400付き） |
+| image | 缶画像URL（Shopifyは?width=400付き。奈良・BlacktideはWPの縮小版の`-300x300`/`-150x150`。無い商品は空で、画面は枠を出す） |
 | description | 日本語説明文 |
-| source | 収集元(`update_sources.json`の`source_key`): antenna / southbound / vertere / westcoast |
+| source | 収集元(`update_sources.json`の`source_key`): antenna / southbound / vertere / westcoast / kyoto / nara / blacktide |
 | added | 追加日（YYYY-MM-DD） |
 
 ## 更新ルール（Claude引き継ぎ用）
@@ -401,6 +446,14 @@ Shopify系(Antenna America / Southbound)は、各サイトが公開しているS
   - **新しいブルワリーを足すとき**: `update_sources.json`に1件足すだけで、更新も総チェック(Shopify系なら`check_shopify`が自動で対応)も対象になる。構造が新しいサイトだけ、
     収集関数と`coverage_check`の点検関数が要る(「新しい収集先の追加チェックリスト」)。下見は`gh workflow run probe-shopify.yml -f base_url=...`(手元からカタログを取らない)。
     初回の取り込みは`BACKFILL_SOURCES=<source_key>`。取り込み直後は`recent_additions.py --days 3`で、一括で入った商品の旗(ホップ空・未知ホップ・非ビール)を見る
+  - **奈良醸造・Blacktide Brewingを足した(2026-12-21、ユーザー依頼)**: Shopify以外の公式サイトの2例目・3例目(WordPress製)。構造が新しいサイトだったので、収集関数(`collect_nara_list`/`collect_blacktide_rest`)・
+    更新点検(`refresh_*`)・月次監査の未登録検査(`audit_catalog.UNREGISTERED_CHECKS`)・総チェック(`coverage_check.check_nara`/`check_blacktide`)を足した。**総チェックのB2(登録後の食い違い)は、
+    サイト側の更新日(奈良=サイトマップのlastmod、Blacktide=REST APIのmodified)が取り込み日(`NARA_IMPORT_DATE`/`BLACKTIDE_IMPORT_DATE`=2026-12-21)より後の銘柄だけ読み直して比べる**
+    (取り込み前から更新日が古い銘柄は、取り込み時に読んだ値と同じはずなので、毎回全件を読み直さない=サイトに負担をかけない)。日々のサイトへのリクエストは、
+    通常は奈良=サイトマップ1+新作の個別ページ、Blacktide=REST一覧1(+分類語1)+新作の個別ページで、更新点検の読み直しは両方とも1回20ページまで。
+    **ホップ欄の整形を収集先共通の`normalize_hop_row`/`hop_row_names`にした**(括弧つきの加工品・行替え・ゼロ幅文字・「Mt. Hood」の誤分割の修正を含む。既存の収集先の保存データ(1767件)に当てて差が出ないことを確認済み:
+    旧コードで割れた「Mt. Hood」2件だけが直る)。`HOP_NAME_FIXES`にBlacktide・奈良の綴りゆれを追加した(Hüll Melon・Simocoe・Cenntenial・Equanot Cryo・BRU-1・Ishinomai Cascade等。実物のページに出た表記だけ)。
+    スタイル分類に`Belgo`(奈良の看板スタイル American-Belgo-Style Ale=13銘柄)と`Dortmunder`を足した(`style_class.py`)
 
 ## 月次監査（scripts/audit_catalog.py）
 

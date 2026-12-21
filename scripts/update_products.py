@@ -268,6 +268,19 @@ HOP_NAME_FIXES = {
     # Freestyle HopsのTropical Fusion(Riwaka・Southern Cross・Motuekaの区画混植ブレンド)のSubZero Hop Kief。WCB Tropical Punchの表記に揃える
     "Tropical Fusion SubZero Kief": "Tropical Fusion Kief",
     "Styrian Golding Hops": "Savinjski Golding",  # Societe The Debutante(2026-12-21)。"Styrian Golding"の後ろに一般語のHopsが付いただけ
+    # 2026-12-18 奈良醸造・Blacktide Brewingの追加(蔵元のホップ欄の綴りゆれ。どれも同じ蔵元の別のページに正しい綴りがある)
+    "Hüll Melon": "Huell Melon", "Hull Melon": "Huell Melon",  # チャートはHuell Melon。放置すると「melon」が副原料の語に当たって捨てられる
+    "Hallertau Hersbrucker": "Hersbrucker Spat",  # Hersbrucker(Spät)の別称。チャートはHersbrucker Spat
+    "Hallertau Tradition": "Hallertauer Tradition",
+    "Sapher": "Saphir", "Simocoe": "Simcoe", "Laral": "Loral", "Cenntenial": "Centennial",
+    "Mandarina Babaria": "Mandarina Bavaria", "Mandarin Bavaria": "Mandarina Bavaria",
+    "Mandarine Barvaria": "Mandarina Bavaria", "Mandarine Bavaria": "Mandarina Bavaria",
+    "Nelson CGX": "Nelson Sauvin CGX",  # 「Nelson」=Nelson Sauvin(上の"Nelson"と同じ扱い)
+    "Equanot Cryo": "Ekuanot Cryo",  # 上の"Equanot"と同じ綴りミス
+    "Cryopop": "Cryo Pop", "Cryopop Cryo": "Cryo Pop",  # 「Cryopop(Cryo)」。Cryo PopはYakima Chiefの製品名で、Cryoを重ねて書いた表記
+    "BRU-1": "Bru-1", "Bu-1": "Bru-1", "BRU-1 Lupomax": "Bru-1 Lupomax", "Brur-1 Lupomax": "Bru-1 Lupomax",  # Blacktideの大多数の表記はBru-1
+    "ADHA1631": "ADHA 1631", "Adha218": "ADHA 218",  # 試験コード。WCBの「ADHA 1631」(KNOWN_UNRESOLVED_HOPS)と同じ書き方に揃える
+    "Ishinomai Cascade": "Ishinomaki Cascade",  # 石巻市で栽培されたCascade(ALL DAY PROST!)。蔵元の綴りミス
 }
 
 # 区切り文字が抜けて1語になっている記載(Vertereの入力ミス)を、複数のホップに展開する
@@ -1130,7 +1143,9 @@ WCB_ADJUNCT_RE = re.compile(
     r"elderflower|rhubarb|cucumber|watermelon|melon|figs?|raisins?|apricot|a[cç]a[ií]|agave|maple|caramel|biscuits?|"
     r"marshmallows?|candy|praline|flavou?ring|juniper|cedar|sudachi|dekopon|ao-?mikan|zakuro|kuromitsu|kinako|"
     r"pi[ñn]a|durazno|maracuy[aá]|\w*currants?|prickly\s*pear|sichuan|phantasm|clean\s*fusion|powder|tart|sweet|roasted|"
-    r"toasted|raw|malted|flaked|dried|beans?|nibs?|merlot|koshu|muscat|delaware|potat\w*)\b", re.I)
+    r"toasted|raw|malted|flaked|dried|beans?|nibs?|merlot|koshu|muscat|delaware|potat\w*|"
+    # 2026-12-18 奈良醸造・Blacktideのホップ欄に紛れ込んだ副原料・麦芽名(蔵元の入力ミス。Blacktide「Rice」「Sakekasu, Komekoj, Cedar」、奈良「Munich, Vienna, Pilsner Malt」)
+    r"rice|sake\s?kasu|koji|komekoj\w*|hyuganatsu|malts?|munich|vienna|pilsner|spitz|melanoidin|carafa|caramunich|carapils)\b", re.I)
 
 
 def _wcb_split_tokens(seg: str) -> list[str]:
@@ -1179,7 +1194,8 @@ def wcb_hops(raw: str) -> list[str]:
     text = re.sub(r"\s+", " ", (raw or "").translate(WCB_TRANSLATE).replace("\xa0", " ")).strip()
     text = re.sub(r"^w\s*/\s*", "", text, flags=re.I)
     segments = []
-    for sent in (s for s in re.split(r"\.\s+|;|\n", text) if s.strip()):
+    # 文の区切りの「. 」で割る。ただしホップ名の「Mt. Hood」の「Mt.」は割らない(2026-12-18、Blacktide KESENNUMA HITOTOKI)
+    for sent in (s for s in re.split(r"(?<!\bMt)\.\s+|;|\n", text) if s.strip()):
         leadins = list(WCB_LEADIN_RE.finditer(sent))
         segments.append((bool(leadins), sent[leadins[-1].end():] if leadins else sent))
     if any(has_leadin for has_leadin, _ in segments):
@@ -1316,10 +1332,472 @@ def collect_wcb_list(source: dict, known_ids: set, backfill: bool) -> list[dict]
     return records
 
 
+# ---------------------------------------------------------------------------
+# 奈良醸造(narabrewing.com)と Blacktide Brewing(blacktidebrewing.com)。2026-12-18追加(ユーザー依頼「追加ブルワリーは以下」)。
+# どちらも蔵元自身のWordPressサイトで、ホップ・度数・スタイルは各ビールのページに蔵元が書いている(ホップの根拠は蔵元の記載だけ)。
+# 2026-12-18の実測: 奈良醸造222銘柄(販売中38、残りは「出荷終了」の過去分)、Blacktide 330銘柄(WP REST API=カスタム投稿タイプ beers)。
+# どちらもCloudflare等のボット確認は無く、robots.txtはwp-adminだけを禁止。手元のPCからもGitHubのIPからも、サイトマップ・個別ページ・
+# (Blacktideは)WP REST APIとも200で読めた。小規模サイトなので、1ページ/1.2秒以上の間隔を守る(REQUEST_DELAY)。
+#
+# 蔵元のホップ欄は書き方がまちまちなので、先に normalize_hop_row で形をそろえてから、West Coast Brewing用に磨いた wcb_hops に渡す
+# (加工品の語・ロット記号・副原料の除去は共通)。ホップ欄が空でもホップ無し(N/A)でもなく、副原料や麦芽名だけが書かれているとき
+# (蔵元のページの入力ミス。例: 奈良醸造Faustは「HOPS」欄が麦芽名で「MALTS」欄がLiberty、Blacktide ALBUSは「MALT」欄がPacifica)は、
+# 同じページの他の欄にあるアロマチャート収録のホップ名を拾う。推測ではなく、蔵元が同じページに書いた語を拾うだけ。
+# ---------------------------------------------------------------------------
+BREWERY_INVISIBLE_RE = re.compile(r"[\u200b-\u200d\u2060\ufeff]")
+# 蔵元の綴りミス(Luplin/Lupomaax/Crgx)を正しい加工品の語に直す。Terpene(s)=テルペン添加(チャートには無い加工品なので品種名の後ろに付けたまま残す)
+BREWERY_FORM_FIXES = {"luplin": "Lupulin", "lupomaax": "Lupomax", "crgx": "CGX", "terpenes": "Terpene", "terpene": "Terpene"}
+HOP_ROW_NONE_RE = re.compile(r"^[\s\-–—ーｰ./・]*$|^n\s*/\s*a$|^none$|^なし$", re.I)  # 空・「ー」・「N/A」=ホップ無し(奈良醸造のSAKE YEAST BEER等)
+_HOP_ROW_PAREN_RE = re.compile(r"\s*[(（]\s*([^()（）,、]{1,24}?)\s*(?:[)）]|(?=[,、]|$))")  # 閉じ括弧の無い「El Dorado(Incognito」も拾う
+# Blacktideがホップ欄に書く製品名で、品種ではない(Gose・Stout等の副原料の多いビールの欄に入っている。香りの出典が未確認)。
+# ビール以外の札(Hard Tea等)が付いた投稿に「実際のホップ」があるかの判定で、これだけの投稿は実際のホップ無しとして扱う
+HOP_ROW_NON_VARIETY = {"Hopflow"}
+
+
+def _hop_row_paren(m) -> str:
+    """「NAME(FORM)」→「NAME FORM」。括弧の中が加工品の語(Cryo/CGX/Incognito…)のときだけ名前の後ろに付け、それ以外の注記は捨てる。
+    括弧の直後が空白+英字なら、そこでホップが切れている(「Motueka(CGX) Galaxy」=2つ)ので区切りを入れる。名前の無い括弧(「Strata, (Crgx)」)は捨てる。"""
+    key = m.group(1).strip().lower()
+    form = BREWERY_FORM_FIXES.get(key) or next((w for w in WCB_FORM_WORDS.split("|") if w.lower() == key), "")
+    before = m.string[:m.start()].rstrip()
+    orphan = not before or before[-1] in ",、"
+    sep = ", " if re.match(r"\s+[A-Za-z]", m.string[m.end():]) else ""
+    return (f" {form}" if form and not orphan else "") + sep
+
+
+def _is_wrapped_hop_name(prev_line: str, next_line: str) -> bool:
+    """カンマの無い行替えの前後が、1つのホップ名の折り返しか。前の行の最後の項目と次の行の最初の項目をつないだ名前(加工品の語を除いた品種名)が
+    アロマチャートにあれば折り返し(「Kohia⏎Nelson」=Kohia Nelson、「Pacific⏎Sunrise(CGX)」=Pacific Sunrise CGX)、無ければ別のホップ
+    (カンマ抜けの「Motueka(CGX)⏎Galaxy(Terpenes)」「Centennial⏎Amarillo」)。2026-12-21、Blacktideの330件の実物で両方の書き方を確認した"""
+    a = re.split(r"[,、]", prev_line)[-1].strip()
+    b = re.split(r"[,、]", next_line)[0].strip()
+    if not a or not b:
+        return False
+    joined = _HOP_ROW_PAREN_RE.sub(_hop_row_paren, f"{a} {b}")
+    base = re.sub(rf"\s+(?:{WCB_FORM_WORDS})$", "", joined.strip(), flags=re.I)
+    return normalize_hop(base) in set(_hop_tables()[1].values())
+
+
+def _join_hop_row_lines(text: str) -> str:
+    """ホップ欄の行替えを整理する。行末がカンマなら区切り、名前の途中の折り返しなら空白でつなぎ、それ以外(カンマ抜け)は区切りにする"""
+    lines = [ln.strip() for ln in re.split(r"[ \t]*\r?\n[ \t]*", text) if ln.strip()]
+    if not lines:
+        return ""
+    out = lines[0]
+    for nxt in lines[1:]:
+        if re.search(r"[,、]\s*$", out):
+            out += " " + nxt
+        elif _is_wrapped_hop_name(out, nxt):
+            out += " " + nxt
+        else:
+            out += ", " + nxt
+    return out
+
+
+def normalize_hop_row(raw: str) -> str:
+    """蔵元のホップ欄(1つの欄の文字列)を、wcb_hops が読める形にそろえる。行替えは名前の折り返しか区切りか見分けて整理し(_join_hop_row_lines)、
+    スラッシュは区切り、全角括弧は半角、「NAME(FORM)」は「NAME FORM」。見えない文字(ゼロ幅スペース。奈良醸造Arrivalのホップ欄の先頭に2個入っている)は除く。"""
+    t = BREWERY_INVISIBLE_RE.sub("", raw or "").replace("　", " ").strip()
+    t = re.sub(r"\bPink\s*\(\s*ID-?\s*158\s*\)", "ID158", t, flags=re.I)  # Blacktide ONE MORE MOMENT。ID158はWCBの記載と同じ試験コード(KNOWN_UNRESOLVED_HOPS)
+    t = _join_hop_row_lines(t)
+    t = re.sub(r"\s+/\s+", ", ", t)  # 「Mosaic / Galaxy / Merkur」
+    return _HOP_ROW_PAREN_RE.sub(_hop_row_paren, t)
+
+
+def hop_row_names(raw: str, rescue_rows=()) -> list[str]:
+    """蔵元のホップ欄 -> ホップ名のリスト。欄が空・ホップ無しの記号なら空。副原料や麦芽名だけで1つもホップが読めないときだけ、
+    rescue_rows(同じページの他の欄)からアロマチャート収録のホップ名を拾う(CrystalはホップにもCrystal麦芽にもあるので拾わない)。"""
+    if HOP_ROW_NONE_RE.match((raw or "").strip()):
+        return []
+    text = normalize_hop_row(raw)
+    if HOP_ROW_NONE_RE.match(text):
+        return []
+    names = wcb_hops(text)
+    if names:
+        return names
+    chart = set(_hop_tables()[1].values())
+    for row in rescue_rows:
+        for n in wcb_hops(normalize_hop_row(row)):
+            if n in chart and n != "Crystal" and n not in names:
+                names.append(n)
+    return names
+
+
+def one_line(html_fragment: str) -> str:
+    return re.sub(r"\s+", " ", strip_tags(html_fragment or "")).strip()
+
+
+def japanese_paragraphs(paragraphs: list[str]) -> list[str]:
+    """英訳が併記されたページでは日本語の段落だけを残す(非ASCIIが2割を超える段落。1つも無ければそのまま)。Vertereと同じ基準。"""
+    jp = [t for t in paragraphs if sum(1 for ch in t if ord(ch) > 127) > len(t) * 0.2]
+    return jp or paragraphs
+
+
+def brewery_abv(text: str) -> str:
+    m = re.search(r"(\d+(?:\.\d+)?)\s*[%％]", text or "")
+    return f"{float(m.group(1)):g}%" if m else "-"
+
+
+# --- 奈良醸造 ---------------------------------------------------------------
+# 一覧は /beer の1ページに全銘柄が載るが、更新日つきで全銘柄のURLが取れるサイトマップ(WP標準。71KB=1リクエスト)を使う。
+# 個別ページ(/beer/<slug>)のCSSクラス(beername / beerstyle / beer-stat-label+beer-stat-value / beercopyjp)から読む。
+NARA_STAT_RE = re.compile(r'<div class="beer-stat-label">(.*?)</div>\s*<div\s+class="beer-stat-value[^"]*">(.*?)</div>', re.S)
+NARA_STYLE_KEEP_UPPER = {"IPA", "DIPA", "TIPA", "NEIPA", "IPL", "APA", "ESB", "NZ", "US", "UK"}
+NARA_REFRESH_MAX = 20  # 1回の実行で読み直す登録済みページの上限(サイト全体の一括修正で更新日が揃って動いたときの歯止め)
+NARA_NEW_MAX = 30  # 通常実行で新規登録する上限(更新日の新しい順。取りこぼしの一括補充は BACKFILL_SOURCES=nara)
+
+
+def nara_style(raw: str) -> str:
+    """奈良醸造のスタイル欄 -> 保存するスタイル。蔵元の記載は全部大文字/混在とページごとにまちまちなので、全部大文字の行だけ
+    単語の頭を大文字にそろえる(IPA等の略語はそのまま)。「w/ 副原料」の部分も蔵元の記載どおり残す。
+    「UNDER REVIEW」はスタイル未定の意味(Quo Vadisの5回分)なので空にする。"""
+    s = BREWERY_INVISIBLE_RE.sub("", raw or "")
+    s = re.sub(r"\s+", " ", s.replace("ｗ/", "w/").replace("W/", "w/")).strip()
+    s = re.sub(r"\bw/\s*", "w/ ", s).strip()
+    if re.fullmatch(r"(?i)under review", s):
+        return ""
+    def word(w: str) -> str:
+        if w == "w/" or w in NARA_STYLE_KEEP_UPPER:
+            return w
+        return "-".join(p.capitalize() for p in w.split("-"))
+
+    letters = re.sub(r"[^A-Za-zÀ-ÿ]", "", s.replace("w/", ""))
+    if letters and letters == letters.upper():
+        s = " ".join(word(w) for w in s.split(" "))
+    else:
+        # 大小が混在する行でも、「Belgian Wit w/ TACHIBANA」のように「w/」の後ろの副原料だけ全部大文字なら頭だけ大文字にそろえる
+        # (同じ「Belgian Wit w/ Tachibana」と綴りが割れて、別のスタイルに見えるのを避ける)。SMaSH等、頭の部分は触らない
+        head, sep, tail = s.partition("w/ ")
+        if sep:
+            s = head + sep + " ".join(word(w) if len(w) > 3 and w.isalpha() and w == w.upper() else w for w in tail.split(" "))
+    return s
+
+
+def parse_nara_page(page: str, url: str, source_key: str, brewery: str):
+    """奈良醸造の個別ページ(/beer/<slug>) -> レコード。名前が読めなければNone。"""
+    name_m = re.search(r'<h2 class="beername[^"]*">(.*?)</h2>', page or "", re.S)
+    name = one_line(name_m.group(1)) if name_m else ""
+    if not name:
+        return None
+    style_m = re.search(r'<div class="beerstyle">(.*?)</div>', page, re.S)
+    stats = {one_line(k).upper(): v for k, v in NARA_STAT_RE.findall(page)}
+    rescue = [one_line(stats.get(label, "")) for label in ("MALTS", "OTHERS")]
+    tag_m = re.search(r'<div class="beershortcopy[^"]*">(.*?)</div>', page, re.S)
+    body_m = re.search(r'<div class="beer-stat-value beercopyjp">(.*?)</div>', page, re.S)  # MORE INFORMATIONの枠(beerfreespace)は別のクラス
+    paras = [one_line(p) for p in re.findall(r"<p[^>]*>(.*?)</p>", body_m.group(1), re.S)] if body_m else []
+    description = " ".join(x for x in [one_line(tag_m.group(1)) if tag_m else ""] + japanese_paragraphs([p for p in paras if p]) if x)
+    img_m = re.search(r'<meta property="og:image" content="([^"]+)"', page)
+    return {
+        "id": f"{source_key}-{handle_from_url(url)}",
+        "name": name,
+        "brewery": brewery,
+        "style": nara_style(one_line(style_m.group(1))) if style_m else "",
+        "abv": brewery_abv(one_line(stats.get("ABV", ""))),
+        "hops": hop_row_names(strip_tags(stats.get("HOPS", "")), rescue),
+        "url": url,
+        "image": img_m.group(1) if img_m else "",
+        "description": description,
+        "source": source_key,
+    }
+
+
+def nara_slug_entries(source: dict) -> dict:
+    """全銘柄の {slug: 最終更新日 'YYYY-MM-DD'}。サイトマップ(更新日つき。1リクエスト)を先に試し、読めなければ一覧ページ(/beer)の
+    リンクで代替する(更新日は空になる)。収集・更新点検・総チェックが共通で使う。"""
+    base = source["base_url"]
+    xml = fetch_url(base + source["sitemap_path"])
+    time.sleep(REQUEST_DELAY)
+    entries = {}
+    for m in re.finditer(r"<loc>\s*([^<\s]+)\s*</loc>\s*<lastmod>\s*([^<\s]+)\s*</lastmod>", xml or ""):
+        sm = re.match(r"^https?://[^/]+" + re.escape(source["beer_path"].rstrip("/")) + r"/([^/?#]+)/?$", m.group(1))
+        if sm:
+            entries[sm.group(1)] = m.group(2)[:10]
+    if entries:
+        return entries
+    print("  [note] sitemap not readable; falling back to the links on the list page (no update dates)", file=sys.stderr)
+    page = fetch_url(base + source["list_path"])
+    time.sleep(REQUEST_DELAY)
+    for m in re.finditer(r'href="' + re.escape(base) + re.escape(source["beer_path"].rstrip("/")) + r'/([^"/?#]+)/?"', page or ""):
+        entries.setdefault(m.group(1), "")
+    return entries
+
+
+def nara_page_url(source: dict, slug: str) -> str:
+    return f"{source['base_url']}{source['beer_path']}{slug}"
+
+
+def nara_in_scope(rec: dict) -> bool:
+    """登録対象か(ビール以外=ハードセルツァー等は登録しない)。収集・更新点検・総チェックが同じ判定を使う。
+    2026-12-18の時点で奈良醸造の222銘柄はすべてビール(日本酒酵母ビール・カクテルをイメージしたビール・グラフも含む)。"""
+    return not NON_BEER_STYLE_RX.search(rec.get("style", ""))
+
+
+NARA_UNREGISTERED_READ_MAX = 40  # 未登録の銘柄がこれを超えて並んでいたら、ページは読まずに全部を取りこぼしとして数える(大きな抜けなので判定は不要)
+
+
+def nara_unregistered(source: dict, known_ids: set):
+    """({slug: 更新日}, サイトにあって未登録の銘柄[{slug,modified}])。未登録の銘柄は個別ページを読んで登録時と同じ判定(nara_in_scope)にかけ、
+    本当にビール以外なら取りこぼしに数えない(数えると、除外した銘柄を毎回「未登録」と報告し続ける)。月次監査・総チェックが使う。"""
+    key = source["source_key"]
+    entries = nara_slug_entries(source)
+    if not entries:
+        raise RuntimeError(f"{key}: no beers listed by the sitemap or the list page; cannot verify completeness")
+    unknown = [s for s in sorted(entries, key=lambda s: (entries[s], s), reverse=True) if f"{key}-{s}" not in known_ids]
+    missing = []
+    for n, slug in enumerate(unknown):
+        if n < NARA_UNREGISTERED_READ_MAX:
+            url = nara_page_url(source, slug)
+            page = fetch_url_retry(url)
+            time.sleep(REQUEST_DELAY)
+            rec = parse_nara_page(page, url, key, source["brewery"]) if page else None
+            if rec is not None and not nara_in_scope(rec):
+                continue
+        missing.append({"slug": slug, "modified": entries[slug]})
+    return entries, missing
+
+
+def collect_nara_list(source: dict, known_ids: set, backfill: bool) -> list[dict]:
+    """サイトマップで全銘柄を見て、未登録の銘柄の個別ページだけ読む。通常実行は更新日の新しい順に最大NARA_NEW_MAX件。
+    過去分の取り込みは BACKFILL_SOURCES=nara(222銘柄を1.2秒間隔で読むので約6分。addedは個別ページ(JSON-LD)の公開日にして、
+    取り込み直後に全件へNEWバッジが付くのを避ける。公開日が読めない銘柄があれば失敗させる)。補充はid(slug)指定の BACKFILL_ONLY=<slug,...> も使える。"""
+    key = source["source_key"]
+    only = {s.strip() for s in os.environ.get("BACKFILL_ONLY", "").split(",") if s.strip()}
+    entries = nara_slug_entries(source)
+    print(f"  {len(entries)} beer(s) listed in the sitemap.")
+    if not entries:
+        raise RuntimeError(f"no beers found for {source['base_url']}; site down or sitemap/list layout changed")
+    todo = [s for s in sorted(entries, key=lambda s: (entries[s], s), reverse=True)
+            if f"{key}-{s}" not in known_ids and (not only or s in only or f"{key}-{s}" in only)]
+    if not backfill:
+        todo = todo[:NARA_NEW_MAX]
+    records = []
+    for n, slug in enumerate(todo, 1):
+        url = nara_page_url(source, slug)
+        page = fetch_url_retry(url)
+        time.sleep(REQUEST_DELAY)
+        rec = parse_nara_page(page, url, key, source["brewery"]) if page else None
+        if not rec:
+            print(f"  [warn] could not read {url} - skipped (will retry next run)", file=sys.stderr)
+            continue
+        if not nara_in_scope(rec):
+            print(f"  [skip] {slug}: not a beer ({rec['style']})", file=sys.stderr)
+            continue
+        published = parse_wcb_published(page)
+        if backfill and not published:
+            raise RuntimeError(f"no publication date for {slug}; refusing to backfill with today's date (it would flood the list with NEW badges)")
+        rec["added"] = published if backfill else str(date.today())
+        rec["image"] = thumbnail_if_exists(rec["image"], source_image_sizes(source))
+        records.append(rec)
+        if backfill and n % 25 == 0:
+            print(f"  ... {n}/{len(todo)} beers fetched", flush=True)
+    records.sort(key=lambda r: r["added"])
+    return records
+
+
+# --- Blacktide Brewing ------------------------------------------------------
+# WP REST API(カスタム投稿タイプ beers)で全投稿のid・slug・公開日・更新日・スタイル(分類語)を取り、個別ページ(/beers/<slug>/)の
+# <div class="content">(《MALT》《HOP》《SPECIAL》の段落・ABV行・説明文)とswiperの先頭画像(ラベル)から読む。
+# ページ本文にスタイルの記載は無く、スタイルの情報源はREST APIの分類語(style)だけ。REST本文(content.rendered)は空。
+# 一覧ページ(/beers/page/N/)は並びが日付順でなく、/beers/feed/ は更新が止まっているので、一覧の列挙には使わない。
+BLACKTIDE_COCKTAIL_TERMS = {"michelada"}  # ビールのカクテル(トマト・ライム・塩)。ホップ欄はHopflowだけで、ビールのスタイルではないので対象外
+BLACKTIDE_REFRESH_MAX = 20
+BLACKTIDE_NEW_MAX = 30
+
+
+def blacktide_scope(style_text: str, hops: list[str]):
+    """(登録するか, 保存するスタイル)。分類語がビール以外(Hard Seltzer / Hard Tea / Michelada。NON_BEER_STYLE_RXと同じ語)でも、
+    ホップ品種を実際に書いているなら札の付け間違い(KESENNUMA PRIDE SPECTRUMはHard Tea札だが、ホップ欄はMosaic・Citra・Simcoe等)として
+    登録し、あてにならないスタイルは空にする。ホップが無い/Hopflowだけの投稿(TEA TIME・CORAL SPARK・CERVEZA AMIGO等)は対象外。"""
+    nonbeer = bool(NON_BEER_STYLE_RX.search(style_text)) or style_text.strip().lower() in BLACKTIDE_COCKTAIL_TERMS
+    if not nonbeer:
+        return True, style_text
+    if [h for h in hops if h not in HOP_ROW_NON_VARIETY]:
+        return True, ""
+    return False, style_text
+
+
+def blacktide_style_terms(source: dict) -> dict:
+    """スタイルの分類語 {id: 名前}(REST APIの1リクエスト)。空なら失敗(スタイルの無い登録を作らない)。"""
+    raw = fetch_url(f"{source['base_url']}/wp-json/wp/v2/{source.get('taxonomy', 'style')}?per_page=100&_fields=id,name")
+    time.sleep(REQUEST_DELAY)
+    try:
+        rows = json.loads(raw) if raw else []
+    except json.JSONDecodeError:
+        rows = []
+    if not rows:
+        raise RuntimeError(f"style terms returned nothing ({source['base_url']}); site down or API changed")
+    return {r["id"]: html.unescape(r["name"]).strip() for r in rows}
+
+
+def blacktide_rest_posts(source: dict, full: bool, orderby: str = "date") -> list[dict]:
+    """REST APIの投稿一覧(新しい順)。full=Falseは先頭30件(1リクエスト)、Trueは全件(100件/ページ)。
+    orderby=modified なら更新が新しい順(登録済みの更新点検用)。"""
+    base, per_page = source["base_url"], (100 if full else 30)
+    posts, page = [], 1
+    while True:
+        url = (f"{base}/wp-json/wp/v2/{source['post_type']}?per_page={per_page}&page={page}&orderby={orderby}&order=desc"
+               f"&_fields=id,slug,link,title,date,modified,style")
+        raw, headers = fetch_url_with_headers(url)
+        time.sleep(REQUEST_DELAY)
+        if not raw:
+            break
+        try:
+            batch = json.loads(raw)
+        except json.JSONDecodeError:
+            print(f"  [warn] could not parse JSON from {url}", file=sys.stderr)
+            break
+        for r in batch:
+            posts.append({"id": r["id"], "slug": r["slug"], "link": r["link"], "title": one_line(r["title"]["rendered"]),
+                          "date": (r.get("date") or "")[:10], "modified": (r.get("modified") or "")[:10],
+                          "style_ids": r.get("style") or []})
+        total_pages = int(headers.get("X-WP-TotalPages", "1") or 1) if headers else 1
+        if not full or page >= total_pages or not batch:
+            break
+        page += 1
+    return posts
+
+
+def parse_blacktide_page(page: str):
+    """個別ページ -> {abv, hops, image, description}。<div class="content"> が無ければNone。"""
+    m = (re.search(r'<div class="content">(.*?)</div>\s*<!--\s*/\.content\s*-->', page or "", re.S)
+         or re.search(r'<div class="content">(.*?)</div>', page or "", re.S))
+    if not m:
+        return None
+    block = m.group(1)
+    tag_m = re.search(r"<h5[^>]*>(.*?)</h5>", block, re.S)
+    rows, abv, desc_parts = {}, "-", [one_line(tag_m.group(1))] if tag_m else []
+    for para in re.findall(r"<p[^>]*>(.*?)</p>", block, re.S):
+        text = strip_tags(para).replace("　", " ").strip()
+        label = re.match(r"^《\s*(MALT|HOP|SPECIAL)\s*》\s*(.*)$", text, re.S | re.I)
+        if label:
+            rows[label.group(1).upper()] = label.group(2).strip()
+        elif re.match(r"^ABV\s*[:：]", text):
+            abv = brewery_abv(text)
+        elif text:
+            desc_parts.append(re.sub(r"\s*\n\s*", " ", text))
+    img_m = re.search(r'<li class="swiper-slide">\s*<img[^>]*\ssrc="([^"]+)"', page)
+    return {
+        "abv": abv,
+        "hops": hop_row_names(rows.get("HOP", ""), [rows.get("SPECIAL", ""), rows.get("MALT", "")]),
+        "image": img_m.group(1) if img_m else "",
+        "description": " ".join(x for x in desc_parts if x),
+    }
+
+
+def blacktide_record(source: dict, post: dict, terms: dict, page: str):
+    """REST APIの1件 + 個別ページのHTML -> (レコード, 理由)。レコードがNoneのとき、理由は 'parse'(ページの形が違う)か
+    'non-beer: ...'(対象外。blacktide_scope)。登録時・更新点検・総チェックが同じ判定を使う。"""
+    parsed = parse_blacktide_page(page)
+    if parsed is None:
+        return None, "parse"
+    style_text = next((terms[i] for i in post["style_ids"] if i in terms), "")
+    if style_text and style_text == style_text.lower():
+        style_text = style_text.title()  # 分類語の「kolsch」
+    ok, style = blacktide_scope(style_text, parsed["hops"])
+    if not ok:
+        return None, f"non-beer: {style_text}"
+    key = source["source_key"]
+    return {"id": f"{key}-{post['id']}", "name": post["title"], "brewery": source["brewery"], "style": style,
+            "abv": parsed["abv"], "hops": parsed["hops"], "url": post["link"], "image": parsed["image"],
+            "description": parsed["description"], "source": key}, ""
+
+
+def thumbnail_if_exists(url: str, sizes=("150x150",)) -> str:
+    """WordPressが作る縮小画像(原本のファイル名に「-150x150」のように大きさを付けたもの)が実在すれば、そのURL。sizesの先頭から順に
+    HEADで確かめ、最初に見つかった大きさを使う。どれも無ければ原本のまま。画像でない拡張子(gif等)は触らない。
+    Blacktideのラベル画像は原本が20KB〜13MBのPNG(2026-12-21実測、330件のうち1.9MB・13MBのものがある)で、一覧の52px表示にそのまま使うと重い
+    (蔵元のサーバーにも負担)。縮小版は2〜52KB。画面側は object-fit:cover で正方形に切るので、150x150(中央を正方形に切り抜いた画像)でも
+    一覧の見え方はほぼ同じ。奈良醸造の画像は正方形(Instagram用)で、300x300(55〜123KB)と150x150(15〜33KB)の両方がある(原本は14〜440KB)。
+    300x300は元の画像が正方形でないと作られない(ラベルが縦長のBlacktideには無い)ので、収集先ごとに update_sources.json の image_sizes で指定する。"""
+    m = re.match(r"^(.*)\.(png|jpe?g|webp)$", url or "", re.I)
+    if not m:
+        return url
+    for size in sizes:
+        candidate = f"{m.group(1)}-{size}.{m.group(2)}"
+        try:
+            req = Request(quote(candidate, safe="%/:?&=+,;#@!$'()*~-_.[]"), headers={"User-Agent": USER_AGENT}, method="HEAD")
+            with urlopen(req, timeout=20) as resp:
+                ok = resp.status == 200
+        except (HTTPError, URLError, OSError):
+            ok = False
+        time.sleep(REQUEST_DELAY)
+        if ok:
+            return candidate
+    return url
+
+
+def source_image_sizes(source: dict) -> tuple:
+    """収集先の縮小画像の大きさ(update_sources.json の image_sizes。無ければ150x150だけ)。"""
+    return tuple(source.get("image_sizes") or ("150x150",))
+
+
+def collect_blacktide_rest(source: dict, known_ids: set, backfill: bool) -> list[dict]:
+    """REST APIの投稿一覧(通常は新しい順に30件、BACKFILL_SOURCES=blacktideなら全330件)から未登録の投稿を見つけ、個別ページを読む。
+    ビール以外(blacktide_scope)は登録しない。過去分の added はREST APIの公開日(NEWバッジの洪水を避ける)。
+    全件の取り込みは個別ページを約330回、1.2秒間隔で読むので約7分(画像の縮小版の確認で+約7分)。補充は BACKFILL_ONLY=<id か slug,...> も使える。"""
+    key = source["source_key"]
+    only = {s.strip() for s in os.environ.get("BACKFILL_ONLY", "").split(",") if s.strip()}
+    posts = blacktide_rest_posts(source, full=backfill)
+    print(f"  {len(posts)} post(s) read from the REST list.")
+    if not posts:
+        raise RuntimeError(f"REST list returned no posts ({source['base_url']}); site down or API changed")
+    todo = sorted((p for p in posts if f"{key}-{p['id']}" not in known_ids
+                   and (not only or str(p["id"]) in only or p["slug"] in only or f"{key}-{p['id']}" in only)),
+                  key=lambda p: p["date"])
+    if not backfill:
+        todo = todo[-BLACKTIDE_NEW_MAX:]
+    if not todo:
+        return []
+    terms = blacktide_style_terms(source)
+    records = []
+    for n, post in enumerate(todo, 1):
+        page = fetch_url_retry(post["link"])
+        time.sleep(REQUEST_DELAY)
+        rec, why = blacktide_record(source, post, terms, page) if page else (None, "page not readable")
+        if rec is None:
+            if why.startswith("non-beer"):
+                print(f"  [skip] {post['slug']}: {why}")
+            else:
+                print(f"  [warn] could not read {post['link']} ({why}) - skipped (will retry next run)", file=sys.stderr)
+            continue
+        if backfill and not post["date"]:
+            raise RuntimeError(f"no publication date for {post['slug']}; refusing to backfill with today's date (it would flood the list with NEW badges)")
+        rec["added"] = post["date"] if backfill else str(date.today())
+        rec["image"] = thumbnail_if_exists(rec["image"], source_image_sizes(source))
+        records.append(rec)
+        if backfill and n % 25 == 0:
+            print(f"  ... {n}/{len(todo)} posts fetched", flush=True)
+    return records
+
+
+def blacktide_unregistered(source: dict, known_ids: set, posts: list | None = None):
+    """(全投稿, サイトにあって未登録の投稿)。ビール以外の札が付いた未登録の投稿は、ページを読んで登録時と同じ判定(blacktide_record)にかけ、
+    本当にビール以外なら取りこぼしに数えない。月次監査・総チェックが使う。postsを渡せば(総チェックが先に全件を取っているとき)再取得しない。"""
+    key = source["source_key"]
+    posts = posts if posts is not None else blacktide_rest_posts(source, full=True)
+    if not posts:
+        raise RuntimeError(f"{key}: REST list returned no posts; cannot verify completeness")
+    missing, terms = [], None
+    for post in posts:
+        if f"{key}-{post['id']}" in known_ids:
+            continue
+        terms = terms or blacktide_style_terms(source)
+        style_text = next((terms[i] for i in post["style_ids"] if i in terms), "")
+        if NON_BEER_STYLE_RX.search(style_text) or style_text.strip().lower() in BLACKTIDE_COCKTAIL_TERMS:
+            page = fetch_url_retry(post["link"])
+            time.sleep(REQUEST_DELAY)
+            rec, why = blacktide_record(source, post, terms, page) if page else (None, "page not readable")
+            if rec is None and why.startswith("non-beer"):
+                continue
+        missing.append(post)
+    return posts, missing
+
+
 # source.type -> 収集関数。「新しい収集先の追加」= update_sources.jsonに1件足す(構造が新しいサイトは
 # ここに収集関数を足す)。週次ワークフローは update_sources.json の全ソースを順に処理するので、
 # 登録すれば自動的に定期巡回の対象になる(type未登録のソースは警告して飛ばす)。
-COLLECTORS = {"wp_brewlog": collect_wp_brewlog, "wcb_list": collect_wcb_list}
+COLLECTORS = {"wp_brewlog": collect_wp_brewlog, "wcb_list": collect_wcb_list,
+              "nara_list": collect_nara_list, "blacktide_rest": collect_blacktide_rest}
 
 
 # 登録済み銘柄の更新(refresh_changes)用に、公式サイト系ソースの「ライブの現在の値」を返す関数。
@@ -1374,7 +1852,59 @@ def refresh_wcb_list(source: dict, stored: list[dict]) -> list[dict]:
     return live
 
 
-REFRESHERS = {"wp_brewlog": refresh_wp_brewlog, "wcb_list": refresh_wcb_list}
+def refresh_nara_list(source: dict, stored: list[dict]) -> list[dict]:
+    """奈良醸造: サイトマップの更新日が直近WP_MODIFIED_DAYS日以内の登録済み銘柄だけ、個別ページを読み直す(Vertereと同じ考え方。
+    サイトマップ1リクエストで全銘柄の更新日が分かるので、更新のないページには触れない)。サイトマップが読めず更新日が無いときは何も読み直さない。"""
+    key = source["source_key"]
+    entries = nara_slug_entries(source)
+    cutoff = str(date.today() - timedelta(days=WP_MODIFIED_DAYS))
+    # 更新日の新しいものから読む(上限を超えても、最近の修正から先に反映される)
+    recent = sorted((r for r in stored if (entries.get(r["id"][len(key) + 1:]) or "") >= cutoff),
+                    key=lambda r: entries[r["id"][len(key) + 1:]], reverse=True)
+    live = []
+    for rec in recent:
+        slug = rec["id"][len(key) + 1:]
+        if len(live) >= NARA_REFRESH_MAX:
+            print(f"  [note] {key}: more than {NARA_REFRESH_MAX} registered pages were modified recently; only the newest are read this run", file=sys.stderr)
+            break
+        url = nara_page_url(source, slug)
+        page = fetch_url_retry(url)
+        time.sleep(REQUEST_DELAY)
+        parsed = parse_nara_page(page, url, key, source["brewery"]) if page else None
+        if parsed:
+            live.append({k: parsed[k] for k in ("id", "name", "style", "abv", "hops", "description")})
+    return live
+
+
+def refresh_blacktide_rest(source: dict, stored: list[dict]) -> list[dict]:
+    """Blacktide: REST APIの更新日(modified)が直近WP_MODIFIED_DAYS日以内の登録済み投稿だけ、個別ページを読み直す(Vertereと同じ考え方。
+    一覧を更新が新しい順に取るので、窓の外に出た時点で打ち切れる)。蔵元は同じ投稿を別のバッチで使い回して書き換えることがある。"""
+    key = source["source_key"]
+    stored_ids = {r["id"] for r in stored}
+    posts = blacktide_rest_posts(source, full=False, orderby="modified")
+    if not posts:
+        raise RuntimeError(f"REST list (by modified) returned no posts ({source['base_url']}); site down or API changed")
+    cutoff = str(date.today() - timedelta(days=WP_MODIFIED_DAYS))
+    live, terms = [], None
+    for post in posts:
+        if post["modified"] < cutoff:
+            break
+        if f"{key}-{post['id']}" not in stored_ids:
+            continue
+        if len(live) >= BLACKTIDE_REFRESH_MAX:
+            print(f"  [note] {key}: more than {BLACKTIDE_REFRESH_MAX} registered posts were modified recently; the rest are read next run", file=sys.stderr)
+            break
+        terms = terms or blacktide_style_terms(source)
+        page = fetch_url_retry(post["link"])
+        time.sleep(REQUEST_DELAY)
+        rec, _why = blacktide_record(source, post, terms, page) if page else (None, "")
+        if rec:
+            live.append({k: rec[k] for k in ("id", "name", "style", "abv", "hops", "description")})
+    return live
+
+
+REFRESHERS = {"wp_brewlog": refresh_wp_brewlog, "wcb_list": refresh_wcb_list,
+              "nara_list": refresh_nara_list, "blacktide_rest": refresh_blacktide_rest}
 
 
 def backfill_requested(source_key: str) -> bool:
@@ -1533,6 +2063,13 @@ def main():
                     raise RuntimeError(f"unknown source type {source_type!r}: add a collector to COLLECTORS "
                                        f"in update_products.py")
                 backfill = backfill_requested(source_key)
+                if not backfill and not any(r.get("source") == source_key for r in data["products"]):
+                    # 登録済みの商品が1件も無い収集先(=update_sources.jsonに足した直後の初回)は、過去分の一括取り込みとして扱う。
+                    # 通常実行のままだと「更新が新しい順に最大30件」を addedに今日の日付で入れて、古い銘柄にNEWバッジが付き、
+                    # 以後も毎日30件ずつ同じことが続く。一括取り込みなら addedは各銘柄の公開日になる(2026-12-21、奈良醸造・Blacktide追加時に導入。
+                    # 収集先を足す=jsonに1件足すだけ、で初回の取り込みまで自動で済むようにした)
+                    backfill = True
+                    print(f"[{source['name']}] no registered products yet - treating this run as the initial full import")
                 print(f"[{source['name']}] collecting ({source_type}){' - FULL backfill' if backfill else ''}...")
                 for record in collector(source, known_ids, backfill):
                     if not record.get("hops"):
