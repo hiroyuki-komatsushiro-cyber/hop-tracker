@@ -1,29 +1,226 @@
 {
-  "date": "2026-12-20",
+  "date": "2026-12-21",
   "new_products": [
     {
-      "id": "kyoto-light-and-dark",
-      "name": "白黒つけがたい (Darkness in the light)",
-      "brewery": "Kyoto Brewing",
-      "style": "コーヒーへレス",
-      "abv": "5%",
+      "id": "set-50-dec-04",
+      "name": "定番＆限定 飲み比べ6本セット",
+      "brewery": "Pizza Port",
+      "style": "Imperial Coffee Porter",
+      "abv": "8%",
       "hops": [
-        "Saphir",
-        "Hallertauer Mittelfruher"
+        "Mt. Hood",
+        "Crystal",
+        "Nelson Sauvin",
+        "Motueka",
+        "Rakau",
+        "Simcoe",
+        "Simcoe Cryo",
+        "Simcoe HyperBoost",
+        "Chinook",
+        "Chinook CGX",
+        "Columbus",
+        "Columbus Cryo"
       ],
-      "url": "https://kyotobrewing.com/products/light-and-dark",
-      "image": "https://cdn.shopify.com/s/files/1/0259/1080/4560/files/1400_1700_d4d1dfa9-cd21-422b-a011-7833886092a3.png?width=400",
-      "description": "一見淡い色合いのラガーでありながら、しっかりと焙煎されたコーヒーの香ばしさが感じられるへレス。シンプルさに磨きのかかったラガーに低温でコーヒー豆を漬け込むことで、ラガーらしいクリーンな味わいに、豊かなコーヒーの風味、香りを乗せることができました。",
-      "source": "kyoto",
-      "added": "2026-12-20"
+      "url": "https://www.antenna-america.com/products/set-50-dec-04",
+      "image": "https://cdn.shopify.com/s/files/1/0464/5673/3857/files/set-50-dec-4.png?width=400",
+      "description": "①Pizza Port Swami's IPA (355ml)＋(473ml) / スワミズ アイピーエー1992年にピッツァポートが醸造設備を導入して以来人気を博している看板ビール。クラシカルなウエストコーストスタイルのIPAの良さをそのままに、ホップの爽やかなシトラス香とモルトのビスケットのようなほのかな甘みが心地よく、素晴らしくスッキリと飲みやすく後味はドライで南カリフォルニアの気候にマッチした仕上がり。スウォミーとはヒンズー教の賢者や学者を意味することばで「中心」や「心臓」のような意味あいもあるとか！？それだけこのビールがPizza Portにとって大事なポジションにあるということでしょう。",
+      "source": "antenna",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "set-50-dec-03",
+      "name": "新入荷5種飲み比べセット",
+      "brewery": "Societe",
+      "style": "IPA",
+      "abv": "7.1%",
+      "hops": [
+        "Saaz",
+        "Styrian Golding Hops",
+        "Mosaic",
+        "Simcoe",
+        "Cascade",
+        "Nelson Sauvin",
+        "Citra",
+        "Centennial"
+      ],
+      "url": "https://www.antenna-america.com/products/set-50-dec-03",
+      "image": "https://cdn.shopify.com/s/files/1/0464/5673/3857/files/set-50-dec-3.png?width=400",
+      "description": "①Societe The Debutante (355ml) / ザ デビュタンテSocieteのOld Worldシリーズのブロンドエール。Old Worldシリーズは、旧世界のヨーロッパのクラシックなビールスタイルや伝統的な醸造の歴史へのオマージュにサンディエゴのテイストを加えたシリーズ。ベルジャン酵母が生み出すビールごとのユニークな味わいを楽しめる。魅力的な焼き菓子やパンのスパイスが香るミディアムボディのベルジャンエール。キャラメルや焦がした砂糖のような味わいがある。ベルジャンスタイルのビールの特徴であるフルーティーなエステル香はあまりなく、味わいのベースはスムーズでドライ。スイーツとの相性も良く、Societeでは、リトルデビ－（Little Debbie）の愛称で呼ばれている。リトルデビ－はアメリカの人気お菓子のシリーズ名。　Debutanteとは初舞台を踏む女性のこと。このアンバーエールは創業後ブリュワリーをお披露目するパーティーでリリースされた。",
+      "source": "antenna",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "set-50-dec-02",
+      "name": "26th/27th/28th Anniversary 2024 Trio Pack",
+      "brewery": "Firestone Walker",
+      "style": "Firestone Walker",
+      "abv": "-",
+      "hops": [],
+      "url": "https://www.antenna-america.com/products/set-50-dec-02",
+      "image": "https://cdn.shopify.com/s/files/1/0464/5673/3857/files/set-50-dec-2.png?width=400",
+      "description": "Firestone Walker Anniversary Ale XXVI (355ml) / 26周年アニバーサリー エール【12/24出荷】Firestone Walker Anniversary Ale XXVII (355ml) / 27周年アニバーサリー エール【12/24出荷】Firestone Walker Anniversary Ale XXVIII (355ml) / アニバーサリーエール 28【12/24出荷】限定商品3種類が1本ずつ入った特殊3本入り内箱つき※バラで購入した場合はつきません※内箱デザインは予告なく変わる可能性があります",
+      "source": "antenna",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "set-50-dec-01",
+      "name": "＼ステッカー付／Green Cheek 新入荷6本セット",
+      "brewery": "Green Cheek",
+      "style": "DDH West Coast IPA",
+      "abv": "7.2%",
+      "hops": [
+        "Mosaic",
+        "Nelson Sauvin",
+        "Manilita",
+        "Citra",
+        "Riwaka"
+      ],
+      "url": "https://www.antenna-america.com/products/set-50-dec-01",
+      "image": "https://cdn.shopify.com/s/files/1/0464/5673/3857/files/set-50-dec-1.png?width=400",
+      "description": "①Green Cheek Fullness of the Dark Czech-Inspired Dark Lager (473ml) / フルネス オブザ ダークチェコでは「tmavé（トマヴェ）」と呼ばれる、文字通り「ダーク」を意味するスタイル。今回ご紹介するのは、そんなチェコのビール文化に着想を得て醸造したダークラガーです。香りにはトフィーの甘く香ばしいニュアンスと、焼きたての黒パンを思わせる豊かな香り。口に含むと穏やかな甘みが広がり、後半はトーストしたライ麦チップを思わせる風味とともに、フルボディながらもドライな後味へと続きます。季節を感じさせる、味わい深い一杯です。",
+      "source": "antenna",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "b047-c16160",
+      "name": "Primal Elements: Dragonfruit, Pineapple & Mango",
+      "brewery": "Firestone Walker",
+      "style": "Sour Ale",
+      "abv": "6%",
+      "hops": [],
+      "url": "https://www.antenna-america.com/products/b047-c16160",
+      "image": "https://cdn.shopify.com/s/files/1/0464/5673/3857/files/PrimalElementsDragonfruit_Pineapple_Mango.png?width=400",
+      "description": "フレンチオークのフーダーで熟成させた、鮮やかに輝くサワーエール。ドラゴンフルーツ、パイナップル、マンゴーが弾けるように広がり、華やかで豊かな果実味と、明るい酸味とキャンディのような甘みが繊細なバランスで調和しています。ベースビールはフレンチオークのフーダーで9ヶ月間熟成。木樽と野生酵母の影響を受けることで、角の取れたまろやかさと、洗練された酸味へと仕上がっています。そこに大量のパイナップル、マンゴー、ドラゴンフルーツを重ね、ビールと果実が一体化するほどに凝縮された味わいに。2025年のJapan Brewers Cupで入賞した実績を持つ「Primal Elements Blueberry & Marionberry」に続く人気シリーズの最新作。本能のままに楽しむ一杯。Go Primal!",
+      "source": "antenna",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "b047-c16169",
+      "name": "Primal Elements Blackberry Pomegranate",
+      "brewery": "Firestone Walker",
+      "style": "Sour Ale",
+      "abv": "6%",
+      "hops": [],
+      "url": "https://www.antenna-america.com/products/b047-c16169",
+      "image": "https://cdn.shopify.com/s/files/1/0464/5673/3857/files/PrimalElementsBlackberryPomegranate.png?width=400",
+      "description": "フレンチオークフーダー樽で長期熟成させたベルジャン・セゾン「Lil Opal」をベースに、バハ・カリフォルニア産のブラックベリーとワシントン州産のザクロを使用したサワーエール。時間をかけた発酵と果実の熟成により、幾重にも重なる複雑さと奥行きのある味わいに仕上がっています。国際的に評価の高い人気サワーシリーズの最新作。",
+      "source": "antenna",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "b079-c16035a",
+      "name": "Library of the Unknowns DDH West Coast IPA",
+      "brewery": "Green Cheek",
+      "style": "DDH West Coast IPA",
+      "abv": "7.2%",
+      "hops": [],
+      "url": "https://www.antenna-america.com/products/b079-c16035a",
+      "image": "https://cdn.shopify.com/s/files/1/0464/5673/3857/files/LibraryofUnknownsDDHWestCoastIPA.png?width=400",
+      "description": "「自分の知らないことを全部集めたら、図書館がいっぱいになるよ！」というのが、自分の無知を認めるときのお気に入りの言い回し。紙の本は眠気を誘うことも多いけれど……。世の中のすべてを知ることはできなくても、ひとつ確かなことがあります。それは、このビールがしっかりとした苦味、見事な透明感、そして豊かな樹脂のようなホップの風味を備えているということ。今回登場した新作は、ベリージャム、ピンクのフルーツキャンディ、レインボーシャーベット、フルーツサラダを思わせる香りと味わいが特徴。自信を持っておすすめできる、誇らしい仕上がりの一杯です。デリシャス！",
+      "source": "antenna",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "b079-c16034a",
+      "name": "Flooding the Receptors DDH Hazy IPA",
+      "brewery": "Green Cheek",
+      "style": "DDH Hazy IPA",
+      "abv": "6.8%",
+      "hops": [],
+      "url": "https://www.antenna-america.com/products/b079-c16034a",
+      "image": "https://cdn.shopify.com/s/files/1/0464/5673/3857/files/FloodingtheReceptorsDDHHazyIPA_2.png?width=400",
+      "description": "このビールは、五感すべてに一気に押し寄せる、まるで強烈なパンチのような味わい！パッションフルーツソルベ、フレッシュなマンゴーの皮、オイリーなシトラスピールの風味が口いっぱいに広がり、感覚を刺激します。ひと口飲めば、そのインパクトに圧倒されること間違いなし。ぜひお試しください！",
+      "source": "antenna",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "b079-c16033a",
+      "name": "Just Three Things...Citra, Nelson & Riwaka DDH Hazy Double IPA",
+      "brewery": "Green Cheek",
+      "style": "DDH Hazy Double IPA",
+      "abv": "8.7%",
+      "hops": [
+        "Citra",
+        "Nelson Sauvin",
+        "Riwaka"
+      ],
+      "url": "https://www.antenna-america.com/products/b079-c16033a",
+      "image": "https://cdn.shopify.com/s/files/1/0464/5673/3857/files/JustThreeThings...Citra_Nelson_RiwakaDDHHazyDoubleIPA.png?width=400",
+      "description": "ひとつ、あるいはふたつのホップだけでは物足りない。そんな思いから生まれた、3種類のホップを主役にした一杯。シトラ、ネルソン・ソーヴィン、リワカを同量ずつ使用し、それぞれの個性が重なり合うことで、圧倒的にトロピカルな味わいを生み出しています。リワカを本格的に使い始めたのは比較的最近ですが、ここ1年ほどでその魅力にすっかり夢中に。パッションフルーツの風味が際立つホップを、Freestyle Hopsの仲間たちから届けてもらったことがきっかけです。今回のバッチは、香りからひと口目まで、トロピカルフルーツとホップの個性が全開。思わず笑顔になるほどの華やかさです。グレープ味の綿あめ、パイナップルの果肉、そして心ゆくまで楽しめるパッションフルーツソルベを思わせる味わいが広がります。",
+      "source": "antenna",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "b073-c12004",
+      "name": "The Debutante",
+      "brewery": "Societe",
+      "style": "Belgian Amber Ale",
+      "abv": "6.8%",
+      "hops": [
+        "Saaz",
+        "Styrian Golding Hops"
+      ],
+      "url": "https://www.antenna-america.com/products/b073-c12004",
+      "image": "https://cdn.shopify.com/s/files/1/0464/5673/3857/files/TheDebutante.png?width=400",
+      "description": "SocieteのOld Worldシリーズのブロンドエール。Old Worldシリーズは、旧世界のヨーロッパのクラシックなビールスタイルや伝統的な醸造の歴史へのオマージュにサンディエゴのテイストを加えたシリーズ。ベルジャン酵母が生み出すビールごとのユニークな味わいを楽しめる。魅力的な焼き菓子やパンのスパイスが香るミディアムボディのベルジャンエール。キャラメルや焦がした砂糖のような味わいがある。ベルジャンスタイルのビールの特徴であるフルーティーなエステル香はあまりなく、味わいのベースはスムーズでドライ。スイーツとの相性も良く、Societeでは、リトルデビ－（Little Debbie）の愛称で呼ばれている。 リトルデビ－はアメリカの人気お菓子のシリーズ名。　Debutanteとは初舞台を踏む女性のこと。このアンバーエールは創業後ブリュワリーをお披露目するパーティーでリリースされた。",
+      "source": "antenna",
+      "added": "2026-12-21"
     }
   ],
   "recycled_handles": [],
   "hops_needing_aroma_review": [
-    "El Dorado # El Dorado CGX"
+    "El Dorado # El Dorado CGX",
+    "Styrian Golding Hops"
   ],
-  "hops_from_description": [],
-  "new_products_without_hops": [],
+  "hops_from_description": [
+    {
+      "id": "set-50-dec-01",
+      "name": "＼ステッカー付／Green Cheek 新入荷6本セット",
+      "hops": [
+        "Mosaic",
+        "Nelson Sauvin",
+        "Manilita",
+        "Citra",
+        "Riwaka"
+      ]
+    },
+    {
+      "id": "b079-c16033a",
+      "name": "Just Three Things...Citra, Nelson & Riwaka DDH Hazy Double IPA",
+      "hops": [
+        "Citra",
+        "Nelson Sauvin",
+        "Riwaka"
+      ]
+    }
+  ],
+  "new_products_without_hops": [
+    {
+      "id": "set-50-dec-02",
+      "name": "26th/27th/28th Anniversary 2024 Trio Pack",
+      "source": "antenna"
+    },
+    {
+      "id": "b047-c16160",
+      "name": "Primal Elements: Dragonfruit, Pineapple & Mango",
+      "source": "antenna"
+    },
+    {
+      "id": "b047-c16169",
+      "name": "Primal Elements Blackberry Pomegranate",
+      "source": "antenna"
+    },
+    {
+      "id": "b079-c16035a",
+      "name": "Library of the Unknowns DDH West Coast IPA",
+      "source": "antenna"
+    },
+    {
+      "id": "b079-c16034a",
+      "name": "Flooding the Receptors DDH Hazy IPA",
+      "source": "antenna"
+    }
+  ],
   "new_products_sold_out": [],
   "refreshed": [],
   "refresh_review": [
@@ -42,7 +239,7 @@
   "sources": {
     "antenna": {
       "status": "ok",
-      "added": 0,
+      "added": 10,
       "refreshed": 0
     },
     "southbound": {
@@ -62,7 +259,7 @@
     },
     "kyoto": {
       "status": "ok",
-      "added": 1,
+      "added": 0,
       "refreshed": 0
     }
   },
