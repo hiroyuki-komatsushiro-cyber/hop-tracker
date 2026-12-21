@@ -90,6 +90,7 @@ CASES = [
     ("Blueberry Ale", "", "other_beer"), ("Fruited Ale", "", "other_beer"),
     # 京都醸造の日本語表記(2026-12-17。英語表記と同じ分類に入れる)
     ("ウィートワイン", "白魔術 (White Magic)", "dark_strong"), ("グロジスキー", "【能登半島復興支援ビール】黙々人 (Mokumoku Jin)", "wheat"),
+    ("コーヒーへレス", "白黒つけがたい (Darkness in the light)", "lager_light"), ("ヘレス", "", "lager_light"),  # 2026-12-21
     # 季節の限定ビールの表記(Winter Ale/Christmas Ale/Celebration Ale/Anniversary Ale)は強さも作りも幅広く、合う細分類が無いので
     # 「その他のビール」のままにする(2026-12-17に判断。分類先を決めるなら、実際の商品のスタイルと度数を見てから)
     ("Winter Ale", "", "other_beer"), ("Christmas Ale", "", "other_beer"),

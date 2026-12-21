@@ -72,6 +72,11 @@ REVIEWED_NOT_NONBEER = set()
 # (id -> 理由)。新しいスタイル表記は style_class.py に足すのが先で、ここは「合う細分類が無い」と判断したものだけ
 REVIEWED_OTHER_BEER = {
     "b060-c16104": "Smog City Winter Ale(8%、季節のスパイス系)。季節の限定ビールは強さも作りも幅広く、合う細分類が無い(2026-12-17判断)",
+    # Firestone Walkerの周年ブレンド(説明文: ワインメーカーと複数の銘柄を毎年ブレンドした限定品。style="Barrel-aged Ale")。
+    # 単一のスタイルではないので合う細分類が無い(2026-12-21判断)
+    "b047-b12126": "Firestone Walker Anniversary Ale XXVIII(12.7%、樽熟成ビールの周年ブレンド)",
+    "b047-b12111": "Firestone Walker Anniversary Ale XXVII(12.5%、樽熟成ビールの周年ブレンド)",
+    "b047-b12107": "Firestone Walker Anniversary Ale XXVI(11%、樽熟成ビールの周年ブレンド)",
 }
 PAGES_RETRIES = 8                # B5: 公開ページ(GitHub Pages)が更新直後で古いままのとき、再確認する回数
 PAGES_WAIT_SECONDS = 30           #     と、その間隔(最大 約4分。週次の直後に走るので、Pagesのデプロイ完了を待つ)
