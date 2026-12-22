@@ -264,6 +264,7 @@ HOP_NAME_FIXES = {
     "LUPOMAX": "Citra Lupomax",
     # Freestyle HopsのTropical Fusion(Riwaka・Southern Cross・Motuekaの区画混植ブレンド)のSubZero Hop Kief。WCB Tropical Punchの表記に揃える
     "Tropical Fusion SubZero Kief": "Tropical Fusion Kief",
+    "Styrian Golding Hops": "Savinjski Golding",  # Societe The Debutante(2026-12-21)。"Styrian Golding"の後ろに一般語のHopsが付いただけ
 }
 
 # 区切り文字が抜けて1語になっている記載(Vertereの入力ミス)を、複数のホップに展開する
@@ -274,6 +275,8 @@ HOP_TOKEN_EXPANSIONS = {
     "Citra LP Citra": ["Citra Lupomax", "Citra"],
     # El Segundo Hop Tankerのスペック欄「Citra, Nelson Simcoe」。同じ商品の説明文は「Nelson Sauvin, Citra, Simcoe, Chinook」(2026-11-16確認)
     "Nelson Simcoe": ["Nelson Sauvin", "Simcoe"],
+    # WCB Slow Motionの「w/Idaho7, El Dorado # El Dorado CGX」(公式ページで2026-12-22確認)。区切りが"#"と書かれている
+    "El Dorado # El Dorado CGX": ["El Dorado", "El Dorado CGX"],
 }
 
 _HOP_TABLES = {}

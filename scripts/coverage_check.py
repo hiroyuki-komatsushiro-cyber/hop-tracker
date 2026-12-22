@@ -77,6 +77,7 @@ REVIEWED_OTHER_BEER = {
     "b047-b12126": "Firestone Walker Anniversary Ale XXVIII(12.7%、樽熟成ビールの周年ブレンド)",
     "b047-b12111": "Firestone Walker Anniversary Ale XXVII(12.5%、樽熟成ビールの周年ブレンド)",
     "b047-b12107": "Firestone Walker Anniversary Ale XXVI(11%、樽熟成ビールの周年ブレンド)",
+    "set-50-dec-02": "Firestone Walker 26th/27th/28th Anniversary 2024 Trio Pack(上の3本のセット。style欄はブルワリー名。2026-12-22判断)",
 }
 PAGES_RETRIES = 8                # B5: 公開ページ(GitHub Pages)が更新直後で古いままのとき、再確認する回数
 PAGES_WAIT_SECONDS = 30           #     と、その間隔(最大 約4分。週次の直後に走るので、Pagesのデプロイ完了を待つ)
