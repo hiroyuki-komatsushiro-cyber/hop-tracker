@@ -1137,7 +1137,8 @@ def _wcb_split_tokens(seg: str) -> list[str]:
         depth += (ch == "(") - (ch == ")" and depth > 0)
         out.append("\x00" if depth and ch in ",&" else ch)
     protected = "".join(out)
-    return [p.replace("\x00", ",").strip() for p in re.split(r",|、|\s+and\s+|&|•", protected) if p.strip()]
+    # 前後に空白のある「#」も区切り(WCB Slow Motionの「El Dorado # El Dorado CGX」、2026-12-23)。「#2」のような番号は割らない
+    return [p.replace("\x00", ",").strip() for p in re.split(r",|、|\s+and\s+|&|•|\s#\s", protected) if p.strip()]
 
 
 def wcb_clean_token(tok: str) -> str:

@@ -55,6 +55,8 @@ CASES = [
     ("Citara, Rakau & Wakatu", ["Citra", "Rakau", "Wakatu (NZ Hops)"]),
     ("Hallerteau Mittlefruh, Saphir & Centennial", ["Hallertauer Mittelfruher", "Saphir", "Centennial"]),
     ("Nelson Sauvin, Idaho7 & Saltana", ["Nelson Sauvin", "Idaho 7", "Sultana"]),
+    # 区切りが「#」の行(Slow Motion、2026-12-23)
+    ("w/Idaho7, El Dorado # El Dorado CGX", ["Idaho 7", "El Dorado", "El Dorado CGX"]),
     # 括弧つきの一語(カンマを含む括弧書きは1語のまま扱う)
     ("Vanilla Toasted Coconut, Vanilla Beans & Modern Times Idea Machine", []),
 ]
