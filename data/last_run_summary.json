@@ -1,42 +1,13 @@
 {
-  "date": "2026-12-22",
-  "new_products": [
-    {
-      "id": "vertere-3301",
-      "name": "Stewartia",
-      "brewery": "Vertere",
-      "style": "Session Hazy",
-      "abv": "4%",
-      "hops": [
-        "Mosaic",
-        "Luminosa",
-        "Strata"
-      ],
-      "url": "https://verterebrew.com/brewlog/stewartia-2/",
-      "image": "https://verterebrew.com/wp/wp-content/uploads/2026/12/2nd-Anni_Eifuku-1-1-300x300.jpg",
-      "description": "ピーチやマンゴー、パッションフルーツを思わせる甘いトロピカルなアロマ。ほのかなベリーのニュアンスと、オーツ麦由来の柔らかな口当たり。穏やかな苦味と軽やかな余韻。アルコール度数を抑えながらも、豊かなホップの香りを楽しめるSession Hazy IPA。",
-      "source": "vertere",
-      "added": "2026-12-22"
-    }
-  ],
+  "date": "2026-12-23",
+  "new_products": [],
   "recycled_handles": [],
-  "hops_needing_aroma_review": [
-    "El Dorado # El Dorado CGX"
-  ],
+  "hops_needing_aroma_review": [],
   "hops_from_description": [],
   "new_products_without_hops": [],
   "new_products_sold_out": [],
   "refreshed": [],
-  "refresh_review": [
-    {
-      "id": "westcoast-slow-motion",
-      "name": "Slow Motion",
-      "source": "westcoast",
-      "reasons": [
-        "サイトの記載に未知の名前 ['El Dorado # El Dorado CGX'](保存=['El Dorado', 'Idaho 7 CGX', 'Idaho 7']、サイト=['Idaho 7', 'El Dorado # El Dorado CGX'])"
-      ]
-    }
-  ],
+  "refresh_review": [],
   "refresh_errors": {},
   "parse_errors": [],
   "page_fetch_failed": [],
@@ -53,7 +24,7 @@
     },
     "vertere": {
       "status": "ok",
-      "added": 1,
+      "added": 0,
       "refreshed": 0
     },
     "westcoast": {
