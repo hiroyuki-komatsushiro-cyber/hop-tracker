@@ -1,10 +1,88 @@
 {
-  "date": "2026-12-23",
-  "new_products": [],
+  "date": "2026-12-24",
+  "new_products": [
+    {
+      "id": "vertere-3304",
+      "name": "Miniata",
+      "brewery": "Vertere",
+      "style": "NZIPA",
+      "abv": "6.5%",
+      "hops": [
+        "Riwaka",
+        "Moutere",
+        "Experimental Manilita"
+      ],
+      "url": "https://verterebrew.com/brewlog/miniata/",
+      "image": "https://verterebrew.com/wp/wp-content/uploads/2026/12/a96e756a36d612deb5acc63bcd765d9c-300x300.jpg",
+      "description": "ニュージーランドの実験品種ホップ「Manilita」を単独で贅沢にドライホップ。マンゴーやネクタリン、ピンクグレープフルーツを思わせるアロマ。控えめな苦味とオーツ由来のやわらかな飲み口。タップルーム限定の一杯。",
+      "source": "vertere",
+      "added": "2026-12-24"
+    },
+    {
+      "id": "westcoast-basically-blanc-2026",
+      "name": "Basically Blanc (Delaware) 2026",
+      "brewery": "West Coast Brewing",
+      "style": "BA Wild Ale",
+      "abv": "5.5%",
+      "hops": [],
+      "url": "https://www.westcoastbrewing.jp/beer/basically-blanc-2026/",
+      "image": "https://www.westcoastbrewing.jp/wp/wp-content/uploads/2026/12/261223_BasicallyBlancDelaware2026_art-384x384.jpg",
+      "description": "第22弾は“ぶどう”を使ったWild Aleが、過去に発売したレシピをブラッシュアップし再登場。今作では山形のワイナリーの仕込みで使われたぶどう果皮（搾りかす）を赤ワイン樽と白ワイン樽に漬け込み、時を経てようやく2液種が完成しました。大切な人たちと囲む年末年始のひとときに、ぜひお楽しみください。 「Rouge Funk」では、赤ワイン造りで使われるぶどう果皮を複数チョイス。その個性に合うよう、厚みのあるフルーティーな風味と熟成感を兼ね備えた木樽を3つ選定し、ブレンド。さらに「Basically Blanc」では、白ワインを思わせるマスカットやグレープフルーツのような特徴を持つ、比較的熟成が若い木樽を3つセレクトしブレンド。副原料のデラウェアと掛け合わせ、フレッシュな仕上がりを狙っています。 マスカットやコンコードグレープのような、明るくフルーティーなアロマ。さらにパイナップルやライチ、バナナなどトロピカルな要素も感じられ、ファンキーなニュアンスも。白ワインを思わせる香りには穏やかな酸味とほのかな甘みがともない、ワイン樽熟成ならではの複雑な余韻が広がっていく。 ※Artwork by @kac_one ■発酵容器：白ワイン樽、赤ワイン樽\n\n■発酵熟成時間：樽熟成 27か月＋瓶内二次発酵 11か月\n\n■副原料：ブドウ果皮 / デラウェア （山形県南陽市・Grape Republic）\n\n■二次発酵用糖類：生はちみつ（静岡県浜松市・⾧坂養蜂場） 【保管と賞味方法について】\n\n■保存方法：15℃以下で要冷蔵\n\n■サービング温度：4℃～10℃\n\n■おすすめグラス：ワイングラス、チューリップ、フルート、スニフター 瓶を開ける際は、コルク抜きが必要になる場合があります。保管中は瓶を頻繁に動かさないようにし、横に寝かさず立てるように置いてください。開栓時に温度が上がってしまうと噴き出す恐れがあります。冷たい状態での開栓をお願いします。瓶底には酵母や菌が沈殿しています。注ぐ際に、これらがビールと一緒に出ないよう、ゆっくりと瓶を傾けながら注いでください。",
+      "source": "westcoast",
+      "added": "2026-12-24"
+    },
+    {
+      "id": "westcoast-rouge-funk-2026",
+      "name": "Rouge Funk (Merlot) 2026",
+      "brewery": "West Coast Brewing",
+      "style": "BA Wild Ale",
+      "abv": "5%",
+      "hops": [],
+      "url": "https://www.westcoastbrewing.jp/beer/rouge-funk-2026/",
+      "image": "https://www.westcoastbrewing.jp/wp/wp-content/uploads/2026/12/261223_RougeFunkMerlot2026_art-384x384.jpg",
+      "description": "第22弾は“ぶどう”を使ったWild Aleが、過去に発売したレシピをブラッシュアップし再登場。今作では山形のワイナリーの仕込みで使われたぶどう果皮（搾りかす）を赤ワイン樽と白ワイン樽に漬け込み、時を経てようやく2液種が完成しました。大切な人たちと囲む年末年始のひとときに、ぜひお楽しみください。 「Rouge Funk」では、赤ワイン造りで使われるぶどう果皮を複数チョイス。その個性に合うよう、厚みのあるフルーティーな風味と熟成感を兼ね備えた木樽を3つ選定し、ブレンド。さらに「Basically Blanc」では、白ワインを思わせるマスカットやグレープフルーツのような特徴を持つ、比較的熟成が若い木樽を3つセレクトしブレンド。副原料のデラウェアと掛け合わせ、フレッシュな仕上がりを狙っています。 マスカットやコンコードグレープのような、明るくフルーティーなアロマ。さらにパイナップルやライチ、バナナなどトロピカルな要素も感じられ、ファンキーなニュアンスも。白ワインを思わせる香りには穏やかな酸味とほのかな甘みがともない、ワイン樽熟成ならではの複雑な余韻が広がっていく。 ※Artwork by @kac_one ■発酵容器：白ワイン樽、赤ワイン樽\n\n■発酵熟成時間：樽熟成 27か月＋瓶内二次発酵 11か月\n\n■副原料：ブドウ果皮 / デラウェア  （山形県南陽市・Grape Republic）\n\n■二次発酵用糖類：生はちみつ（静岡県浜松市・⾧坂養蜂場） 【保管と賞味方法について】\n\n■保存方法：15℃以下で要冷蔵\n\n■サービング温度：4℃～10℃\n\n■おすすめグラス：ワイングラス、チューリップ、フルート、スニフター 瓶を開ける際は、コルク抜きが必要になる場合があります。保管中は瓶を頻繁に動かさないようにし、横に寝かさず立てるように置いてください。開栓時に温度が上がってしまうと噴き出す恐れがあります。冷たい状態での開栓をお願いします。瓶底には酵母や菌が沈殿しています。注ぐ際に、これらがビールと一緒に出ないよう、ゆっくりと瓶を傾けながら注いでください。",
+      "source": "westcoast",
+      "added": "2026-12-24"
+    },
+    {
+      "id": "westcoast-tdhssr2027",
+      "name": "TDHSSR 2027 First Sunrise Edition",
+      "brewery": "West Coast Brewing",
+      "style": "Triple Dry-Hopped Hazy Triple IPA",
+      "abv": "9%",
+      "hops": [
+        "Comet EG CGX",
+        "El Dorado CGX",
+        "Mosaic",
+        "Nelson Sauvin",
+        "El Dorado",
+        "Strata"
+      ],
+      "url": "https://www.westcoastbrewing.jp/beer/tdhssr2027/",
+      "image": "https://www.westcoastbrewing.jp/wp/wp-content/uploads/2026/12/261223_TDHSSR2027FirstSunriseEdition_art-384x384.jpg",
+      "description": "AlchemistのホップマジックにHop Dudeは骨抜き。平和と美味しいビール造りに余念のない彼は、力の限りを尽くし、錬金術の炎を灯す。 飲まなきゃ始まらない2027年🐑💨🔥新年の幕開けは、みんなで『TDHSSR』の呪文を唱える？！ “Starata・El Dorado・Mosaic・Nelson Sauvin・Comet”と、たくさんのホップ品種を緻密に組み立て、念入りにしつこ～くドライホッピング。まるでフルーツバスケットのような、鮮やかに香る爆弾！甘くジューシーな特徴のアロマが交錯し、飲むたびに惑わされるド濃厚の衝撃。フルボディでジューシー、新しい年を迎えるための特別な一杯。 静かに満ちる光の中、Hop Dudeたちの物語がまたひとつ前へ。もちろん2027年も容赦なく次のフェーズへGO！ スーパーサンライズは別の次元へ進む。",
+      "source": "westcoast",
+      "added": "2026-12-24"
+    }
+  ],
   "recycled_handles": [],
-  "hops_needing_aroma_review": [],
+  "hops_needing_aroma_review": [
+    "Comet EG CGX",
+    "Experimental Manilita"
+  ],
   "hops_from_description": [],
-  "new_products_without_hops": [],
+  "new_products_without_hops": [
+    {
+      "id": "westcoast-basically-blanc-2026",
+      "name": "Basically Blanc (Delaware) 2026",
+      "source": "westcoast"
+    },
+    {
+      "id": "westcoast-rouge-funk-2026",
+      "name": "Rouge Funk (Merlot) 2026",
+      "source": "westcoast"
+    }
+  ],
   "new_products_sold_out": [],
   "refreshed": [],
   "refresh_review": [],
@@ -24,12 +102,12 @@
     },
     "vertere": {
       "status": "ok",
-      "added": 0,
+      "added": 1,
       "refreshed": 0
     },
     "westcoast": {
       "status": "ok",
-      "added": 0,
+      "added": 3,
       "refreshed": 0
     },
     "kyoto": {
