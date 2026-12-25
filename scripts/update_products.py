@@ -259,6 +259,9 @@ HOP_NAME_FIXES = {
     # 2026-12-15 の総チェック(週次の直後に走った最初の回)で出た未知名
     "Samba": "Zamba",  # BSG Hop Solutionsの独自ホップ。旧称Samba、現在の名称はZamba(Brewer's Friend・Homebrewers Associationの記載)。Revision To Dreamの記載は旧称。チャートにはZambaがある
     "Wet Centennial": "Centennial",  # Sierra Nevada Northern Hemisphere Harvest。"Wet"は収穫直後の生ホップを使うという状態の修飾で、品種はCentennial
+    # 2026-12-25 の総チェック(B4)。どちらも公式ページのホップ欄で確認
+    "Comet EG CGX": "Comet CGX",  # WCB TDHSSR 2027。EGは供給元の修飾(WCB_PREFIX_REの「EG Comet」と同じ)が品種名の後ろに書かれた形
+    "Experimental Manilita": "Manilita",  # Vertere Miniata。同じページの本文は「実験品種ホップ「Manilita」」。Experimentalは状態の修飾
     # WCB Starwatcher Xmasの「w/」行は品種名の無い"LUPOMAX"。同じ個別ページ本文は「Citra・Mosaic・Simcoe」と明記し、
     # 「w/」行の残り2つがMosaic・Simcoeなので、LUPOMAXはCitraの枠。定番Starwatcherの「w/」行もCitra Lupomax(2021〜)。品種名なしのLupomaxは他に無い
     "LUPOMAX": "Citra Lupomax",

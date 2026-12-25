@@ -172,6 +172,10 @@ check("normalize Nectaron2026 (harvest year glued on)", up.split_hops("Citra, Ne
 # 2026-12-15: 総チェックで出た未知名の解決(実データの例)
 check("Samba is the old name of Zamba", up.split_hops("Samba"), ["Zamba"])
 check("Wet Centennial is Centennial", up.split_hops("Wet Centennial"), ["Centennial"])
+# 2026-12-25: WCB TDHSSR 2027 の「w/」行 / Vertere Miniata のホップ欄
+check("EG written after the variety (WCB TDHSSR 2027)", up.wcb_hops("w/Comet EG CGX, El Dorado CGX, Mosaic, Nelson Sauvin, El Dorado & Strata"),
+      ["Comet CGX", "El Dorado CGX", "Mosaic", "Nelson Sauvin", "El Dorado", "Strata"])
+check("Experimental Manilita is Manilita (Vertere Miniata)", up.split_hops("Riwaka, Moutere, Experimental Manilita"), ["Riwaka", "Moutere", "Manilita"])
 # 2026-12-21 Antenna Pizza Port Mountain Guide IPA: "Simcoe Hyperboost" = YCH HyperBoost extract of Simcoe (chart spelling HyperBoost)
 check("Simcoe Hyperboost takes the chart spelling", up.split_hops("Simcoe, Simcoe Hyperboost"), ["Simcoe", "Simcoe HyperBoost"])
 check("bare LUPOMAX fills the Citra slot (WCB Starwatcher Xmas)", up.split_hops("LUPOMAX, Mosaic, Simcoe"), ["Citra Lupomax", "Mosaic", "Simcoe"])
