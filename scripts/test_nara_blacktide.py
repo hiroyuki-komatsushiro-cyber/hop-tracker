@@ -459,6 +459,31 @@ finally:
 check("blacktide registered with a collector, a refresher and a completeness check",
       BT["type"] in up.COLLECTORS and BT["type"] in up.REFRESHERS and BT["type"] in ac.UNREGISTERED_CHECKS, True)
 
+# ---- 行末がCRLFのページ: 本番の fetch_url は行末をそのまま返す(実物のページは奈良222件が全部、Blacktide330件のうち185件がCRLF)。
+# このテストの実物の抜粋はgitの設定で行末が変わりうるので、LFにそろえた版とCRLFにした版の結果が同じになることを確かめる。
+# (全ページの実解析をテキストモードで読んでいたため、CRLFを試していなかった。2026-12-21に実物のバイト列で全552ページを比べ、差0を確認した)
+def lf(s: str) -> str:
+    return s.replace("\r\n", "\n")
+
+
+def crlf(s: str) -> str:
+    return lf(s).replace("\n", "\r\n")
+
+
+for f in sorted(FIX.glob("nara_page_*.html")):
+    a = up.parse_nara_page(lf(fixture(f.name)), "https://narabrewing.com/beer/x", "nara", "Nara Brewing")
+    b = up.parse_nara_page(crlf(fixture(f.name)), "https://narabrewing.com/beer/x", "nara", "Nara Brewing")
+    check(f"CRLF parses like LF: {f.name}", (a is not None, a == b), (True, True))
+for slug in sorted(bt_posts):
+    a = up.blacktide_record(BT, bt_posts[slug], bt_terms, lf(bt_page(slug)))
+    b = up.blacktide_record(BT, bt_posts[slug], bt_terms, crlf(bt_page(slug)))
+    check(f"CRLF parses like LF: blacktide {slug}", a == b, True)
+check("CRLF: the hard-wrapped hop row still joins (gift-6)", up.blacktide_record(BT, bt_posts["gift-6"], bt_terms, crlf(bt_page("gift-6")))[0]["hops"],
+      ["Mosaic Cryo", "Mosaic Incognito", "Mosaic", "Kohia Nelson", "Nelson Sauvin"])
+check("CRLF: hop rows", [up.normalize_hop_row("Mosaic(Cryo), Mosaic\r\nKohia Nelson, Nelson\r\nSauvin"),
+                         up.hop_row_names("Mosaic(Incognito), Mosaic\r\nKohia Nelson, Nelson Sauvin")],
+      [up.normalize_hop_row("Mosaic(Cryo), Mosaic\nKohia Nelson, Nelson\nSauvin"), ["Mosaic Incognito", "Mosaic", "Kohia Nelson", "Nelson Sauvin"]])
+
 # ---- 初回の自動一括取り込み: 登録商品が1件も無い収集先は、通常実行でも過去分の取り込み(backfill=True)として扱う ----
 # (update_sources.jsonに足した直後の初回が、最近30件をaddedに今日の日付で入れてNEWバッジを付けるのを防ぐ。main()ごと、データには触れずに検証する)
 
