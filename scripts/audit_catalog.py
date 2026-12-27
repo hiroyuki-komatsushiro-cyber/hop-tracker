@@ -80,13 +80,13 @@ KNOWN_UNRESOLVED_HOPS |= {"CO2 EXTRACT", "Eggers Special", "Tropical Fusion Kief
 #   同じ加工品の表記はチャートの他の品種(Citra Cryo・Citra CGX・Citra Lupomax・Simcoe Cryo等)にもあるが、品種ごとに香りの数値が違うので、
 #   チャートに足すには製品ごとの出典が要る(他の品種の値を流用しない・捏造しない)
 # ・品種として出典を確認できていない名前(蔵元の綴りのまま): Bru-1・Bru-1 Lupomax(計14件) / Ibuki(7) / Zumo(4) / Trident(2) / ADHA 218 / US Goldings / Maui Nelson。
-#   Idaho=「Idaho 7」の略記の可能性があるが蔵元が書いていないので寄せない(Monster Gold)。Kohia=「Kohia Nelson」の略記の可能性があるが同様(Summer Loop)
+#   Kohia=「Kohia Nelson」の略記の可能性があるが蔵元が書いていないので寄せない(Summer Loop)
 # ・Ishinomaki Cascade=石巻ホップワークスが石巻市で栽培したホップ(ALL DAY PROST!の説明文)。蔵元の「Ishinomai Cascade」の綴りを直した。地元産の栽培品で、チャートのCascadeの値がそのまま当てはまる根拠が無いので寄せない
 # ・Shinshu Wase=信州早生。日本の品種でチャートに無い(奈良醸造Eighty-Eight)
 # ・Hopflow=品種ではなく製品名(蔵元がホップ欄に書いている。Gose・Stout等の副原料の多い6銘柄では、これだけがホップ欄に入っている)
 KNOWN_UNRESOLVED_HOPS |= {"Loral Cryo", "Sabro Incognito", "Pacific Sunrise CGX", "Centennial CGX", "Columbus CGX", "Cashmere Lupomax",
                           "Ekuanot Cryo", "Mosaic Spectrum", "Citra Terpene", "Galaxy Terpene",
-                          "Bru-1", "Bru-1 Lupomax", "Ibuki", "Zumo", "Trident", "ADHA 218", "US Goldings", "Maui Nelson", "Idaho", "Kohia",
+                          "Bru-1", "Bru-1 Lupomax", "Ibuki", "Zumo", "Trident", "ADHA 218", "US Goldings", "Maui Nelson", "Kohia",
                           "Ishinomaki Cascade", "Shinshu Wase", "Hopflow"}
 
 

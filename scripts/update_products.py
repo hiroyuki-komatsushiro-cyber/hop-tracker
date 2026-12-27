@@ -280,6 +280,7 @@ HOP_NAME_FIXES = {
     "Cryopop": "Cryo Pop", "Cryopop Cryo": "Cryo Pop",  # 「Cryopop(Cryo)」。Cryo PopはYakima Chiefの製品名で、Cryoを重ねて書いた表記
     "BRU-1": "Bru-1", "Bu-1": "Bru-1", "BRU-1 Lupomax": "Bru-1 Lupomax", "Brur-1 Lupomax": "Bru-1 Lupomax",  # Blacktideの大多数の表記はBru-1
     "ADHA1631": "ADHA 1631", "Adha218": "ADHA 218",  # 試験コード。WCBの「ADHA 1631」(KNOWN_UNRESOLVED_HOPS)と同じ書き方に揃える
+    "Idaho": "Idaho 7",  # Blacktide MONSTER GOLD。ホップ欄は「Idaho」だが、同じページの説明文に「StrataとIdaho 7が生み出す」とある(2026-12-28)
     "Ishinomai Cascade": "Ishinomaki Cascade",  # 石巻市で栽培されたCascade(ALL DAY PROST!)。蔵元の綴りミス
 }
 

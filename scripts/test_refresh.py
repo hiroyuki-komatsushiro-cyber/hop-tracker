@@ -186,6 +186,7 @@ check("pumpkin is an adjunct, not a hop (WCB Spiced Solstice)", up.split_hops("P
 check("Riwaka Amplifire Fresh Hop Oil", up.split_hops("Citra, Riwaka Amplifire Fresh Hop Oil"), ["Citra", "Riwaka Amplifire"])
 check("Tropical Fusion SubZero Kief shares the WCB spelling", up.split_hops("Tropical Fusion SubZero Kief"), ["Tropical Fusion Kief"])
 # 2026-12-17: Equinoxは Ekuanot の旧称(2016年に改称)。スペック欄に旧称で書かれても同じ品種として数える
+check("Idaho is Idaho 7 (Blacktide MONSTER GOLD names it in its own description)", up.split_hops("Strata, Idaho, Loral, Idaho Gem"), ["Strata", "Idaho 7", "Loral", "Idaho Gem"])
 check("Equinox is the old name of Ekuanot", up.split_hops("Equinox, Citra"), ["Ekuanot", "Citra"])
 check("Amplifire counts as a concentrate of the base variety", up.hop_core("Riwaka Amplifire"), "Riwaka")
 KNOWN_NOW = up.known_hop_names()
