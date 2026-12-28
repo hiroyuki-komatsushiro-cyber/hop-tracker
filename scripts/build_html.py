@@ -94,6 +94,7 @@ h2{font-size:16px;font-weight:700;margin-bottom:8px;}
 #fclear{display:none;font-size:11px;padding:3px 10px;border:1px solid #ccc;border-radius:12px;background:#fff;color:#555;cursor:pointer;}
 .updated-line{font-size:11px;color:#aaa;margin-bottom:6px;}
 #prod-list{display:flex;flex-direction:column;gap:0;border-radius:10px;overflow:hidden;box-shadow:0 1px 4px rgba(0,0,0,.07);}
+#prod-more{display:none;width:100%;flex-shrink:0;margin-top:8px;padding:12px;font-size:13px;border:1px solid #d6d3c9;border-radius:10px;background:#fff;color:#444;cursor:pointer;}
 
 /* 商品行 */
 .prod-row{display:flex;align-items:center;gap:8px;padding:10px 12px;background:#fff;border-bottom:1px solid #f0ede6;cursor:pointer;-webkit-tap-highlight-color:transparent;}
@@ -240,6 +241,7 @@ HTML_TEMPLATE = """\
     </div>
     <div class="t2-main">
       <div id="prod-list"></div>
+      <button type="button" id="prod-more"></button>
       <p class="note">※ 商品をタップすると成分表が表示されます。スタイルは各社の表記ゆれを36種類に分類し直したもので、選択肢の数字は「ほかの条件を満たす商品数」です。一度登録した商品はサイトから消えても削除しません。直近7日以内の新商品にはNEWバッジが付きます。{shop_note}</p>
     </div>
   </div>
@@ -303,9 +305,9 @@ def main():
         for s in sources if s.get("ui", {}).get("badge") and s["ui"].get("badge_bg"))
     retailers = "・".join(s["name"] for s in sources if s.get("kind", "retailer") == "retailer")
     breweries = "・".join(s["name"] for s in sources if s.get("kind") == "brewery")
-    shop_note = (f"{retailers}は販売中の商品、" if retailers else "") + \
-                (f"{breweries}はブルワリー公式サイトに掲載された銘柄（過去の醸造分を含む場合があります）で、"
-                 f"販売状況は反映していません。" if breweries else "")
+    shop_note = (f"{retailers}は取扱いのあった商品（売り切れ・終売を含みます）、" if retailers else "") + \
+                (f"{breweries}はブルワリー公式サイトに掲載された銘柄（過去の醸造分を含む場合があります）で、" if breweries else "") + \
+                "いま買えるかどうかは反映していません。"
 
     # 画面の絞り込み用に、スタイルの細分類(ss/sg)・度数(av)・度数帯(ab)をビルド時に付ける。
     # products.json には書かない(ルールを直せば全商品に反映されるように、派生値は毎回作り直す)

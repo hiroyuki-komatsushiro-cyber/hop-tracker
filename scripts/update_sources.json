@@ -4,17 +4,19 @@
       "name": "Antenna America",
       "base_url": "https://www.antenna-america.com",
       "source_key": "antenna",
+      "include_sold_out": true,
       "kind": "retailer",
       "ui": {
         "filter": "Antenna America",
         "link": "🛒 Antenna Americaの商品ページへ"
       },
-      "notes": "products.jsonフィード(全ページ)を巡回し、在庫あり(variants[].available)かつ除外カテゴリ(Merchandise/Cheese/Food/Liquor/Mix/Pickles/RTD/Non Alcohol)に該当しない商品のみ対象にする。"
+      "notes": "products.jsonフィード(全ページ)を巡回し、在庫あり(variants[].available)・売り切れ(2026-12-29から過去分も全て。同じ銘柄の缶サイズ違いは1件にまとめ、登録日=公開日)の、除外カテゴリ(Merchandise/Cheese/Food/Liquor/Pickles/RTD/Non Alcohol等)に該当しない商品を対象にする。"
     },
     {
       "name": "Southbound",
       "base_url": "https://southbound.jp",
       "source_key": "southbound",
+      "include_sold_out": true,
       "kind": "retailer",
       "ui": {
         "filter": "Southbound",
@@ -23,7 +25,7 @@
         "badge_fg": "#6b21a8",
         "link": "🛒 Southboundの商品ページへ"
       },
-      "notes": "products.jsonフィード(全ページ)を巡回し、product_typeがBeer/Cider/Meadの在庫あり商品のみ対象にする。"
+      "notes": "products.jsonフィード(全ページ)を巡回し、product_typeがBeer/Cider/Meadの商品を対象にする(2026-12-29から売り切れも。サイト側は売り切れた商品を一覧から消すので、実際に増えるのは在庫ありの新着だけ)。"
     },
     {
       "name": "Vertere",

@@ -26,7 +26,7 @@ known = up.known_hop_names()
 
 # ---- 設定: 売り切れも対象、公開日でadded、商品ページを読む ----
 check("include_sold_out kyoto", up.include_sold_out("kyoto"), True)
-check("include_sold_out antenna", up.include_sold_out("antenna"), False)
+check("include_sold_out antenna (2026-12-29: retailers keep past releases too)", up.include_sold_out("antenna"), True)
 check("added_from", src.get("added_from"), "published_at")
 check("page_parser", src.get("page_parser"), "kyoto")
 

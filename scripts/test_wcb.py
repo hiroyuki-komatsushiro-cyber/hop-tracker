@@ -44,7 +44,7 @@ CASES = [
     # 加工品・ブレンド・コード
     ("Mosaic, Rakau, Pacifica & Quantum(El Dorado)", ["Mosaic", "Rakau", "Pacifica (NZ Hops)", "El Dorado Quantum"]),
     ("El Dorado, Nelson Sauvin, Peacharine, Strata＆ Nelson Kief", ["El Dorado", "Nelson Sauvin", "Peacharine", "Strata", "Nelson Sauvin Kief"]),
-    ("Kohatu, Motueka, Citra CRYO & HBC1019", ["Kohatu", "Motueka", "Citra Cryo", "HBC 1019"]),
+    ("Kohatu, Motueka, Citra CRYO & HBC1019", ["Kohatu", "Motueka", "Citra Cryo", "Dolcita"]),  # HBC 1019=Dolcita(2025年に商品名が公表)
     ("Idaho7, CRYO POP®, Citra CRYO, Idaho7 CRYO & Mosaic CRYO", ["Idaho 7", "Cryo Pop", "Citra Cryo", "Idaho 7 Cryo", "Mosaic Cryo"]),
     ("Idaho7, Idaho7 Cryo, Citra Cryo, Mosaic Cryo & TRI2304CR", ["Idaho 7", "Idaho 7 Cryo", "Citra Cryo", "Mosaic Cryo", "Cryo Pop"]),
     ("Pink Boots Blend(HBC638, El Dorado, Ahtanum & Idaho7), ID158 & Mosaic", ["Pink Boots Blend", "ID158", "Mosaic"]),

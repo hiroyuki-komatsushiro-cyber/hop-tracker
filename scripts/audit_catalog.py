@@ -48,7 +48,7 @@ KNOWN_UNRESOLVED_HOPS = {"X17"}  # "Torpedo Hop"は2026-11-16にRye Torpedo IPA�
 # (2026-11-16) West Coast Brewingの過去分に出る、ブルワリーが書いたとおりに保存しているが出典が見つからずチャート化していない名前。
 # 試験ブレンド・育種コード・Freestyle Hops社の独自名など。新しい出典が見つかったら外してチャートへ(hops_tab.js)
 KNOWN_UNRESOLVED_HOPS |= {"NZ04", "ID158", "7270", "USDA074", "Special X", "Jackson Pink", "Super Sauvin", "Mi Copper",
-                          "Tropical Fusion", "The Bruce", "Maui Nelson Kief", "HBC 1019", "ADHA 1631"}
+                          "Tropical Fusion", "The Bruce", "Maui Nelson Kief", "ADHA 1631"}  # "HBC 1019"はDolcitaに寄せた(2026-12-29)
 # (2026-10-28) Brema=Belma、X7=X17 は誤記だった: 日本語訳「ブレマ」「X ７」を起こした綴りで、Enigmatic Taxaの英語原文は
 # "dry-hopped with Cascade, Belma, Mosaic, and X17"。BremaはHOP_NAME_FIXESでBelmaに寄せ、X17は出典が乏しくチャート化しない
 # Vertere(2026-10-16取り込み)で出てきた、品種としてチャート化しないホップ名。
@@ -88,6 +88,19 @@ KNOWN_UNRESOLVED_HOPS |= {"Loral Cryo", "Sabro Incognito", "Pacific Sunrise CGX"
                           "Ekuanot Cryo", "Mosaic Spectrum", "Citra Terpene", "Galaxy Terpene",
                           "Bru-1", "Bru-1 Lupomax", "Ibuki", "Zumo", "Trident", "ADHA 218", "US Goldings", "Maui Nelson", "Kohia",
                           "Ishinomaki Cascade", "Shinshu Wase", "Hopflow"}
+# (2026-12-29) Antennaの過去の売り切れ品を取り込んで出た名前。どれも香りの数値の出典が無いのでチャート化しない(出典が見つかれば外してチャートへ)。
+# ・品種として存在するがチャートに未収録: Eureka / Super Galena / Eclipse / African Queen / Sequoia / Southern Star / Southern Aroma(南アフリカ) /
+#   Styrian Dragon・Wolf・Cardinal(スロベニア) / Hopsteiner 06300 / Experimental 431 / HBC 843 / Grungeist(ドイツ) / Bitburger Siegelhopfen
+# ・何を指すか特定できない記載(記載どおり保存): ANH / Saphir Blanc / Blanc / Mango Cryo Pop / Mosaic 702 / Nelson Bliss(Nelson Sauvinとは別に書かれる)
+# ・チャートにある品種の加工品で、その加工品の香りの出典が無いもの: 〜 Cryo / Quantum / Abstrax / HyperBoost / Lupulin / Oil
+KNOWN_UNRESOLVED_HOPS |= {"Eureka", "Super Galena", "Eclipse", "African Queen", "Sequoia", "Southern Star", "Southern Aroma",
+                          "Styrian Dragon", "Styrian Wolf", "Styrian Cardinal", "Hopsteiner 06300", "Experimental 431", "HBC 843",
+                          "Grungeist", "Bitburger Siegelhopfen",
+                          "ANH", "Saphir Blanc", "Blanc", "Mango Cryo Pop", "Mosaic 702", "Nelson Bliss", "Nelson Bliss Kief",
+                          "Nectaron Cryo", "Nelson Sauvin Quantum", "Galaxy Abstrax Quantum", "Amarillo Cryo", "Motueka Abstrax",
+                          "Dolcita Cryo", "Strata Abstrax", "Chinook HyperBoost", "Mosaic HyperBoost", "Chinook Cryo",
+                          "Mosaic Lupulin", "Strata Lupulin", "Centennial Lupulin", "Citra Lupulin", "CTZ Lupulin",
+                          "Azacca Oil", "Centennial Oil"}
 
 
 # 「同一商品か」の判定ロジックは週次スクリプトと共通なので、update_products.pyの定義を使う
@@ -145,7 +158,8 @@ def find_duplicate_candidates(products: list[dict], shopify_keys: set[str]) -> l
     別ブリュワリー商品まで大量に誤検出する(2026-10-02の監査スクリプト初版で146件の誤検出を確認)。
     ブリュワリーも一致した上で商品名が同一というのは、同じ銘柄が別バッチ/別ID/別容量で
     重複登録されている可能性が高いという意味であり、それでも「同一商品の確定」では無いため
-    自動マージはせず人間/Claudeによる確認に回す。"""
+    自動マージはせず人間/Claudeによる確認に回す。
+    度数かホップが食い違う組は別の仕込みなので挙げない(取り込みと同じ判定 update_products.same_release。2026-12-29)。"""
     candidates = []
     by_key: dict[tuple[str, str], list[dict]] = {}
     for p in products:
@@ -165,7 +179,7 @@ def find_duplicate_candidates(products: list[dict], shopify_keys: set[str]) -> l
             continue
         for i, p in enumerate(group):
             for q in group[i + 1:]:
-                if p["id"] != q["id"]:
+                if p["id"] != q["id"] and up.same_release(p, q):
                     candidates.append({"a": p["id"], "a_name": p["name"], "b": q["id"], "b_name": q["name"]})
     return candidates
 

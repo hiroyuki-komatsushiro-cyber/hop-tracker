@@ -162,51 +162,67 @@ function resetFilters(keepSearch){
 
 var cameFromProduct = false;
 
+// 数千件を一度に描くとPCでも1.5秒以上かかるので、100件ずつ描き足す(下まで来ると自動、ボタンでも)。
+// 絞り込み・検索・並び替え・件数は全商品が対象で、描く数だけを分ける
+var PAGE_SIZE = 100;
+var listed = [], drawn = 0;
+
+function productRow(p){
+  var row = document.createElement('div');
+  row.className = 'prod-row';
+  row.addEventListener('click', function(){ openModal(p); });
+
+  var newB = isRecent(p.added) ? '<span class="new-badge">NEW</span>' : '';
+  var shopB = shopBadge(p);
+  var hopStr = p.hops && p.hops.length > 0 ? p.hops.join(' / ') : '';
+
+  var imgHtml = '';
+  if(p.image){
+    imgHtml = '<img class="prod-row-img" src="' + escHtml(p.image) + '" alt="' + escHtml(p.name) + '" loading="lazy" onerror="this.style.display=\'none\';this.nextSibling.style.display=\'flex\'">'
+            + '<div class="prod-row-img-placeholder" style="display:none">🍺</div>';
+  } else {
+    imgHtml = '<div class="prod-row-img-placeholder">🍺</div>';
+  }
+
+  row.innerHTML =
+    imgHtml
+    + '<div class="prod-row-left">'
+      + '<div class="prod-row-name">' + escHtml(p.name) + (newB ? '&nbsp;' + newB : '') + shopB + '</div>'
+      + '<div class="prod-row-brewery">' + escHtml(p.brewery) + '</div>'
+      + '<div class="prod-row-sub">'
+        + '<span class="sbadge">' + escHtml(p.style) + '</span>'
+        + ((p.abv && p.abv !== '-') ? '<span class="abv-text">' + escHtml(p.abv) + '</span>' : '')
+      + '</div>'
+    + '</div>'
+    + '<div class="prod-row-right">'
+      + (hopStr ? '<div class="prod-hop-list">' + escHtml(hopStr) + '</div>' : '<div class="prod-hop-none">−</div>')
+      + '<div class="prod-row-arrow">›</div>'
+    + '</div>';
+  return row;
+}
+
+function drawMore(){
+  var frag = document.createDocumentFragment();
+  for(var end = Math.min(drawn + PAGE_SIZE, listed.length); drawn < end; drawn++) frag.appendChild(productRow(listed[drawn]));
+  document.getElementById('prod-list').appendChild(frag);
+  var more = document.getElementById('prod-more');
+  more.style.display = drawn < listed.length ? 'block' : 'none';
+  more.textContent = 'さらに表示（残り' + (listed.length - drawn) + '件）';
+}
+
 function renderProds(){
   var f = readFilters();
   var list = document.getElementById('prod-list');
   list.innerHTML = '';
-  var matched = sortList(products.filter(function(p){ return passes(p, f, ''); }),
-                         document.getElementById('sortsel').value);
-  document.getElementById('prod-count').textContent = matched.length + '件表示（全' + products.length + '件）';
+  list.parentNode.scrollTop = 0;   // PCは右の枠だけがスクロールする。条件を変えたら先頭から
+  listed = sortList(products.filter(function(p){ return passes(p, f, ''); }),
+                    document.getElementById('sortsel').value);
+  drawn = 0;
+  document.getElementById('prod-count').textContent = listed.length + '件表示（全' + products.length + '件）';
   document.getElementById('fclear').style.display = anyFilter(f) ? 'inline-block' : 'none';
   document.getElementById('fmore-sum').textContent = 'ブルワリーで絞り込む' + (f.brewery ? '：' + f.brewery : '');
   updateFacets(f);
-
-  matched.forEach(function(p){
-    var row = document.createElement('div');
-    row.className = 'prod-row';
-    row.addEventListener('click', function(){ openModal(p); });
-
-    var newB = isRecent(p.added) ? '<span class="new-badge">NEW</span>' : '';
-    var shopB = shopBadge(p);
-    var hopStr = p.hops && p.hops.length > 0 ? p.hops.join(' / ') : '';
-
-    var imgHtml = '';
-    if(p.image){
-      imgHtml = '<img class="prod-row-img" src="' + escHtml(p.image) + '" alt="' + escHtml(p.name) + '" loading="lazy" onerror="this.style.display=\'none\';this.nextSibling.style.display=\'flex\'">'
-              + '<div class="prod-row-img-placeholder" style="display:none">🍺</div>';
-    } else {
-      imgHtml = '<div class="prod-row-img-placeholder">🍺</div>';
-    }
-
-    row.innerHTML =
-      imgHtml
-      + '<div class="prod-row-left">'
-        + '<div class="prod-row-name">' + escHtml(p.name) + (newB ? '&nbsp;' + newB : '') + shopB + '</div>'
-        + '<div class="prod-row-brewery">' + escHtml(p.brewery) + '</div>'
-        + '<div class="prod-row-sub">'
-          + '<span class="sbadge">' + escHtml(p.style) + '</span>'
-          + ((p.abv && p.abv !== '-') ? '<span class="abv-text">' + escHtml(p.abv) + '</span>' : '')
-        + '</div>'
-      + '</div>'
-      + '<div class="prod-row-right">'
-        + (hopStr ? '<div class="prod-hop-list">' + escHtml(hopStr) + '</div>' : '<div class="prod-hop-none">−</div>')
-        + '<div class="prod-row-arrow">›</div>'
-      + '</div>';
-
-    list.appendChild(row);
-  });
+  drawMore();
 }
 
 function openModal(p){
@@ -323,6 +339,19 @@ document.getElementById('shopfil').addEventListener('change', renderProds);
 document.getElementById('bfil').addEventListener('change', renderProds);
 document.getElementById('sortsel').addEventListener('change', renderProds);
 document.getElementById('fclear').addEventListener('click', function(){ resetFilters(false); renderProds(); });
+
+(function(){
+  var more = document.getElementById('prod-more');
+  more.addEventListener('click', drawMore);
+  if(!('IntersectionObserver' in window)) return;   // 対応していない端末はボタンで続きを出す
+  var watch = new IntersectionObserver(function(entries){
+    if(!entries[entries.length - 1].isIntersecting) return;
+    drawMore();
+    watch.unobserve(more);   // 描き足してもボタンが画面内に残るときに、もう一度判定させる
+    watch.observe(more);
+  });
+  watch.observe(more);
+})();
 
 buildBreweryFilter();
 buildStyleSelect();

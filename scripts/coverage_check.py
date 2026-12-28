@@ -125,8 +125,11 @@ def check_shopify(source: dict, products: list, report: dict, last_updated: date
             by_handle.setdefault(k, []).append(rec)
     live_handles = {p["handle"] for p in catalog}
 
+    by_listing: dict = {}
+    for rec in stored:
+        by_listing.setdefault(up.listing_key(rec), []).append(rec)
     r = {"live_total": len(catalog), "registered": len(stored), "A1": [], "A2": Counter(), "A2_titles": {}, "A3": [],
-         "A5": [], "B1": [], "B3": [], "parse_errors": []}
+         "A5": [], "B1": [], "B3": [], "parse_errors": [], "duplicate_listings": 0}
     # フィードの中身(登録対象かを問わない全体): 売り切れ商品がどれだけ長くフィードに残っているか。
     # 「在庫が無くなるとWEB表示が消える」商品でも、フィード(裏)には残っているかの確認用(2026-11-26、ユーザーの指摘)
     today = date.today()
@@ -163,7 +166,11 @@ def check_shopify(source: dict, products: list, report: dict, last_updated: date
         if not matches:
             item = {"handle": handle, "title": p["title"][:70], "published": str(pub) if pub else None,
                     "vendor": p.get("vendor"), "type": p.get("product_type"), "in_stock": instock}
-            if instock or up.include_sold_out(key):  # ブルワリー自身のショップ(京都醸造)は売り切れも登録対象
+            if instock or up.include_sold_out(key):  # 売り切れも登録対象の収集元(小売店・京都醸造)
+                if (not instock and source.get("kind") == "retailer" and not up.recently_published(p)
+                        and any(up.same_release(rec, x) for x in by_listing.get(up.listing_key(rec), []))):
+                    r["duplicate_listings"] += 1  # 同じ銘柄の缶サイズ違い・再掲載(取り込みでも1件にまとめる)
+                    continue
                 item["after_last_run"] = bool(pub and pub >= last_updated)  # 同じ日の公開は、週次の後か前か分からないので「次の週次が入れる」側に倒す
                 r["A1"].append(item)
             elif pub and pub >= cutoff:
@@ -506,6 +513,8 @@ def main():
                   f" … 売り切れ商品もフィード(裏)には残っている")
             show("A1 収集対象なのに未登録", r["A1"],
                  lambda x: f"{'[公開が前回更新の後]' if x['after_last_run'] else '[前回更新より前に公開]'} {x['published']} {x['title']} ({x['vendor']})")
+            if r.get("duplicate_listings"):
+                print(f"   (同じ銘柄の缶サイズ違い・再掲載として登録しない売り切れ品: {r['duplicate_listings']}件)")
             print(f"\nA2 除外条件で外れている在庫あり商品: {sum(r['A2'].values())}件  内訳: {dict(r['A2'])}")
             for reason, titles in r["A2_titles"].items():
                 print(f"   [{reason}] " + " / ".join(titles[:4]) + (" ..." if len(titles) > 4 else ""))

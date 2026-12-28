@@ -18,6 +18,7 @@ hop-automation/
 │   ├── coverage_check.py      # 登録漏れ・更新漏れの総チェック（読み取り専用。GitHub上のcoverage-check.ymlで実行する。--lightは収集元のサイトに触れない軽い点検）
 │   ├── recent_additions.py    # 直近N日に登録された商品を、gitの履歴から旗つきで一覧する（読み取り専用。手元の確認タスク用。test_recent_additions.pyでテスト）
 │   ├── test_coverage_light.py # 軽い点検のテスト（収集元を取りに行く関数が呼ばれたら失敗にする。ネットワークに出ない）
+│   ├── test_past_sold_out.py  # 過去の売り切れ品の取り込み(同じ銘柄のまとめ方・公開日での登録・グッズ除外)のテスト（ネットワークに出ない）
 │   ├── probe_shopify.py       # 新しいShopify系の収集先の下見（GitHub上のprobe-shopify.ymlで実行。products.jsonを1回だけ取って構造を要約）
 │   ├── test_wcb.py            # West Coast Brewingの「w/」行(ホップ欄)の解析のテスト（wcb_hops）
 │   ├── test_kyoto.py          # 京都醸造の解析のテスト（scripts/fixtures/の実物の抜粋を使う）
@@ -315,8 +316,17 @@ Shopify系(Antenna America / Southbound)は、各サイトが公開しているS
 
 - **売り切れでも直近に公開された商品は登録する**(`RECENT_SOLDOUT_DAYS`、既定14日)。週次は火曜朝に在庫を1回見るだけなので、
   公開後その週のうちに売り切れた限定品・予約枠は「在庫あり」の判定だけだと永久に見えない(Topa Topa/The Bruery等の予約枠8件が公開4日で完売、
-  Heavy Riffの1件は登録されないまま26日経っていた)。公開から古い売り切れ品(過去の廃盤・完売)は従来どおり登録しない。
+  Heavy Riffの1件は登録されないまま26日経っていた)。公開から古い売り切れ品は、**2026-12-29からは小売店でも登録する**(下の「過去の売り切れ品の蓄積」)。
   該当したidは `last_run_summary.json` の `new_products_sold_out`。取りこぼしを一括補充するときは `HOP_RECENT_SOLDOUT_DAYS=45` のように広げて1回だけ実行する
+- **過去の売り切れ品の蓄積(2026-12-29、ユーザー「収集できるものは収集してデータに蓄積させること」)**: Antenna・Southboundも`include_sold_out`
+  (`update_sources.json`)で、Shopifyのフィードに売り切れ後も残る商品を全て登録する。初回でAntennaから**2,158件**を追加(2332→4490件。Southboundは売り切れ品を
+  ストアから消すので追加なし)。ルール: ①いまの商品を登録してから、残った過去の掲載を足す ②**同じ蔵元・同じ名前で、度数・ホップも食い違わない掲載(缶サイズ違い・再掲載)は
+  1件にまとめる**(169件を省略。度数かホップが違えば別の仕込みとして残す。名前の先頭に蔵元名が残る表記も同じ名前とみなす。`listing_key`/`same_release`。
+  月次監査の重複候補も同じ判定で、中身の違う組は挙げない) ③`added`は商品の公開日(NEWバッジや「新着順」が乱れない)
+  ④`(19.2oz)`のような容量表記は名前から外す ⑤グッズ(蔵元欄が`Antenna America`)は対象外。ビール以外の除外は今までと同じ。
+  取り込みで出た表記ゆれは`HOP_NAME_FIXES`、出典の無い名前は`KNOWN_UNRESOLVED_HOPS`。**数値の根拠が無い加工品(〜 Cryo/Lupulin/Oil等)は品種そのものに寄せない**。
+  回帰テストは`test_past_sold_out.py`。件数が多いので`recent_additions.py`は登録日が古い商品を件数だけ出す(`--all`で全件)。
+  画面は一覧を100件ずつ描く(`products_tab.js`の`PAGE_SIZE`。全件を一度に描くとPCでも1.5秒以上かかった)
 - **vendor="Mix"の除外を外した**。実体はビールのミックスパックで、大文字の`MIX`(14件)や`set-`のセットは元から収集対象だったのに、
   綴りが違うだけの`Mix`だけ除外されていた(49th State Brewing Mix Packが在庫ありで未登録)。Southboundの`Set`型(Eclipse瓶セット・Tシャツ付きセット)は
   中身が個別に登録済みの銘柄かグッズなので、従来どおり収集しない

@@ -39,6 +39,14 @@ check("new_products picks ids absent from the base, in order", [p["id"] for p in
 check("new_products with identical lists", ra.new_products(cur, cur), [])
 check("a removed product is not reported", [p["id"] for p in ra.new_products(cur, base)], [])
 
+# ---- split_backfill: 登録日(added)が古いものは過去分の取り込み ----
+today_s = date(2026, 12, 29)
+mix = [dict(prod("fresh"), added="2026-12-28"), dict(prod("edge"), added="2026-11-26"),
+       dict(prod("old"), added="2026-11-25"), dict(prod("blank"), added="")]
+recent_p, old_p = ra.split_backfill(mix, today_s, 3)
+check("split_backfill keeps recent, edge and undated items", [p["id"] for p in recent_p], ["fresh", "edge", "blank"])
+check("split_backfill moves long-ago publish dates aside", [p["id"] for p in old_p], ["old"])
+
 # ---- flags_for ----
 check("clean product has no flags", ra.flags_for(prod("x"), KNOWN), [])
 check("no hops", ra.flags_for(prod("x", hops=()), KNOWN), ["NO_HOPS"])

@@ -38,6 +38,7 @@ import os
 import re
 import sys
 import time
+import unicodedata
 from datetime import date, timedelta
 from pathlib import Path
 from urllib.parse import quote
@@ -70,7 +71,10 @@ REQUEST_DELAY = 1.2  # seconds between requests - be polite to small retail site
 #    Trademark ミリーちゃん Mix Pack等)で、大文字の"MIX"(14件)や"set-"のセット商品は元から収集対象なのに、
 #    綴りが違うだけの"Mix"だけ除外されていた(総チェックで在庫あり1件の登録漏れを発見)。
 ANTENNA_EXCLUDE_VENDORS = {"Merchandise", "Cheese", "Food&sauce", "Food", "Liquor", "Pickles",
-                           "Hard Seltzer", "Hard Sparkling Tea", "Hard Tea"}
+                           "Hard Seltzer", "Hard Sparkling Tea", "Hard Tea",
+                           # 2026-12-29: 過去の売り切れ品を取り込むと、グッズ(栓抜き・グラス・Tシャツ等、商品番号m始まりの17件)がvendor=店名で
+                           # 紛れていた(ビール・セットには1件も使われていない)
+                           "Antenna America"}
 # "Hard Tea"(2026-12-02): Night Shift Boston Tea Party(紅茶+ウォッカのハードティー)4件が12-01の週次で混入した。
 #   保存されたstyleが"Hard Tea"(=スペック欄が無いのでvendor)だったため、vendorとタグの両方に足す
 ANTENNA_EXCLUDE_TAGS = {"RTD", "Non Alcohol", "Food", "Food & Sauces", "Hard Seltzer", "Hard Tea"}
@@ -294,6 +298,45 @@ HOP_NAME_FIXES = {
     "ADHA1631": "ADHA 1631", "Adha218": "ADHA 218",  # 試験コード。WCBの「ADHA 1631」(KNOWN_UNRESOLVED_HOPS)と同じ書き方に揃える
     "Idaho": "Idaho 7",  # Blacktide MONSTER GOLD。ホップ欄は「Idaho」だが、同じページの説明文に「StrataとIdaho 7が生み出す」とある(2026-12-28)
     "Ishinomai Cascade": "Ishinomaki Cascade",  # 石巻市で栽培されたCascade(ALL DAY PROST!)。蔵元の綴りミス
+    # --- 2026-12-29 Antennaの過去の売り切れ品を取り込んで出た表記 ---
+    # 試験番号と商品名(YCHの公表で確認: HBC 586=Krush、682=Pahto、692=Talus、1019=Dolcita)
+    "HBC-586": "Krush", "HBC586": "Krush", "586": "Krush", "HBC 586 Cryo": "Krush Cryo", "HBC586Cryo": "Krush Cryo",
+    "630 Experimental": "HBC 630", "630 Experimental 360": "HBC 630",
+    "HBC-638": "HBC 638", "HBC638": "HBC 638", "HBC-472": "HBC 472", "HBC692": "Talus", "HBC 692": "Talus",
+    "Pahto": "HBC 682", "HBC1019": "Dolcita", "HBC 1019": "Dolcita", "Dolcita (HBC 1019)": "Dolcita",
+    "HBC 1019 Cryo": "Dolcita Cryo",
+    "843": "HBC 843", "843 Hops": "HBC 843",  # Stoneの説明文が「HBC843」と明記(Notorious POG)
+    # 綴りミス・別表記
+    "Azzaca": "Azacca", "US Azacca": "Azacca",
+    "Falconers Flight": "Falconer's Flight", "Veterans Blend": "Veterans' Blend", "Millenium": "Millennium",
+    "Seven C's": "Falconer's Flight 7Cs",  # 「7C's」ブレンドの読み下し(Smog City Dynamic Pressure)
+    "Pacific Crest": "Pacific Crest Blend",  # チャートの項目名から"Blend"が省かれた形
+    "German Magnum": "Magnum", "AND NUGGET": "Nugget", "Tradition": "Hallertauer Tradition",
+    "Tettnag": "Tettnanger", "Tettnager": "Tettnanger", "Hallertau Mittlefrueh": "Hallertauer Mittelfruher",
+    "Hüell Melon": "Huell Melon", "Mosiac": "Mosaic", "Moteuka": "Motueka", "Enigam": "Enigma", "Eureka!": "Eureka",
+    "Motueka Hops": "Motueka", "Amarillo Hops": "Amarillo", "Idaho-7": "Idaho 7", "Idaho 7 hops": "Idaho 7",
+    "米国産：Triumph": "Triumph", "Columbus/CTZ": "Columbus",
+    # 産地・農場・供給元の修飾(品種は同じ)。American Noble Citraは説明文が「2種類のCitraホップ」と明記
+    "American Noble Citra": "Citra", "Australian Galaxy": "Galaxy", "English Challenger": "Challenger",
+    "English Target": "Target", "Hop Yard Nugget": "Nugget", "Oasis Farms Simcoe": "Simcoe", "YCH 301 Simcoe": "Simcoe",
+    "Tributary Hop Farms Cryo Simcoe": "Simcoe Cryo", "Double R Ranches Cryo Mosaic": "Mosaic Cryo",
+    "New Zealand Cascade": "Cascade", "New Zealand Cascade( New Zealand Taiheke)": "Cascade", "Colorado Cascade": "Cascade",
+    "Deep Cut Cascade": "Cascade", "Aroostook Hops Cascade": "Cascade",
+    # 「Nelson」=Nelson Sauvin。"Nelson Bliss"は同じ欄にNelson Sauvinと別々に書かれる別物なので寄せない
+    "Freestyle Hop Nelson": "Nelson Sauvin", "NZ Nelson": "Nelson Sauvin", "NZ Nelson Sauvin": "Nelson Sauvin",
+    "Nelson SubZero Kief": "Nelson Sauvin Kief",
+    # 加工品の語順違い・大文字小文字(加工品は品種そのものと分けて扱う。香りの出典が無いものは未解決扱い)
+    "Cryo Simcoe": "Simcoe Cryo", "Cryo-Loral": "Loral Cryo", "Cryo-Columbus": "Columbus Cryo", "Cryo-Chinook": "Chinook Cryo",
+    "Cryo-Citra": "Citra Cryo", "Cryo-Sabro": "Sabro Cryo", "Cryo-Pop": "Cryo Pop", "MANGO CRYO POP": "Mango Cryo Pop",
+    "Quantum Nelson": "Nelson Sauvin Quantum", "Lupomax-Mosaic": "Mosaic Lupomax", "Lupomax-Citra": "Citra Lupomax",
+    "CGX-Strata": "Strata CGX", "Citra-Incognito": "Citra Incognito",
+    "Chinook Hyperboost": "Chinook HyperBoost", "Mosaic Hyperboost": "Mosaic HyperBoost",
+    "Mosaic Lupulin Powder": "Mosaic Lupulin", "Citra Lupulin Powder": "Citra Lupulin",
+    "Citra lupulin": "Citra Lupulin", "Centennial lupulin": "Centennial Lupulin", "CTZ lupulin": "CTZ Lupulin",
+    "Azacca oil": "Azacca Oil", "Centennial oil": "Centennial Oil",
+    # 品種名ではない記載(形態だけ・注記)。「Blend of Noble Hops」はノーブルホップのブレンド
+    "Cryo": "", "Sub Zero Kief": "", "Flex Extract": "", "Aged Hops": "", "Aged Whole-Leaf Hops": "", "Varying Hops": "",
+    "experimental hops": "", "two in-development hops": "", "other danky hops": "", "Blend of Noble Hops": "Noble",
 }
 
 # 区切り文字が抜けて1語になっている記載(Vertereの入力ミス)を、複数のホップに展開する
@@ -306,6 +349,9 @@ HOP_TOKEN_EXPANSIONS = {
     "Nelson Simcoe": ["Nelson Sauvin", "Simcoe"],
     # WCB Slow Motionの「w/Idaho7, El Dorado # El Dorado CGX」(公式ページで2026-12-22確認)。区切りが"#"と書かれている
     "El Dorado # El Dorado CGX": ["El Dorado", "El Dorado CGX"],
+    # 2026-12-29 Antennaの過去の売り切れ品(区切りのカンマ抜け・銘柄注記のまとめ書き)
+    "Citra Superdelic": ["Citra", "Superdelic"],
+    "Callistaドイツ産：Bitburger signature Siegelhopfen": ["Callista", "Bitburger Siegelhopfen"],
 }
 
 _HOP_TABLES = {}
@@ -328,7 +374,11 @@ def normalize_brewery(name: str) -> str:
 def normalize_hop(name: str) -> str:
     # 商標記号を除き、カーリーアポストロフィ(’)をASCII(')に揃える(Antenna表記の"Falconer’s Flight"対策。
     # アロマチャート側の名前はVeterans' Blend等と同じASCIIなので、揃えないと紐付かない)
-    name = name.replace("®", "").replace("™", "").replace("’", "'").strip()
+    name = name.replace("®", "").replace("™", "").replace("’", "'").replace("‘", "'")
+    name = re.sub(r"[\u200b\u200c\u200d\u2060\ufeff]", "", name).strip()  # 見えない文字(Antennaの「Cascade⁠」等)
+    # 投入のしかたの注記は品種名ではない: 「Chinook (dry hop)」「Warrior (bittering)」「Columbus (Kettle)」
+    name = re.sub(r"\s*\((?:all\s+)?(?:dry[\s-]*hop(?:ped)?|bittering|kettle|whole[\s-]+cone(?:\s+wet\s+hop)?)\)$", "",
+                  name, flags=re.I)
     # NZ Hopsの濃縮品「Hop Kief」はチャート側では「<品種> Kief」の表記("Riwaka Hop Kief"→"Riwaka Kief")
     name = re.sub(r"\s+Hop\s+Kief$", " Kief", name, flags=re.I)
     if name in HOP_NAME_FIXES:
@@ -345,6 +395,7 @@ def split_hops(raw: str) -> list[str]:
     if raw.strip() in ("", "-"):
         return []
     raw = raw.replace("&amp;", "&")
+    raw = re.sub(r",\s*Cryo(?=\s*(?:[,、]|$))", " Cryo", raw)  # 「Simcoe,Cryo」= Simcoe Cryo の区切り間違い
     out = []
     for part in re.split(r",|、|\s+and\s+|&|•", raw):
         part = part.strip()
@@ -356,7 +407,7 @@ def split_hops(raw: str) -> list[str]:
         n = normalize_hop(part)
         if n:
             out.append(n)
-    return out
+    return list(dict.fromkeys(out))  # 別名を寄せた結果の重複(「Azzaca, Azacca」等)は1つにする
 
 
 def handle_from_url(url: str) -> str:
@@ -488,8 +539,41 @@ def source_cfg(source_key: str) -> dict:
 
 
 def include_sold_out(source_key: str) -> bool:
-    """売り切れでも収集対象にするソースか(ブルワリー自身のオンラインショップ=ラインナップが目的)。update_sources.jsonのscope.include_sold_out"""
-    return bool((source_cfg(source_key).get("scope") or {}).get("include_sold_out"))
+    """売り切れでも収集対象にするソースか。ブルワリー自身のオンラインショップ(京都醸造、scope.include_sold_out=ラインナップが目的)と、
+    小売店(Antenna/Southbound、直下のinclude_sold_out。2026-12-29、ユーザー「収集できるものは収集してデータに蓄積させること」)。"""
+    cfg = source_cfg(source_key)
+    return bool(cfg.get("include_sold_out") or (cfg.get("scope") or {}).get("include_sold_out"))
+
+
+def listing_key(rec: dict) -> tuple:
+    """同じ銘柄の別の掲載(缶サイズ違い・再掲載)をまとめるためのキー: (蔵元, 名前)を英数字と日本語だけにして比べる。
+    名前の先頭に蔵元名が残った掲載(「Modern Times West Coast IPA」と「West Coast IPA」)は同じ名前とみなす"""
+    name = unicodedata.normalize("NFKC", rec.get("name") or "").strip()
+    maker = normalize_brewery(rec.get("brewery") or "").strip()
+    short = re.sub(r"(?:\s+(?:Brewing|Brewery|Beer|Company|Co\.?))+$", "", maker, flags=re.I)
+    for prefix in (maker, short):
+        if prefix and name.lower().startswith(prefix.lower() + " "):
+            name = name[len(prefix):].strip()
+            break
+    brewery = re.sub(r"[^a-z0-9]", "", maker.lower())
+    return brewery, re.sub(r"[^a-z0-9぀-ヿ一-鿿]", "", name.lower())
+
+
+def same_release(a: dict, b: dict) -> bool:
+    """蔵元と名前が同じ2件が同じ中身(缶サイズ違いの掲載など)か。度数かホップが食い違えば別の仕込みとして両方残す。
+    度数がどちらかに無いときは名前だけでは決められないので、スタイルの細分類も食い違わないことを条件にする。"""
+    va, vb = sc.parse_abv(a.get("abv")), sc.parse_abv(b.get("abv"))
+    if va is not None and vb is not None and abs(va - vb) > 0.05:
+        return False
+    ha = {hop_core(h) for h in a.get("hops") or []}
+    hb = {hop_core(h) for h in b.get("hops") or []}
+    if ha and hb and ha != hb:
+        return False
+    if va is None or vb is None:
+        sa, sb = (a.get("style") or "").strip(), (b.get("style") or "").strip()
+        if sa and sb and sc.classify_style(sa, a.get("name", ""))[1] != sc.classify_style(sb, b.get("name", ""))[1]:
+            return False
+    return True
 
 
 def shopify_scope(p: dict, source_key: str) -> tuple[bool, str]:
@@ -687,7 +771,7 @@ def parse_antenna_product(p: dict, source_key: str, base_url: str) -> dict:
     tagged = re.match(r"^(?:(?:【[^】]*】|＼[^／]*／|《[^》]*》)\s*)+(?=[A-Za-z0-9])(.*)$", name)
     if tagged and not re.search(r"[぀-ヿ一-龯]", tagged.group(1)):
         name = tagged.group(1)
-    name = re.sub(r"\s*\(\d+\s*ml\).*$", "", name).strip()
+    name = re.sub(r"\s*\(\d+(?:\.\d+)?\s*(?:ml|oz)\).*$", "", name, flags=re.I).strip()  # "(473ml)"・"(19.2oz)"
     if brewery and name.startswith(brewery):
         name = name[len(brewery):].strip()
     elif p.get("product_type") and name.startswith(p["product_type"]):
@@ -2043,6 +2127,8 @@ def main():
     unknown_hops_seen: set[str] = set()
     hops_from_description_log: list[dict] = []  # スペック欄が空で、説明文から補ったホップ(確認用に要約へ残す)
     new_sold_out: list[str] = []  # 売り切れだが直近に公開されたため登録した商品のid
+    past_sold_out_added: list[str] = []  # 小売店の過去の売り切れ品として登録した商品のid
+    past_listings_skipped: list[str] = []  # 同じ銘柄の掲載(缶サイズ違い等)が登録済みなので登録しなかった過去の掲載のハンドル
     refreshed_log: list[dict] = []  # 登録済み商品に適用した更新(旧->新)
     refresh_review_log: list[dict] = []  # 更新したいが人の確認が要るもの
     refresh_errors: dict[str, str] = {}
@@ -2127,6 +2213,64 @@ def main():
                 raise RuntimeError(f"products.json feed returned no products ({base_url}); "
                                    f"site down, blocked, or feed format changed")
 
+            past: list = []  # 小売店の過去の売り切れ品(公開が古い)。いまの商品を登録した後で、同じ銘柄の掲載と重ならない分を登録する
+            filled_early: set = set()  # 重複の判定のために、登録より先に説明文からホップを補った掲載のハンドル
+
+            def fill_from_description(p, record):
+                """スペック欄が空でも説明文に品種名があれば補う(辞書ベースの決定的な抽出。ルールはhop_text.py)。補ったらTrue"""
+                if record.get("hops"):
+                    return False
+                desc_hops = hops_from_description(body_full_text(p.get("body_html", "")), known_hops)
+                if desc_hops:
+                    record["hops"] = desc_hops
+                return bool(desc_hops)
+
+            def register(p, record, existing, sold_out_past=False):
+                handle = p["handle"]
+                if existing:
+                    # 同じハンドルを別商品の旧レコードが使っている(=ハンドル再利用)。旧レコードには
+                    # 一切触れず、新商品は衝突しない別IDで追加する(urlが本来のハンドルを保持するので、
+                    # 次回以降は上の判定で既知として扱われ、重複追加されない)。
+                    n = 1
+                    while f"{handle}-recycled{n}" in known_ids:
+                        n += 1
+                    record["id"] = f"{handle}-recycled{n}"
+                    recycled_handles.append(handle)
+
+                if source.get("page_parser") == "kyoto":
+                    # ホップ・度数・スタイルは商品ページの「スペック」タブにある。取れなければ登録を見送り次回に再試行する
+                    # (feedの紹介文だけの中途半端な記録を作らない)
+                    page = fetch_url_retry(f"{base_url}/products/{handle}")
+                    time.sleep(REQUEST_DELAY)
+                    if not page:
+                        page_fetch_failed.append(handle)
+                        return
+                    enrich_kyoto_record(record, parse_kyoto_page(page), known_hops)
+
+                if fill_from_description(p, record) or handle in filled_early:
+                    hops_from_description_log.append({"id": record["id"], "name": record["name"], "hops": record["hops"]})
+
+                if not record.get("hops") and client and not sold_out_past:
+                    extra_hops = recheck_description_for_hops(client, record)
+                    if extra_hops:
+                        record["hops"] = extra_hops
+
+                for h in record["hops"]:
+                    if h not in known_hops:
+                        unknown_hops_seen.add(h)
+
+                # ブルワリー自身のショップ(added_from=published_at)と小売店の過去の売り切れ品は、公開日で登録する
+                # (一括で入った分の全件にNEWバッジが付くのを避ける)
+                published = (p.get("published_at") or "")[:10]
+                record["added"] = (published if published and (sold_out_past or source.get("added_from") == "published_at")
+                                   else str(date.today()))
+                data["products"].append(record)
+                added.append(record)
+                known_ids.add(record["id"])
+                records_by_handle.setdefault(handle, []).append(record)
+                if not sold_out_past and source.get("kind") == "retailer" and not in_stock(p):
+                    new_sold_out.append(record["id"])
+
             for p in catalog:
                 handle = p["handle"]
                 if not shopify_scope(p, source_key)[0]:
@@ -2160,53 +2304,34 @@ def main():
                     continue
 
                 instock = in_stock(p)
-                if not instock and not recently_published(p) and not include_sold_out(source_key):
-                    continue  # 売り切れで、直近の公開でもない(=過去の廃盤・完売品)は登録しない(ブルワリー自身のショップは売り切れも対象)
-                if existing:
-                    # 同じハンドルを別商品の旧レコードが使っている(=ハンドル再利用)。旧レコードには
-                    # 一切触れず、新商品は衝突しない別IDで追加する(urlが本来のハンドルを保持するので、
-                    # 次回以降は上の判定で既知として扱われ、重複追加されない)。
-                    n = 1
-                    while f"{handle}-recycled{n}" in known_ids:
-                        n += 1
-                    record["id"] = f"{handle}-recycled{n}"
-                    recycled_handles.append(handle)
-
-                if source.get("page_parser") == "kyoto":
-                    # ホップ・度数・スタイルは商品ページの「スペック」タブにある。取れなければ登録を見送り次回に再試行する
-                    # (feedの紹介文だけの中途半端な記録を作らない)
-                    page = fetch_url_retry(f"{base_url}/products/{handle}")
-                    time.sleep(REQUEST_DELAY)
-                    if not page:
-                        page_fetch_failed.append(handle)
+                if not instock and not recently_published(p):
+                    if not include_sold_out(source_key):
+                        continue  # 売り切れで直近の公開でもないものは、include_sold_outの収集元(小売店・京都醸造)以外は登録しない
+                    if source.get("kind") == "retailer":
+                        past.append((p, record, existing))
                         continue
-                    enrich_kyoto_record(record, parse_kyoto_page(page), known_hops)
+                register(p, record, existing)
 
-                if not record.get("hops"):
-                    # スペック欄が空でも説明文に品種名があれば補う(辞書ベースの決定的な抽出。ルールはhop_text.py)
-                    desc_hops = hops_from_description(body_full_text(p.get("body_html", "")), known_hops)
-                    if desc_hops:
-                        record["hops"] = desc_hops
-                        hops_from_description_log.append({"id": record["id"], "name": record["name"], "hops": desc_hops})
-
-                if not record.get("hops") and client:
-                    extra_hops = recheck_description_for_hops(client, record)
-                    if extra_hops:
-                        record["hops"] = extra_hops
-
-                for h in record["hops"]:
-                    if h not in known_hops:
-                        unknown_hops_seen.add(h)
-
-                # ブルワリー自身のショップ(added_from=published_at)は、公開日で登録する(初回の一括登録でNEWバッジが全件に付くのを避ける)
-                record["added"] = ((p.get("published_at") or "")[:10]
-                                   if source.get("added_from") == "published_at" and p.get("published_at") else str(date.today()))
-                data["products"].append(record)
-                added.append(record)
-                known_ids.add(record["id"])
-                records_by_handle.setdefault(handle, []).append(record)
-                if not instock and not include_sold_out(source_key):
-                    new_sold_out.append(record["id"])
+            if past:
+                # 過去の売り切れ品。同じ銘柄の缶サイズ違いや再掲載は1件にまとめる(ホップ・画像があり、公開が新しい掲載を残す)
+                listed: dict = {}
+                for rec in data["products"]:
+                    if rec.get("source") == source_key:
+                        listed.setdefault(listing_key(rec), []).append(rec)
+                # 保存する形(説明文から補ったホップを含む)で比べる
+                filled_early.update(p["handle"] for p, record, _ in past if fill_from_description(p, record))
+                past.sort(key=lambda x: x[0].get("published_at") or "", reverse=True)
+                past.sort(key=lambda x: (not x[1].get("hops"), not x[1].get("image")))
+                for p, record, existing in past:
+                    key = listing_key(record)
+                    if any(same_release(record, r) for r in listed.get(key, [])):
+                        past_listings_skipped.append(p["handle"])
+                        continue
+                    count = len(added)
+                    register(p, record, existing, sold_out_past=True)
+                    if len(added) > count:
+                        listed.setdefault(key, []).append(added[-1])
+                        past_sold_out_added.append(added[-1]["id"])
         except Exception as e:  # 1サイトの不具合(通信エラー・サイト構造の変更)で他の収集元の更新を止めない
             key = source.get("source_key") or source.get("name", "?")
             source_errors[key] = f"{type(e).__name__}: {e}"
@@ -2224,6 +2349,9 @@ def main():
         print(f"[note] {len(new_sold_out)} of the new product(s) were sold out but published within the last "
               f"{RECENT_SOLDOUT_DAYS} days (registered so that limited releases that sell out between runs "
               f"are not missed): {', '.join(new_sold_out)}")
+    if past_sold_out_added or past_listings_skipped:
+        print(f"[note] {len(past_sold_out_added)} past sold-out product(s) added (dated by their publish date); "
+              f"{len(past_listings_skipped)} other listing(s) of an already listed beer skipped")
     if refreshed_log:
         print(f"\nRefreshed {len(refreshed_log)} registered product(s) to match the site's current listing:")
         for e in refreshed_log:
@@ -2285,6 +2413,8 @@ def main():
                 "hops_from_description": hops_from_description_log,
                 "new_products_without_hops": no_hops_new,
                 "new_products_sold_out": new_sold_out,
+                "past_sold_out_added": len(past_sold_out_added),
+                "past_listings_skipped": len(past_listings_skipped),
                 "refreshed": refreshed_log,
                 "refresh_review": refresh_review_log,
                 "refresh_errors": refresh_errors,
