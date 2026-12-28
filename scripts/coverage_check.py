@@ -60,7 +60,12 @@ BLACKTIDE_IMPORT_DATE = "2026-12-21"  # Blacktide Brewingの全件取り込み�
 DETAIL_LIMIT = 12                 # 各項目の詳細表示の上限
 # B3で「別ハンドルで再掲載(二重登録の疑い)」と出たが、目で確かめて別の銘柄だったもの(偽陽性)。毎回の失敗通知を避けるため除外する。
 # Wormtown Be Juicy Hazy IPAは、候補のBe Wild/Be Smoothが別のビール(2026-11-26確認)。確認したら理由つきで足す
-NOT_RELOCATED = {"b131-c12003"}
+NOT_RELOCATED = {
+    "b131-c12003",
+    # Firestone Walker「Mind Haze」本体(355ml 6.7%)。同じ語を含むのは別の派生ビール(Brain Melter 8.5%・Cosmic Crusher 9.5%、568ml)と
+    # 6本セットだけで、本体の再掲載ではない(2026-12-29にカタログの度数と題名で確認)
+    "b047-c12060",
+}
 # A5で「対象の型なのに題名だけで除外された」と出たが、目で確かめて本当にセット/パックだったもの(商品のhandleで足す。理由をコメントに)。
 # 題名の語が別の語に当たっただけなら、ここでなく update_sources.json の scope.exclude_title_regex を直す
 REVIEWED_TITLE_EXCLUDED = {

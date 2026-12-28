@@ -116,6 +116,16 @@ BREWERY_ALIASES = {
     "hiwire": "Hi-Wire Brewing",
     "paperback": "Paperback Brewing",
     "stone": "Stone Brewing",
+    # 2026-12-29の総チェックで、同じ蔵元が2つの表記に分かれて絞り込みに出ていた分(キーは英数字だけを小文字にしたもの)
+    "allagashbrewing": "Allagash Brewing",
+    "allagashbrewingcompany": "Allagash Brewing",
+    "bootstrapbrewing": "Bootstrap Brewing",
+    "bootstrapbrewingcompany": "Bootstrap Brewing",
+    "societe": "Societe Brewing",
+    "societebrewing": "Societe Brewing",
+    "societebrewingcompany": "Societe Brewing",
+    "mix": "Mix",  # Antennaのミックスパック。大文字の「MIX」表記がある
+    "losangelesaleworks": "LA Ale Works",  # Antennaの蔵元コードb095は同じ(2026-12-29)
 }
 
 # ホップ名の表記ゆれ・タイプミス・商標記号・略記の正規化(過去のデータ補完作業で判明したもの)。

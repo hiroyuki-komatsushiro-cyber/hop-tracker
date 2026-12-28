@@ -455,6 +455,11 @@ Shopify系(Antenna America / Southbound)は、各サイトが公開しているS
     **ホップ欄の整形を収集先共通の`normalize_hop_row`/`hop_row_names`にした**(括弧つきの加工品・行替え・ゼロ幅文字・「Mt. Hood」の誤分割の修正を含む。既存の収集先の保存データ(1767件)に当てて差が出ないことを確認済み:
     旧コードで割れた「Mt. Hood」2件だけが直る)。`HOP_NAME_FIXES`にBlacktide・奈良の綴りゆれを追加した(Hüll Melon・Simocoe・Cenntenial・Equanot Cryo・BRU-1・Ishinomai Cascade等。実物のページに出た表記だけ)。
     スタイル分類に`Belgo`(奈良の看板スタイル American-Belgo-Style Ale=13銘柄)と`Dortmunder`を足した(`style_class.py`)
+  - **ユーザー依頼の総チェック(2026-12-29、「Green Cheekなどが追加されているので登録店舗・ブルワリーを総チェック」)**: GitHub上で全7収集元を更新+full点検し、
+    在庫あり・収集対象の登録漏れは0(A1・A3・A4・A5なし)。Green Cheekはショップの掲載30件のうち在庫ありの7件(12/18・12/21入荷の缶6種と6本セット)が全て登録済み。
+    指摘は二重登録の疑い4件だけで、3件は同じ銘柄の別ハンドル(Cali-Squeeze→b047-c12138a、Fear.Movie.Lions→b010-c16129、Mind Haze 3種セット→set-31-sep-28)へurlを付け替え、
+    Mind Haze本体は別の派生ビールの引っかかり(`NOT_RELOCATED`)。あわせて同じ蔵元が2表記に分かれて絞り込みに出ていた5組(Allagash・Bootstrap・Societe・MIX・Los Angeles Ale Works)を
+    `BREWERY_ALIASES`で統一した。**新しい蔵元は、別表記が同じ蔵元コード(Antennaのハンドル先頭bNNN)に並んでいないかを見ると見つけやすい**
 
 ## 月次監査（scripts/audit_catalog.py）
 

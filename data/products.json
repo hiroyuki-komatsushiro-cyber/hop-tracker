@@ -1299,7 +1299,7 @@
     {
       "id": "b095-c16002",
       "name": "Chromatic Juicy DIPA",
-      "brewery": "Los Angeles Ale Works",
+      "brewery": "LA Ale Works",
       "style": "DIPA",
       "abv": "8.5%",
       "hops": [
@@ -3592,7 +3592,7 @@
       "style": "Wheat Beer",
       "abv": "5%",
       "hops": [],
-      "url": "https://www.antenna-america.com/products/b047-c12138",
+      "url": "https://www.antenna-america.com/products/b047-c12138a",
       "added": "2026-08-17",
       "image": "https://cdn.shopify.com/s/files/1/0464/5673/3857/files/Cali-SqueezeBloodOrange2024_6e5b6368-c268-45d3-9584-7f824c6a4618.png?width=400",
       "description": "ブラッドオレンジ果汁を投入したWheat Beer。カリフォルニアの眩しい太陽が感じられるオレンジの果汁感。Firestone Walkerのあるカリフォルニア州は全米の中でも特に住み心地の良い州として知られています。オープンでフレンドリーな人々、新鮮でオーガニックな野菜や果実、思わず息をのむ絶景だらけの海岸線や山々、そして年中降り注ぐ心地良い太陽の光。我々の目標はこのカリフォルニア州の魅力を一本の缶の中に詰め込むことでした。フルーツが主役とはいえ、ベースであるビールがしっかりと美味しくなければその魅力は半減してしまいます。Cali-Squeezeのベースとなるのは果実のフルーティーさをしっかりと引き立たせ、一方でスパイシーなクローブのようなキャラクターは控えめなHefeweizen。飲み口を柔らかくするために小麦を多目に使い、フルーツの味わいを邪魔しないようホップの種類と量を何度も試行錯誤しました。また、リッチなフレーバーをそのまま楽しんでいただくために完全に無濾過でパッケージングしています。",
@@ -5824,7 +5824,7 @@
     {
       "id": "b073-c16051",
       "name": "The Labyrinth",
-      "brewery": "Societe",
+      "brewery": "Societe Brewing",
       "style": "IPA",
       "abv": "7.3%",
       "hops": [
@@ -5986,7 +5986,7 @@
     {
       "id": "b073-c12029",
       "name": "The Pugilist",
-      "brewery": "Societe",
+      "brewery": "Societe Brewing",
       "style": "Irish Dry Stout",
       "abv": "4.8%",
       "hops": [],
@@ -5999,7 +5999,7 @@
     {
       "id": "b073-c12014",
       "name": "Bulbous Flowers",
-      "brewery": "Societe",
+      "brewery": "Societe Brewing",
       "style": "Hazy IPA",
       "abv": "7%",
       "hops": [],
@@ -6012,7 +6012,7 @@
     {
       "id": "b073-c12003",
       "name": "The Coachman",
-      "brewery": "Societe",
+      "brewery": "Societe Brewing",
       "style": "Session IPA",
       "abv": "4.9%",
       "hops": [
@@ -6030,7 +6030,7 @@
     {
       "id": "b073-c12001",
       "name": "The Pupil",
-      "brewery": "Societe",
+      "brewery": "Societe Brewing",
       "style": "San Diego IPA",
       "abv": "7.5%",
       "hops": [
@@ -6582,7 +6582,7 @@
     {
       "id": "oktoberfest6packs",
       "name": "《オクトーバーフェスト！》 Pils （3本）・Oktoberfest 2026 （3本）",
-      "brewery": "MIX",
+      "brewery": "Mix",
       "style": "アメリカンクラフトビール通販 Antenna America",
       "abv": "-",
       "hops": [],
@@ -6616,7 +6616,7 @@
         "Citra",
         "Krush"
       ],
-      "url": "https://www.antenna-america.com/products/firestone-walker-mind-haze-setof6bottles",
+      "url": "https://www.antenna-america.com/products/set-31-sep-28",
       "image": "https://cdn.shopify.com/s/files/1/0464/5673/3857/files/Firestone_mindhazeset.png?width=400",
       "description": "商品名：Firestone Walker Mind Haze (355ml) / マインド ヘイズ商品説明：ホップ由来の柑橘、草、松脂のような香りが溢れ出す。ジューシーでありながらもすっきりとした飲み心地のHazy IPAスタイル：Hazy IPAABV：6.2%IBU：40入数：2商品名：Firestone Walker Mind Haze Cosmic Crusher (355ml) / マインド ヘイズ コスミッククラッシャー商品説明：Mind Hazeを強烈に魔改造したJuicy Imperial IPA。パイナップルやマンゴーのような鮮烈な味わいと抜群の飲みごたえは森羅万象をも打ち砕く。スタイル：Juicy Imperial IPAABV：9.5%IBU：25入数：2商品名：Firestone Walker Galaxy Bender Hazy DIPA (355ml) / ギャラクシーベンダー商品説明：ギャラクシー、シトラ、クラッシュホップを使用したヘイジーな一本。濃厚なヘイズ感とピーチやプラムを思わせる豊かな果実味を楽しみながら、ゆっくりと時間をかけて味わいたくなる、遊び心あふれる仕上がりです。スタイル：Hazy DIPAABV：8.5%IBU：--入数：2",
       "source": "antenna",
@@ -6625,7 +6625,7 @@
     {
       "id": "c119-c12001",
       "name": "Allagash Rose Cider",
-      "brewery": "Allagash Brewing Company",
+      "brewery": "Allagash Brewing",
       "style": "Hard Cider",
       "abv": "6%",
       "hops": [],
@@ -6638,7 +6638,7 @@
     {
       "id": "b119-c16005",
       "name": "North Sky",
-      "brewery": "Allagash Brewing Company",
+      "brewery": "Allagash Brewing",
       "style": "Stout",
       "abv": "7.5%",
       "hops": [
@@ -6773,7 +6773,7 @@
     {
       "id": "b095-c16046",
       "name": "Steady Coastin' WC IPA",
-      "brewery": "Los Angeles Ale Works",
+      "brewery": "LA Ale Works",
       "style": "West Coast IPA",
       "abv": "6.8%",
       "hops": [
@@ -6791,7 +6791,7 @@
     {
       "id": "b095-c16043",
       "name": "POGua Fresca",
-      "brewery": "Los Angeles Ale Works",
+      "brewery": "LA Ale Works",
       "style": "Fruited Wheat",
       "abv": "5.5%",
       "hops": [],
@@ -6804,7 +6804,7 @@
     {
       "id": "b119-c12010",
       "name": "Allagash Lager",
-      "brewery": "Allagash Brewing Company",
+      "brewery": "Allagash Brewing",
       "style": "Lager",
       "abv": "5%",
       "hops": [
@@ -6822,7 +6822,7 @@
     {
       "id": "b119-c12009",
       "name": "Allagash Hazy IPA",
-      "brewery": "Allagash Brewing Company",
+      "brewery": "Allagash Brewing",
       "style": "Hazy IPA",
       "abv": "6.7%",
       "hops": [
@@ -6858,7 +6858,7 @@
     {
       "id": "b095-c16015",
       "name": "Full Thrust DIPA",
-      "brewery": "Los Angeles Ale Works",
+      "brewery": "LA Ale Works",
       "style": "Double IPA",
       "abv": "8.5%",
       "hops": [
@@ -6875,7 +6875,7 @@
     {
       "id": "b095-c16009",
       "name": "Dead Cowboy",
-      "brewery": "Los Angeles Ale Works",
+      "brewery": "LA Ale Works",
       "style": "Red Lager",
       "abv": "5.5%",
       "hops": [
@@ -6892,7 +6892,7 @@
     {
       "id": "b119-c12001",
       "name": "Allagash White",
-      "brewery": "Allagash Brewing Company",
+      "brewery": "Allagash Brewing",
       "style": "Belgian style Wheat",
       "abv": "5.2%",
       "hops": [
@@ -6909,7 +6909,7 @@
     {
       "id": "b119-b12004",
       "name": "Curieux",
-      "brewery": "Allagash Brewing Company",
+      "brewery": "Allagash Brewing",
       "style": "Barrel-aged Golden Ale",
       "abv": "10.2%",
       "hops": [
@@ -6925,7 +6925,7 @@
     {
       "id": "b119-b12003",
       "name": "Tripel",
-      "brewery": "Allagash Brewing Company",
+      "brewery": "Allagash Brewing",
       "style": "Golden Ale",
       "abv": "9%",
       "hops": [
@@ -6941,7 +6941,7 @@
     {
       "id": "b095-c16032",
       "name": "Westward Blonde",
-      "brewery": "Los Angeles Ale Works",
+      "brewery": "LA Ale Works",
       "style": "Blonde Ale",
       "abv": "4.9%",
       "hops": [
@@ -6989,7 +6989,7 @@
     {
       "id": "b095-c16013",
       "name": "Palmera Pils",
-      "brewery": "Los Angeles Ale Works",
+      "brewery": "LA Ale Works",
       "style": "Pilsner",
       "abv": "5.6%",
       "hops": [
@@ -7006,7 +7006,7 @@
     {
       "id": "b095-c16001",
       "name": "Lunar Kitten",
-      "brewery": "Los Angeles Ale Works",
+      "brewery": "LA Ale Works",
       "style": "WC IPA",
       "abv": "7.5%",
       "hops": [
@@ -13688,7 +13688,7 @@
         "Loral",
         "Mosaic"
       ],
-      "url": "https://www.antenna-america.com/products/b010-c12129",
+      "url": "https://www.antenna-america.com/products/b010-c16129",
       "image": "https://cdn.shopify.com/s/files/1/0464/5673/3857/files/Fear.Movie.LionsDoubleIPA12oz.png?width=400",
       "description": "2018年に東海岸限定で発売されていたIPAがいよいよ日本に上陸！とてもユニークな名前のこのビールは、ストーンの西海岸スタイルに東海岸のニューイングランドスタイルをとり入れ、芸術的なバランスの無濾過IPAに仕上がっている。ビールの名前には、バージニア州リッチモンドにあるストーンの醸造所の床に描かれている“Fear.Movie.Lions”の3単語をそのまま使用している。3メートル四方に黒ペンキで記されたこの3単語は、ベンチャー企業what3words（注）が提供する位置情報を示す固有のアドレス。ストーンはこのwhat3wordsが発明した位置情報システムに感銘を受け、ビールのレシピを開発したまさにその場所にそのアドレスを描き、ビールに命名した。ビールに含まれるアロマは驚くほど芳醇で、収穫中の果樹園にいるよう。フレッシュなフルーツやジューシーなホップ、ほのかなパイナップルへと続き、ホワイトセージや洋梨のアロマもわずかに感じる。味わいも果物の搾りたてジュースのようにフレッシュで、イチゴ、ブドウ、ホワイトセージなどフルーティー。フィニッシュにはキレがあり適度な苦みがある。ホップのフレッシュな味わいを存分に楽しめるダブルIPA。注）what3wordsは、地球の表面を3メートル四方、合計57兆個の矩形で区切り、それぞれの区画に3つの単語で構成する固有のアドレス（3ワードアドレス）を割り当てる位置情報システムを開発・提供しているベンチャー。https://japan.cnet.com/article/35129077/",
       "source": "antenna",
@@ -13885,7 +13885,7 @@
     {
       "id": "set-34-oct-21",
       "name": "＼購入特典あり／Allagashwhite2本入り各種4本セット",
-      "brewery": "Allagash Brewing Company",
+      "brewery": "Allagash Brewing",
       "style": "Lager",
       "abv": "5%",
       "hops": [
@@ -14030,7 +14030,7 @@
     {
       "id": "b124-c12006a",
       "name": "Double Lush Puppy Juicy Double IPA",
-      "brewery": "Bootstrap Brewing Company",
+      "brewery": "Bootstrap Brewing",
       "style": "Hazy Double IPA",
       "abv": "9.2%",
       "hops": [],
@@ -14043,7 +14043,7 @@
     {
       "id": "b124-c12005a",
       "name": "Boat Snack Hazy IPA",
-      "brewery": "Bootstrap Brewing Company",
+      "brewery": "Bootstrap Brewing",
       "style": "Hazy IPA",
       "abv": "6.2%",
       "hops": [],
@@ -14056,7 +14056,7 @@
     {
       "id": "b124-c12001a",
       "name": "Insane Rush IPA",
-      "brewery": "Bootstrap Brewing Company",
+      "brewery": "Bootstrap Brewing",
       "style": "American IPA",
       "abv": "7.6%",
       "hops": [],
@@ -27653,7 +27653,7 @@
     {
       "id": "b073-c16052",
       "name": "The Artifact IPA",
-      "brewery": "Societe",
+      "brewery": "Societe Brewing",
       "style": "IPA",
       "abv": "7.1%",
       "hops": [],
@@ -27917,7 +27917,7 @@
     {
       "id": "set-50-dec-03",
       "name": "新入荷5種飲み比べセット",
-      "brewery": "Societe",
+      "brewery": "Societe Brewing",
       "style": "IPA",
       "abv": "7.1%",
       "hops": [
@@ -28040,7 +28040,7 @@
     {
       "id": "b073-c12004",
       "name": "The Debutante",
-      "brewery": "Societe",
+      "brewery": "Societe Brewing",
       "style": "Belgian Amber Ale",
       "abv": "6.8%",
       "hops": [
