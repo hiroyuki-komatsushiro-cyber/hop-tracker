@@ -6,6 +6,8 @@
   "hops_from_description": [],
   "new_products_without_hops": [],
   "new_products_sold_out": [],
+  "past_sold_out_added": 0,
+  "past_listings_skipped": 169,
   "refreshed": [],
   "refresh_review": [],
   "refresh_errors": {},
