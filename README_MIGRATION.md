@@ -149,7 +149,8 @@ Shopify系(Antenna America / Southbound)は、各サイトが公開しているS
   **ビール以外は登録しない**: 分類語が`Hard Tea`/`Hard Seltzer`/`Michelada`の7件(TEA TIME×4・CORAL SPARK・CERVEZA AMIGO・DONCHELA)。**ただしホップ品種を実際に書いている投稿は札の付け間違いとして登録し、スタイルは空にする**
   (KESENNUMA PRIDE SPECTRUM=Hard Tea札だがMosaic Spectrum・Citra等。`blacktide_scope`)。分類語の無い古い14投稿(KAMOSHIKA HIGHWAY・BIRTHDAY WEIZEN・THREE等)はスタイル空のまま登録する
   (説明文から推測で埋めない)。**画像**は原本が20KB〜13MBのPNG/JPG(330件のうち1.9MB・13MBのものがある)なので、WPが作る150x150の縮小版(2〜52KB)があればそれを使う
-  (300x300はラベルが縦長で作られていない。`image_sizes`)。更新点検は、REST APIの更新日が直近14日以内の登録済み投稿だけ読み直す(1回20件まで)。総チェックは`check_blacktide`(A4・B2。取り込み日`BLACKTIDE_IMPORT_DATE`)。
+  (300x300はラベルが縦長で作られていない。`image_sizes`)。2560pxを超える写真は原本が`名前-scaled.jpg`になるが、縮小版は`-scaled`を外した名前で作られる
+  (2026-12-29に気づいて、取り込み済みの写真8件も縮小版に直した)。更新点検は、REST APIの更新日が直近14日以内の登録済み投稿だけ読み直す(1回20件まで)。総チェックは`check_blacktide`(A4・B2。取り込み日`BLACKTIDE_IMPORT_DATE`)。
   **2026-12-21に全330ページを実解析した結果**: 323件を登録・7件を非ビールとして除外・失敗0。全件に度数・ホップ・画像・説明文。スタイル空15件(分類語なし14+KESENNUMA PRIDE SPECTRUM)。
   アロマチャートに無いホップ名は、加工品の表記(`Loral Cryo`・`Sabro Incognito`・`Pacific Sunrise CGX`・`Centennial CGX`等)と、品種として出典を確認できていない名前(`Bru-1`・`Ibuki`・`Zumo`・`Trident`等)と`Hopflow`で、
   `KNOWN_UNRESOLVED_HOPS`に理由つきで入れた(蔵元の記載どおり保存。他の品種の値を流用せず、出典が見つかったらチャートへ)。

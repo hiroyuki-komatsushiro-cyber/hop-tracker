@@ -130,6 +130,8 @@ HOP_NAME_FIXES = {
     "Southern Cross": "Southern Cross (NZ Hops)",
     "Wakatu": "Wakatu (NZ Hops)",
     "Pacifica": "Pacifica (NZ Hops)",
+    "Superdelic": "Superdelic (NZ Hops)",  # Antennaの「Echoes of Gravity」は社名なしで書く(2026-12-29、総チェックB4)。チャートはNZ Hops社の名前で収録
+    "Wai Iti": "Wai-iti", "Wai iti": "Wai-iti",  # 空白つきの綴り(チャートの品種名はハイフンつき)
     "Cristal": "Crystal",
     "Czech Saaz": "Saaz",
     "Equanot": "Ekuanot",
@@ -1713,17 +1715,22 @@ def thumbnail_if_exists(url: str, sizes=("150x150",)) -> str:
     m = re.match(r"^(.*)\.(png|jpe?g|webp)$", url or "", re.I)
     if not m:
         return url
+    stem, ext = m.group(1), m.group(2)
+    # 2560pxを超える画像をアップロードすると原本が「名前-scaled.jpg」になるが、縮小版は「-scaled」の付かない名前で作られる
+    # (2026-12-29、Blacktideの写真8件で確認。「-scaled-150x150」は存在しないので、外した名前を先に試す)
+    stems = [stem[:-len("-scaled")], stem] if stem.endswith("-scaled") else [stem]
     for size in sizes:
-        candidate = f"{m.group(1)}-{size}.{m.group(2)}"
-        try:
-            req = Request(quote(candidate, safe="%/:?&=+,;#@!$'()*~-_.[]"), headers={"User-Agent": USER_AGENT}, method="HEAD")
-            with urlopen(req, timeout=20) as resp:
-                ok = resp.status == 200
-        except (HTTPError, URLError, OSError):
-            ok = False
-        time.sleep(REQUEST_DELAY)
-        if ok:
-            return candidate
+        for base in stems:
+            candidate = f"{base}-{size}.{ext}"
+            try:
+                req = Request(quote(candidate, safe="%/:?&=+,;#@!$'()*~-_.[]"), headers={"User-Agent": USER_AGENT}, method="HEAD")
+                with urlopen(req, timeout=20) as resp:
+                    ok = resp.status == 200
+            except (HTTPError, URLError, OSError):
+                ok = False
+            time.sleep(REQUEST_DELAY)
+            if ok:
+                return candidate
     return url
 
 

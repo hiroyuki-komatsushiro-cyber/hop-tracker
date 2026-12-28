@@ -288,6 +288,14 @@ JP = "https://blacktidebrewing.com/wp-content/uploads/2023/11/Web掲載用FT画�
 got, asked = thumb_with(["-150x150.png"], JP, None)
 check("thumbnail: a Japanese file name is asked percent-encoded, and the stored URL stays readable",
       (got, "%E6%8E%B2" in asked[0][1]), (JP[:-4] + "-150x150.png", True))
+S = "https://blacktidebrewing.com/wp-content/uploads/2024/09/DSC_3327-scaled.jpg"  # 2560px超の写真。縮小版は-scaledの付かない名前
+got, asked = thumb_with(["DSC_3327-150x150.jpg"], S, None)
+check("thumbnail: a -scaled original -> the variant under the name without -scaled, one request",
+      (got, len(asked)), (S.replace("-scaled.jpg", "-150x150.jpg"), 1))
+got, asked = thumb_with(["DSC_3327-scaled-150x150.jpg"], S, None)
+check("thumbnail: ... and the -scaled name is still tried as a fallback", (got, len(asked)), (S.replace(".jpg", "-150x150.jpg"), 2))
+got, asked = thumb_with([], S, None)
+check("thumbnail: a -scaled original with no variant keeps the original", (got, len(asked)), (S, 2))
 check("image_sizes: nara 300x300 then 150x150, blacktide 150x150 only, default 150x150",
       (up.source_image_sizes(NARA), up.source_image_sizes(next(s for s in up.load_sources() if s["source_key"] == "blacktide")),
        up.source_image_sizes({})), (("300x300", "150x150"), ("150x150",), ("150x150",)))
