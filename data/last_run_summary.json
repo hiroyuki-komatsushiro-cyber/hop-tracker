@@ -1,144 +1,11 @@
 {
   "date": "2026-12-28",
-  "new_products": [
-    {
-      "id": "b116-c16042",
-      "name": "Space Compadre Hazy DIPA",
-      "brewery": "8 bit Brewing",
-      "style": "Hazy DIPA",
-      "abv": "8.5%",
-      "hops": [
-        "Strata",
-        "Galaxy",
-        "Citra",
-        "Citra Cryo"
-      ],
-      "url": "https://www.antenna-america.com/products/b116-c16042",
-      "image": "https://cdn.shopify.com/s/files/1/0464/5673/3857/files/SpaceCompadreHazyDIPA_2.png?width=400",
-      "description": "ストラータ、ギャラクシー、シトラ、シトラ・クライオを使用し、ダブルドライホッピングを施したHazy Double IPA。パイナップルグミやパッションフルーツネクター、熟したマンゴー、オレンジ・クリームシクルを思わせる豊かなフレーバーに、グレープフルーツの皮とストラータホップ特有のダンキーなニュアンスが重なります。柔らかくふんわりとした口当たりに、月まで届きそうなほどホップの風味が詰まったインパクト抜群の一杯です。某映画の名シーン、満月をバックに夜空を飛ぶ自転車のシルエットが描かれたラベルデザイン。",
-      "source": "antenna",
-      "added": "2026-12-28"
-    },
-    {
-      "id": "b116-c16041",
-      "name": "Jurassic Tart Sour DIPA",
-      "brewery": "8 bit Brewing",
-      "style": "Sour DIPA",
-      "abv": "8.1%",
-      "hops": [
-        "Mosaic",
-        "Citra"
-      ],
-      "url": "https://www.antenna-america.com/products/b116-c16041",
-      "image": "https://cdn.shopify.com/s/files/1/0464/5673/3857/files/JurassicTartSourDIPA_2_1.png?width=400",
-      "description": "モザイク、シトラホップに、ブラックベリー、パッションフルーツを加えたSour Double IPA。グラスに注ぐと深みのあるクリムゾンレッドの液色に、朝霧のようにふんわりと浮かぶピンク色の泡が印象的です。ふんだんに使用した果実により、濃厚で豊かなフレーバーと驚くほど滑らかな口当たりを実現。心地よい酸味が全体を引き締める、飲みごたえのある一杯です。咆哮する巨大なティラノサウルスから逃げ惑う、某SFパニック映画をオマージュしたラベルデザイン。",
-      "source": "antenna",
-      "added": "2026-12-28"
-    },
-    {
-      "id": "b116-c16040",
-      "name": "Neon Playground Hazy IPA",
-      "brewery": "8 bit Brewing",
-      "style": "Hazy IPA",
-      "abv": "7.3%",
-      "hops": [
-        "Citra",
-        "Simcoe",
-        "Simcoe Cryo"
-      ],
-      "url": "https://www.antenna-america.com/products/b116-c16040",
-      "image": "https://cdn.shopify.com/s/files/1/0464/5673/3857/files/Neon_Playground_DDH_Hazy_IPA_2.png?width=400",
-      "description": "シトラ、シトラ・アブストラックス、エクリプス、シムコー、シムコー・クライオを使用しダブルドライホッピング。ライチや柔らかなホワイトピーチ、グレープフルーツの皮、熟したオレンジを思わせる豊かなアロマとフレーバーが広がります。ホップの個性を存分に引き出した力強い味わいながら、驚くほど滑らかで飲みやすい仕上がり。名作ゲームへのオマージュが込められたラベルデザイン。",
-      "source": "antenna",
-      "added": "2026-12-28"
-    },
-    {
-      "id": "b116-c16039",
-      "name": "Echoes of Gravity WC Pils",
-      "brewery": "8 bit Brewing",
-      "style": "West Coast Pilsner",
-      "abv": "5.8%",
-      "hops": [
-        "Superdelic",
-        "Rakau",
-        "Nectaron"
-      ],
-      "url": "https://www.antenna-america.com/products/b116-c16039",
-      "image": "https://cdn.shopify.com/s/files/1/0464/5673/3857/files/EchoesofGravityWCPils_2.png?width=400",
-      "description": "Freestyle Hops社のコヒアネルソン、スーパーデリック、ラカウ、ネクタロンでドライホッピングを施したピルスナー。クリスプでクリーンな飲み口に、レモンの皮や鮮やかなパッションフルーツ、ほのかなアーシーさとディーゼルを思わせるニュアンス、ホワイトグミベアのような甘いアロマが広がります。ニュージーランド産のお気に入りのホップを贅沢に使用することで、豊かな個性を引き出しながらも、非常に爽やかで飲みやすい仕上がりです。某SF映画のテーマ「時空を超える重力」をそのままビールのコンセプトに落とし込んだ、遊び心あふれる一杯です。",
-      "source": "antenna",
-      "added": "2026-12-28"
-    },
-    {
-      "id": "b116-c16038",
-      "name": "Arcade Pils",
-      "brewery": "8 bit Brewing",
-      "style": "Pilsner",
-      "abv": "5%",
-      "hops": [],
-      "url": "https://www.antenna-america.com/products/b116-c16038",
-      "image": "https://cdn.shopify.com/s/files/1/0464/5673/3857/files/ArcadePils_2.png?width=400",
-      "description": "8 Bitの定番商品に新たに加わったピルスナー。北米産とドイツ産のお気に入りの原料を組み合わせ、豊かな風味と飲みやすさを両立しています。クリスプでドライな飲み口に、存在感がありながらもバランスの取れた苦味が広がり、フローラルでアーシーなホップアロマが鼻をくすぐります。何杯でも飲みたくなる、日常的に楽しめる一杯です。",
-      "source": "antenna",
-      "added": "2026-12-28"
-    }
-  ],
+  "new_products": [],
   "recycled_handles": [],
-  "hops_needing_aroma_review": [
-    "Superdelic"
-  ],
-  "hops_from_description": [
-    {
-      "id": "b116-c16042",
-      "name": "Space Compadre Hazy DIPA",
-      "hops": [
-        "Strata",
-        "Galaxy",
-        "Citra",
-        "Citra Cryo"
-      ]
-    },
-    {
-      "id": "b116-c16041",
-      "name": "Jurassic Tart Sour DIPA",
-      "hops": [
-        "Mosaic",
-        "Citra"
-      ]
-    },
-    {
-      "id": "b116-c16040",
-      "name": "Neon Playground Hazy IPA",
-      "hops": [
-        "Citra",
-        "Simcoe",
-        "Simcoe Cryo"
-      ]
-    },
-    {
-      "id": "b116-c16039",
-      "name": "Echoes of Gravity WC Pils",
-      "hops": [
-        "Superdelic",
-        "Rakau",
-        "Nectaron"
-      ]
-    }
-  ],
-  "new_products_without_hops": [
-    {
-      "id": "b116-c16038",
-      "name": "Arcade Pils",
-      "source": "antenna"
-    }
-  ],
-  "new_products_sold_out": [
-    "b116-c16042",
-    "b116-c16041",
-    "b116-c16040",
-    "b116-c16039",
-    "b116-c16038"
-  ],
+  "hops_needing_aroma_review": [],
+  "hops_from_description": [],
+  "new_products_without_hops": [],
+  "new_products_sold_out": [],
   "refreshed": [],
   "refresh_review": [],
   "refresh_errors": {},
@@ -147,7 +14,7 @@
   "sources": {
     "antenna": {
       "status": "ok",
-      "added": 5,
+      "added": 0,
       "refreshed": 0
     },
     "southbound": {
