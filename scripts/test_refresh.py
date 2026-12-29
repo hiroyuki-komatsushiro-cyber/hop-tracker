@@ -190,7 +190,8 @@ check("Idaho is Idaho 7 (Blacktide MONSTER GOLD names it in its own description)
 check("Equinox is the old name of Ekuanot", up.split_hops("Equinox, Citra"), ["Ekuanot", "Citra"])
 check("Amplifire counts as a concentrate of the base variety", up.hop_core("Riwaka Amplifire"), "Riwaka")
 KNOWN_NOW = up.known_hop_names()
-for _name in ("Zamba", "Centennial", "Citra Lupomax", "Riwaka Amplifire", "Limequat", "Galaxy Abstrax", "Simcoe Abstrax", "Nelson Sauvin Cryo"):
+for _name in ("Zamba", "Centennial", "Citra Lupomax", "Riwaka Amplifire", "Limequat", "Galaxy Abstrax", "Simcoe Abstrax", "Nelson Sauvin Cryo",
+              "Eclipse", "Citra Abstrax"):
     check(f"chart has {_name}", _name in KNOWN_NOW, True)
 
 if failures:

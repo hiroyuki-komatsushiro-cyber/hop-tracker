@@ -21,6 +21,11 @@ def extract(text):
 
 # (説明文, 期待するホップ)  ※実在の商品説明から抜粋(出典の商品はコメント)
 POSITIVE = [
+    ("Freestyle Hops社のコヒアネルソン、スーパーデリック、ラカウ、ネクタロンでドライホッピングを施したピルスナー。",
+     ["Kohia Nelson", "Superdelic (NZ Hops)", "Rakau", "Nectaron"]),  # 8 bit Echoes of Gravity
+    ("シトラ、シトラ・アブストラックス、エクリプス、シムコー、シムコー・クライオを使用しダブルドライホッピング。",
+     ["Citra", "Citra Abstrax", "Eclipse", "Simcoe", "Simcoe Cryo"]),  # 8 bit Neon Playground
+    ("Simcoe、Eclipse、Mosaic Cryoで贅沢にドライホップされています", ["Simcoe", "Eclipse", "Mosaic Cryo"]),  # Almanac Fun House
     ("シトラとアマリロホップを使用した、力強いNew England IPA。華やかなシトラスとトロピカルフルーツのアロマが広がります。",
      ["Citra", "Amarillo"]),  # Heavy Riff Daisy Glaze
     ("ネルソン、リワカ、シムコーホップを使用し、白ブドウやパッションフルーツを思わせる華やかな果実味に、粘り気のある樹脂感が重なります。",
@@ -73,6 +78,8 @@ POSITIVE = [
 
 # 拾ってはいけない例(すべて空リストが期待値)
 NEGATIVE = [
+    "鮮やかなシトラスとマンゴーの風味がまるでギャラクシーホップを思わせるインパクトを放ちます。",  # 別品種の香りの例え
+    "すべてのエクリプスは、ダークチョコレート、エスプレッソ、滑らかで複雑な香りをもつスタウトです。",  # ビール名のEclipse
     "ジューシーなシトラスのアロマに、完熟したストーンフルーツの味わいが重なります。",  # シトラス=citrus
     "松の木と柑橘の力強いアロマ。シエラネバダが誇るダンクフルIPA。",  # シエラ(Sierra)
     "トウモロコシの穀物感がアクセントとなったラガー。フローラルなアロマ。",  # フローラル=floral

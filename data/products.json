@@ -3791,7 +3791,7 @@
       "style": "West Coast IPA",
       "abv": "6.8%",
       "hops": [
-        "Nelson Sauvin",
+        "Kohia Nelson",
         "Cascade"
       ],
       "url": "https://www.antenna-america.com/products/b121-c16003",
@@ -37200,6 +37200,8 @@
       "abv": "7.3%",
       "hops": [
         "Citra",
+        "Citra Abstrax",
+        "Eclipse",
         "Simcoe",
         "Simcoe Cryo"
       ],
@@ -37216,6 +37218,7 @@
       "style": "West Coast Pilsner",
       "abv": "5.8%",
       "hops": [
+        "Kohia Nelson",
         "Superdelic (NZ Hops)",
         "Rakau",
         "Nectaron"
@@ -40865,7 +40868,7 @@
       "style": "WC IPA",
       "abv": "7%",
       "hops": [
-        "Galaxy",
+        "Eclipse",
         "Nectaron",
         "Nelson Sauvin",
         "Strata"
@@ -44953,6 +44956,7 @@
       "style": "West Coast IPA",
       "abv": "7.5%",
       "hops": [
+        "Kohia Nelson",
         "Cascade"
       ],
       "url": "https://www.antenna-america.com/products/b121-c16003a",
@@ -47045,6 +47049,7 @@
       "style": "Cold IPA",
       "abv": "7%",
       "hops": [
+        "Eclipse",
         "Mosaic"
       ],
       "url": "https://www.antenna-america.com/products/b076-c16120a",
@@ -47866,6 +47871,7 @@
       "abv": "5.8%",
       "hops": [
         "Simcoe",
+        "Eclipse",
         "Mosaic Cryo"
       ],
       "url": "https://www.antenna-america.com/products/b044-c16087",

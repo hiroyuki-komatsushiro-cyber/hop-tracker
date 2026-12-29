@@ -89,11 +89,11 @@ KNOWN_UNRESOLVED_HOPS |= {"Loral Cryo", "Sabro Incognito", "Pacific Sunrise CGX"
                           "Bru-1", "Bru-1 Lupomax", "Ibuki", "Zumo", "Trident", "ADHA 218", "US Goldings", "Maui Nelson", "Kohia",
                           "Ishinomaki Cascade", "Shinshu Wase", "Hopflow"}
 # (2026-12-29) Antennaの過去の売り切れ品を取り込んで出た名前。どれも香りの数値の出典が無いのでチャート化しない(出典が見つかれば外してチャートへ)。
-# ・品種として存在するがチャートに未収録: Eureka / Super Galena / Eclipse / African Queen / Sequoia / Southern Star / Southern Aroma(南アフリカ) /
+# ・品種として存在するがチャートに未収録: Eureka / Super Galena / African Queen / Sequoia / Southern Star / Southern Aroma(南アフリカ) /
 #   Styrian Dragon・Wolf・Cardinal(スロベニア) / Hopsteiner 06300 / Experimental 431 / HBC 843 / Grungeist(ドイツ) / Bitburger Siegelhopfen
 # ・何を指すか特定できない記載(記載どおり保存): ANH / Saphir Blanc / Blanc / Mango Cryo Pop / Mosaic 702 / Nelson Bliss(Nelson Sauvinとは別に書かれる)
 # ・チャートにある品種の加工品で、その加工品の香りの出典が無いもの: 〜 Cryo / Quantum / Abstrax / HyperBoost / Lupulin / Oil
-KNOWN_UNRESOLVED_HOPS |= {"Eureka", "Super Galena", "Eclipse", "African Queen", "Sequoia", "Southern Star", "Southern Aroma",
+KNOWN_UNRESOLVED_HOPS |= {"Eureka", "Super Galena", "African Queen", "Sequoia", "Southern Star", "Southern Aroma",
                           "Styrian Dragon", "Styrian Wolf", "Styrian Cardinal", "Hopsteiner 06300", "Experimental 431", "HBC 843",
                           "Grungeist", "Bitburger Siegelhopfen",
                           "ANH", "Saphir Blanc", "Blanc", "Mango Cryo Pop", "Mosaic 702", "Nelson Bliss", "Nelson Bliss Kief",

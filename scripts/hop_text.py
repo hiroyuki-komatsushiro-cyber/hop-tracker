@@ -66,6 +66,8 @@ JP_DISTINCT = {
     "スーパープライド": "Super Pride", "スーパーデリック": "Superdelic", "アデーナ": "Adeena", "アディーナ": "Adeena",
     "アラミス": "Aramis", "アウダシア": "Audacia", "バーブルージュ": "Barbe Rouge", "ボベック": "Bobek",
     "セレイア": "Celeia", "シェラン": "Chelan", "コンテッサ": "Contessa", "エレニ": "Elani", "エンデバー": "Endeavour",
+    # 2026-12-29: 8 bit Brewing「Echoes of Gravity」等で取りこぼした(ホップ+乾燥パッションフルーツの製品。チャートに項目あり)
+    "コヒアネルソン": "Kohia Nelson", "コヒア・ネルソン": "Kohia Nelson",
     "エレバス": "Erebus", "ファーストゴールド": "First Gold", "ロリアン": "Lorien", "カズベク": "Kazbek",
 }
 # 一般名詞・地名・人名と同形の名前: ホップを指す語が同じ文にあるときだけ採用
@@ -81,6 +83,7 @@ JP_CONTEXT = {
     "ヘリオス": "Helios", "ホライズン": "Horizon", "パイロット": "Pilot", "サルタナ": "Sultana",
     "タンジェール": "Tangier", "ヴィスタ": "Vista", "ザンバ": "Zamba", "デナリ": "Denali",
     "ヴァンガード": "Vanguard", "スターリング": "Sterling", "エラ": "Ella",
+    "エクリプス": "Eclipse",  # 日食・ビール名(FiftyFifty Eclipse)と同形
 }
 # 日常語と同形で、ホップの名前としては稀なもの: 「…ホップ」と名前の直後に書かれているときだけ採用
 # (「オーロラのようにホップアロマが輝く」の"オーロラ"を品種と誤認した実例があるため、文脈だけでは採用しない。2026-10-28)
@@ -93,7 +96,8 @@ JP_NEEDS_SUFFIX = {
 # 前後にカタカナが続かなければ採用する語に付く接尾「ホップ」(例: シトラホップ)
 JP_SUFFIX_OK = "(?:ホップ)?"
 # 地名・ブルワリー名の一部になる場合の除外(例: カスケード山脈、ウィラメットバレー)
-JP_EXCLUDE_AFTER = re.compile(r"^(?:山脈|バレー|ブルーイング|ブルワリー|ビール)")
+# 「まるでギャラクシーホップを思わせる」は別の品種の香りの例えで、使用ホップではない(2026-12-29: Cellarmaker I'm In Your Mind)
+JP_EXCLUDE_AFTER = re.compile(r"^(?:山脈|バレー|ブルーイング|ブルワリー|ビール|(?:ホップ)?(?:を思わせ|を彷彿))")
 
 # --- 加工品の表記 -------------------------------------------------------------------------
 FORM_JP = {"クライオ": "Cryo", "ルプマックス": "Lupomax", "インコグニート": "Incognito", "スペクトラム": "Spectrum",
@@ -118,6 +122,7 @@ EN_COMMON = {
     "Lorien", "Mistral", "Moutere", "Mt. Hood", "Mt. Rainier", "Northdown", "Northern Brewer", "Pekko", "Perle",
     "Fuggle", "Challenger", "Bobek", "Celeia", "Audacia", "Aramis", "Adeena", "Belma", "Delta", "Elani", "Erebus",
     "Endeavour", "Equinox", "First Gold", "Progress", "Zythos Blend", "Pink Boots Blend", "Veterans' Blend",
+    "Eclipse",  # 日食・ビール名(FiftyFifty Eclipse等)と同形(2026-12-29にチャートへ追加)
     "Anchovy",  # 食べ物のアンチョビと同形(2026-11-16にチャートへ追加)。「hop」が近くにあるときだけ採用する
 }
 # 英語の日常語と同形の「旧称」: 名前の直後に「ホップ」「hop(s)」が付いているときだけ採用する(大文字小文字も一致)。
