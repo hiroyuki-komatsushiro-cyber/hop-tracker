@@ -1,6 +1,23 @@
 {
-  "date": "2026-12-28",
-  "new_products": [],
+  "date": "2026-12-29",
+  "new_products": [
+    {
+      "id": "blacktide-2112",
+      "name": "SHEEP",
+      "brewery": "Blacktide Brewing",
+      "style": "IPA",
+      "abv": "6.5%",
+      "hops": [
+        "Riwaka",
+        "Cascade"
+      ],
+      "url": "https://blacktidebrewing.com/beers/sheep/",
+      "image": "https://blacktidebrewing.com/wp-content/uploads/2026/12/Sheep_Label-150x150.png",
+      "description": "〜 Happy New Year, 2027 !! 〜 2027年は60年に一度の丁羊のめでたい年。 そんな新年を彩る赤いビアカラーのフルーツIPAは、ラズベリー、プラムを使用。 ほどよい果実由来の酸味と、特別なRiwakaホップの組み合わせで、ピンクグレープフルーツのような爽やかな香りが広がる。 年末年始は、メェいっぱい(目一杯) 飲んで、最高の一年になりますように。",
+      "source": "blacktide",
+      "added": "2026-12-29"
+    }
+  ],
   "recycled_handles": [],
   "hops_needing_aroma_review": [],
   "hops_from_description": [],
@@ -8,7 +25,52 @@
   "new_products_sold_out": [],
   "past_sold_out_added": 0,
   "past_listings_skipped": 169,
-  "refreshed": [],
+  "refreshed": [
+    {
+      "id": "b121-c16008",
+      "name": "Robin Falls",
+      "source": "antenna",
+      "changes": {
+        "hops": [
+          [],
+          [
+            "Kohia Nelson"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "b118-c16017",
+      "name": "We Love LA (Crowns&Hopsコラボ)",
+      "source": "antenna",
+      "changes": {
+        "hops": [
+          [
+            "Citra",
+            "Mosaic"
+          ],
+          [
+            "Citra",
+            "Mosaic",
+            "Eclipse"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "kyoto-seoul-sweet",
+      "name": "ぱぴぷぺぴんす (Pa Pi Pu Pe Bingsoo)",
+      "source": "kyoto",
+      "changes": {
+        "hops": [
+          [],
+          [
+            "Kohia Nelson"
+          ]
+        ]
+      }
+    }
+  ],
   "refresh_review": [],
   "refresh_errors": {},
   "parse_errors": [],
@@ -17,7 +79,7 @@
     "antenna": {
       "status": "ok",
       "added": 0,
-      "refreshed": 0
+      "refreshed": 2
     },
     "southbound": {
       "status": "ok",
@@ -25,7 +87,7 @@
       "refreshed": 0
     },
     "vertere": {
-      "status": "ok",
+      "status": "error",
       "added": 0,
       "refreshed": 0
     },
@@ -37,7 +99,7 @@
     "kyoto": {
       "status": "ok",
       "added": 0,
-      "refreshed": 0
+      "refreshed": 1
     },
     "nara": {
       "status": "ok",
@@ -46,9 +108,11 @@
     },
     "blacktide": {
       "status": "ok",
-      "added": 0,
+      "added": 1,
       "refreshed": 0
     }
   },
-  "source_errors": {}
+  "source_errors": {
+    "vertere": "RuntimeError: REST list returned no posts (https://verterebrew.com); site down or API changed"
+  }
 }

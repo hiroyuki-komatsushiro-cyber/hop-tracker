@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-12-28",
+  "last_updated": "2026-12-29",
   "products": [
     {
       "id": "b105-c16036",
@@ -25065,7 +25065,9 @@
       "brewery": "Kyoto Brewing",
       "style": "Oat Cream Fruit Smoothie",
       "abv": "6%",
-      "hops": [],
+      "hops": [
+        "Kohia Nelson"
+      ],
       "url": "https://kyotobrewing.com/products/seoul-sweet",
       "image": "https://cdn.shopify.com/s/files/1/0259/1080/4560/files/1400x1700_ef6fc136-913a-43d4-93e6-bc3962e7ff00.png?width=400",
       "description": "Seoul Brewingとのコラボは、韓国のかき氷に着想を得た、フルーツと小豆とミルクを融合させたスムージーのようなデザートビール 韓国のかき氷「パッピンス」から着想を得て仕上げたデザートビール。乳糖のまったりとした口当たりと甘いフルーツの味わいや香りが折り重なる一方で、オーツや小麦の滋味深い味わいが全体をまとめ上げ、組み合わせの妙を感じてもらえる一杯。",
@@ -43688,7 +43690,8 @@
       "abv": "5.5%",
       "hops": [
         "Citra",
-        "Mosaic"
+        "Mosaic",
+        "Eclipse"
       ],
       "url": "https://www.antenna-america.com/products/b118-c16017",
       "image": "https://cdn.shopify.com/s/files/1/0464/5673/3857/files/B118-C16017_item_image1.png?width=400",
@@ -61548,7 +61551,9 @@
       "brewery": "Ambitious Ales",
       "style": "Hazy IPA",
       "abv": "7.5%",
-      "hops": [],
+      "hops": [
+        "Kohia Nelson"
+      ],
       "url": "https://www.antenna-america.com/products/b121-c16008",
       "image": "https://cdn.shopify.com/s/files/1/0464/5673/3857/files/RobinFalls_3.png?width=400",
       "description": "",
@@ -70277,6 +70282,22 @@
       "description": "華やかな香りと味わいを持つ正統派なウェストコーストスタイルIPA。ブリュワリーの位置する北カルフォルニア近郊の海は海洋哺乳類の生息地として知られる。その中でトド（英語名Steller Sea Lion）の個体数減少及び危機的状況が懸念され、それを受けたブリュワリーはこのビールの売り上げの一部を太平洋海洋哺乳類調査機関へ寄付している。橙色の液色に白い泡が乗る。香りはdankさ（注）と松、そしてフローラルさが感じられ、味わいも同様に松、マスカットそしてペニーロイヤルを彷彿とされるキャラクターを持っている。注）アメリカのクラフトビールの香りや味わいを表現する中で頻繁に用いられる表現で、マリファナのような独特な香りを連想させる芳香をDank/ダンクと表現する",
       "source": "antenna",
       "added": "2020-11-02"
+    },
+    {
+      "id": "blacktide-2112",
+      "name": "SHEEP",
+      "brewery": "Blacktide Brewing",
+      "style": "IPA",
+      "abv": "6.5%",
+      "hops": [
+        "Riwaka",
+        "Cascade"
+      ],
+      "url": "https://blacktidebrewing.com/beers/sheep/",
+      "image": "https://blacktidebrewing.com/wp-content/uploads/2026/12/Sheep_Label-150x150.png",
+      "description": "〜 Happy New Year, 2027 !! 〜 2027年は60年に一度の丁羊のめでたい年。 そんな新年を彩る赤いビアカラーのフルーツIPAは、ラズベリー、プラムを使用。 ほどよい果実由来の酸味と、特別なRiwakaホップの組み合わせで、ピンクグレープフルーツのような爽やかな香りが広がる。 年末年始は、メェいっぱい(目一杯) 飲んで、最高の一年になりますように。",
+      "source": "blacktide",
+      "added": "2026-12-29"
     }
   ]
 }
